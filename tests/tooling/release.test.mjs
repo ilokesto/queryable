@@ -5,7 +5,7 @@ import { copyFile, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { parse } from 'yaml';
+import { parse, parseAllDocuments } from 'yaml';
 import { packRelease, validateReleaseIdentity, validateVerifyRun, verifyRelease } from '../../scripts/release-verify.mjs';
 
 const rootDir = path.resolve(import.meta.dirname, '../..');
@@ -238,7 +238,7 @@ test('version-packages: patch Changeset -> manifest and pnpm lock stay synchroni
   const temporary = await mkdtemp(path.join(os.tmpdir(), 'queryable-version-'));
   t.after(() => rm(temporary, { recursive: true, force: true }));
   await mkdir(path.join(temporary, '.changeset'));
-  for (const file of ['package.json', 'pnpm-lock.yaml', '.changeset/config.json']) {
+  for (const file of ['package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', '.changeset/config.json']) {
     await copyFile(path.join(rootDir, file), path.join(temporary, file));
   }
   await symlink(path.join(rootDir, 'node_modules'), path.join(temporary, 'node_modules'));
@@ -253,7 +253,12 @@ test('version-packages: patch Changeset -> manifest and pnpm lock stay synchroni
 
   assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
   const after = JSON.parse(await readFile(path.join(temporary, 'package.json'), 'utf8'));
-  const pnpmLock = parse(await readFile(path.join(temporary, 'pnpm-lock.yaml'), 'utf8'));
+  const documents = parseAllDocuments(await readFile(path.join(temporary, 'pnpm-lock.yaml'), 'utf8'));
+  for (const document of documents) assert.deepEqual(document.errors, []);
+  const projectLocks = documents.map(document => document.toJS())
+    .filter(lock => lock.importers?.['.']?.devDependencies);
+  assert.equal(projectLocks.length, 1, 'Expected exactly one project dependency lockfile document');
+  const [pnpmLock] = projectLocks;
   assert.equal(after.version, expected);
   for (const [name, version] of Object.entries(after.devDependencies)) {
     assert.equal(pnpmLock.importers['.'].devDependencies[name].specifier, version);

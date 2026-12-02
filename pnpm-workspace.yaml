@@ -2,3 +2,6 @@ packages:
   - .
 
 linkWorkspacePackages: false
+
+allowBuilds:
+  esbuild: true
