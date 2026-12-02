@@ -123,3 +123,6 @@ The fixture harness uses the pinned TypeScript 6 compiler with bundler resolutio
 External framework declarations used by the reference fixtures are modeled in a
 declaration-only virtual file, so testing the inherited external boundary does not
 add a framework dependency to this runtime-dependency-free package.
+The separate declaration JSDoc test inspects the actual `dist` declarations from
+`pnpm build` rather than recompiling them in memory. Run `pnpm build` before a
+standalone `pnpm test:tooling` invocation; `pnpm test` already builds once.
