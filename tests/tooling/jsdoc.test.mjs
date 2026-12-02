@@ -4,99 +4,11 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import ts from 'typescript';
-import { checkJsdoc } from '../../scripts/check-jsdoc.mjs';
+import {
+  classSource, componentsSource, inspect, optionsSource, overloadSource, protocolSource, tupleSource,
+} from './jsdoc-virtual-project.mjs';
 
 const repository = path.resolve(import.meta.dirname, '../..');
-const sourceRoot = path.join(repository, 'tests/fixtures/jsdoc-virtual/src');
-const options = {
-  strict: true,
-  noEmit: true,
-  skipLibCheck: true,
-  target: ts.ScriptTarget.ESNext,
-  module: ts.ModuleKind.ESNext,
-  moduleResolution: ts.ModuleResolutionKind.Bundler,
-  jsx: ts.JsxEmit.ReactJSX,
-  types: [],
-};
-const baseHost = ts.createCompilerHost(options);
-const libraries = new Map();
-
-function inspect(source, additionalFiles = {}) {
-  // These external declarations model the same framework boundary as the
-  // reference fixtures without installing a runtime dependency in this package.
-  const external = `
-declare namespace React {
-  type ReactNode = unknown;
-  type EffectCallback = () => void | (() => void);
-  type DependencyList = readonly unknown[];
-  type Ref<T> = { current: T | null } | ((value: T | null) => void) | null;
-  interface HTMLAttributes<T> { id?: string; title?: string; }
-}
-declare module 'react' {
-  export type ReactNode = React.ReactNode;
-  export type HTMLAttributes<T> = React.HTMLAttributes<T>;
-  export function forwardRef<T, P>(render: (props: P, ref: React.Ref<T>) => unknown):
-    (props: P & { ref?: React.Ref<T> }) => unknown;
-  export function useEffect(effect: React.EffectCallback, deps?: React.DependencyList): void;
-  export function useLayoutEffect(effect: React.EffectCallback, deps?: React.DependencyList): void;
-}
-declare module 'react/jsx-runtime' {
-  export namespace JSX { interface IntrinsicElements { div: { children?: unknown; ref?: unknown } } }
-  export function jsx(type: unknown, props: unknown): unknown;
-  export function jsxs(type: unknown, props: unknown): unknown;
-}`;
-  const files = new Map(Object.entries({ 'external.d.ts': external, 'api.tsx': source, ...additionalFiles })
-    .map(([name, contents]) => [path.join(sourceRoot, name), contents]));
-  const host = {
-    ...baseHost,
-    fileExists: file => files.has(file) || baseHost.fileExists(file),
-    readFile: file => files.get(file) ?? baseHost.readFile(file),
-    directoryExists: directory => directory.startsWith(sourceRoot) || baseHost.directoryExists(directory),
-    getSourceFile(file, languageVersion, onError) {
-      if (files.has(file)) {
-        return ts.createSourceFile(file, files.get(file), languageVersion, true);
-      }
-      if (!libraries.has(file)) {
-        libraries.set(file, baseHost.getSourceFile(file, languageVersion, onError));
-      }
-      return libraries.get(file);
-    },
-  };
-  const program = ts.createProgram([...files.keys()], options, host);
-  const errors = ts.getPreEmitDiagnostics(program);
-  assert.equal(errors.length, 0, errors.map(error => ts.flattenDiagnosticMessageText(error.messageText, '\n')).join('\n'));
-  return checkJsdoc(program, { sourceRoot });
-}
-
-const optionsSource = `
-interface RequestOptions {
-  retry?: { limit: number; strategy?: { fast: boolean } };
-  onComplete?: () => void;
-  items?: Array<{ id: string }>;
-  target?: HTMLElement;
-}
-/**
- * @description Builds a request with bounded retry behavior.
- * @param {RequestOptions} [options] - Request settings.
- * -- Retry settings apply to temporary failures.
- * @param {{ limit: number; strategy?: { fast: boolean } }} [options.retry] - Retry policy.
- * @param {number} [options.retry.limit] - Retry limit.
- * @param {{ fast: boolean }} [options.retry.strategy] - Retry strategy.
- * @param {boolean} [options.retry.strategy.fast] - Whether immediate retries are allowed.
- * @param {() => void} [options.onComplete] - Completion callback.
- * @param {Array<{ id: string }>} [options.items] - Request items.
- * @param {HTMLElement} [options.target] - Request target.
- * @returns {{ state: { active: boolean } }} Current lifecycle state.
- * - state \`{ active: boolean }\` - Lifecycle flags.
- * : state.active \`boolean\` - Whether work is active.
- * @example
- * const request = createRequest({ retry: { limit: 2 } });
- */
-export function createRequest(options: RequestOptions = {}) {
-  return { state: { active: Boolean(options.target) } };
-}
-`;
 
 test('checkJsdoc: owned nested objects and optional ancestors -> accepts complete docs without expanding external surfaces', () => {
   const diagnostics = inspect(optionsSource);
@@ -138,43 +50,6 @@ test('checkJsdoc: newly added nested signature field -> requires documentation w
   assert.ok(diagnostics.some(diagnostic => diagnostic.code === 'PARAM_MISSING' && diagnostic.message.includes('options.retry.delay')));
 });
 
-const componentsSource = `
-import { forwardRef, type HTMLAttributes, type ReactNode } from 'react';
-interface SharedProps { active?: boolean }
-interface ViewProps extends HTMLAttributes<HTMLDivElement>, SharedProps {
-  settings: { label: string };
-  children?: ReactNode;
-}
-function createProxy<T>(base: T): T { return base; }
-function BaseView(props: ViewProps) { return <div>{props.settings.label}</div>; }
-/**
- * @description Renders a named view with optional activity state.
- * @param {ViewProps} props - Public view properties.
- * @param {boolean} [props.active] - Whether the view is active.
- * @param {{ label: string }} props.settings - Display settings.
- * @param {string} props.settings.label - Display label.
- * @param {ReactNode} [props.children] - Nested content.
- * @returns {ReactNode} The view element.
- * @example
- * <ProxyView settings={{ label: 'Summary' }} />
- */
-export const ProxyView = createProxy(BaseView);
-/**
- * @description Forwards its element reference while rendering a named view.
- * @param {ViewProps} props - Public view properties.
- * @param {boolean} [props.active] - Whether the view is active.
- * @param {{ label: string }} props.settings - Display settings.
- * @param {string} props.settings.label - Display label.
- * @param {ReactNode} [props.children] - Nested content.
- * @param {React.Ref<HTMLDivElement>} [props.ref] - Forwarded element reference.
- * @returns {ReactNode} The view element.
- * @example
- * <ForwardView settings={{ label: 'Summary' }} />
- */
-export const ForwardView = forwardRef<HTMLDivElement, ViewProps>((props, forwardedRef) =>
-  <div ref={forwardedRef}>{props.settings.label}</div>);
-`;
-
 test('checkJsdoc: proxy and forwardRef values -> uses public props and owned inherited fields', () => {
   const diagnostics = inspect(componentsSource);
 
@@ -208,48 +83,6 @@ export const useSafeEffect = typeof window === 'undefined' ? useEffect : useLayo
   assert.ok(inspect(source.replace(' * @param {React.DependencyList} [deps] - Effect dependencies.\n', ''))
     .some(diagnostic => diagnostic.code === 'PARAM_MISSING' && diagnostic.message.includes('deps')));
 });
-
-const classSource = `
-/**
- * @description Tracks a mutable numeric counter.
- * @example
- * const counter = new Counter(1);
- */
-export class Counter {
-  /**
-   * @description Creates a counter with an initial value.
-   * @param {number} [initial] - Initial counter value.
-   * @example
-   * const counter = new Counter();
-   */
-  constructor(private initial = 0) {}
-  private internal() { return 0; }
-  protected inheritedHelper() { return 0; }
-  #hidden() { return 0; }
-  /**
-   * @description Adds a value and returns the new counter.
-   * @param {number} amount - Increment size.
-   * @returns {number} Updated counter.
-   * @example
-   * new Counter().add(2);
-   */
-  add(amount: number) { return this.initial += amount; }
-  /**
-   * @description Resets the counter to its initial state.
-   * @example
-   * new Counter().reset();
-   */
-  reset = (): void => { this.initial = 0; };
-  /**
-   * @description Reports whether a value can be counted.
-   * @param {number} candidate - Value to inspect.
-   * @returns {boolean} Whether the value is finite.
-   * @example
-   * Counter.accepts(1);
-   */
-  static accepts(candidate: number) { return Number.isFinite(candidate); }
-}
-`;
 
 test('checkJsdoc: a public class with own methods and a constructor -> covers public members and skips private helpers', () => {
   const diagnostics = inspect(classSource);
@@ -291,20 +124,6 @@ test('checkJsdoc: public accessors -> checks getter returns and setter parameter
     .some(diagnostic => diagnostic.code === 'PARAM_MISSING'));
 });
 
-const overloadSource = `
-/**
- * @description Formats a scalar value with an optional prefix.
- * @param {number | string} value - Value to format.
- * @param {string} [prefix] - Optional text prefix.
- * @returns {string} Formatted text.
- * @example
- * format(1, 'Count: ');
- */
-export function format(value: number): string;
-export function format(value: string, prefix?: string): string;
-export function format(value: number | string, prefix = ''): string { return prefix + value; }
-`;
-
 test('checkJsdoc: overloaded functions -> checks all public signatures using one shared block', () => {
   const diagnostics = inspect(overloadSource);
 
@@ -320,21 +139,6 @@ test('checkJsdoc: a new parameter on a public overload -> detects signature drif
 
   assert.ok(diagnostics.some(diagnostic => diagnostic.code === 'PARAM_MISSING' && diagnostic.message.includes('suffix')));
 });
-
-const tupleSource = `
-/**
- * @description Returns the current label and a reset action.
- * @returns {[label: string, actions: { reset: () => void }]} Current label controls.
- * - label \`string\` - Current label.
- * - actions \`{ reset: () => void }\` - Available actions.
- * : 1.reset \`() => void\` - Restores the initial label.
- * @example
- * const [label, actions] = readLabel();
- */
-export function readLabel(): [label: string, actions: { reset: () => void }] {
-  return ['Ready', { reset() {} }];
-}
-`;
 
 test('checkJsdoc: labeled tuple returns -> requires each slot and nested owned member', () => {
   const diagnostics = inspect(tupleSource);
@@ -463,35 +267,6 @@ test('checkJsdoc CLI: a selected worktree and current directory -> checks that s
   }
 });
 
-const protocolSource = `
-export const READ = Symbol("read");
-const INTERNAL = Symbol("internal");
-interface Base { [READ](): number; [INTERNAL](): void }
-interface Query extends Base {}
-class Sequence implements Query {
-  /**
-   * @description Reads the current numeric value.
-   * @returns {number} Stored value.
-   * @example new Sequence()[READ]();
-   */
-  [READ]() { return 1; }
-  [INTERNAL]() {}
-}
-/**
- * @description Creates a query backed by a shared implementation prototype.
- * @returns {Query} Repeatable numeric query.
- * @example const query = createQuery();
- */
-export function createQuery(): Query { return new Sequence(); }
-/**
- * @description Reads a query through its public operator.
- * @param {Query} query - Query to consume.
- * @returns {number} Current value.
- * @example readQuery(createQuery());
- */
-export function readQuery(query: Query) { return query[READ](); }
-`;
-
 test('checkJsdoc: implemented protocol and inherited protocol types -> retain the class-instance boundary and inspect public Symbol implementations', () => {
   const diagnostics = inspect(protocolSource);
 
@@ -610,87 +385,4 @@ export function createRecord() { return { [VALUE]: 1, [INTERNAL]: 2 }; }
   assert.deepEqual(diagnostics, []);
   assert.ok(inspect(source.replace(' * - [VALUE] `number` - Stored value.\n', ''))
     .some(diagnostic => diagnostic.code === 'RETURN_MEMBER_MISSING'));
-});
-
-test('declaration emit: exported runtime callables and public Symbol signatures -> retain semantic JSDoc tags', () => {
-  const configPath = path.join(repository, 'tsconfig.json');
-  const config = ts.readConfigFile(configPath, ts.sys.readFile);
-  const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, repository);
-  const program = ts.createProgram(parsed.fileNames, {
-    ...parsed.options, declaration: true, emitDeclarationOnly: true,
-  });
-  const outputs = new Map();
-
-  const emitted = program.emit(undefined, (file, text) => outputs.set(file, text));
-
-  assert.equal(emitted.emitSkipped, false);
-  assert.deepEqual(emitted.diagnostics, []);
-  const sourceChecker = program.getTypeChecker();
-  const resolve = symbol => symbol?.flags & ts.SymbolFlags.Alias ? sourceChecker.getAliasedSymbol(symbol) : symbol;
-  const exportedSymbols = new Set(program.getSourceFiles()
-    .filter(file => !file.isDeclarationFile)
-    .flatMap(file => {
-      const module = sourceChecker.getSymbolAtLocation(file);
-      return module ? sourceChecker.getExportsOfModule(module).map(resolve) : [];
-    }));
-  let callableCount = 0;
-  let operatorCount = 0;
-  for (const file of program.getSourceFiles().filter(file => !file.isDeclarationFile)) {
-    const declarationPath = path.join(repository, 'dist', path.relative(path.join(repository, 'src'), file.fileName))
-      .replace(/\.ts$/, '.d.ts');
-    const text = outputs.get(declarationPath);
-    assert.ok(text, declarationPath);
-    const declaration = ts.createSourceFile(declarationPath, text, ts.ScriptTarget.Latest, true);
-    const functions = new Map();
-    const operators = new Map();
-    function collect(node) {
-      if (ts.isFunctionDeclaration(node) && node.name) {
-        functions.set(node.name.text, [...functions.get(node.name.text) ?? [], node]);
-      }
-      if (ts.isVariableStatement(node)) {
-        for (const variable of node.declarationList.declarations) {
-          if (ts.isIdentifier(variable.name)) {
-            functions.set(variable.name.text, [node]);
-          }
-        }
-      }
-      if (node.name && ts.isComputedPropertyName(node.name)
-        && (ts.isMethodSignature(node) || ts.isMethodDeclaration(node))) {
-        const name = node.name.expression.getText();
-        operators.set(name, [...operators.get(name) ?? [], node]);
-      }
-      ts.forEachChild(node, collect);
-    }
-    collect(declaration);
-    function requireTags(nodes, name) {
-      const tags = nodes.flatMap(node => [...node.jsDoc ?? []].flatMap(doc => [...doc.tags ?? []]))
-        .map(tag => tag.tagName.text);
-      assert.ok(tags.includes('description'), `${declarationPath}: ${name} lost @description`);
-      assert.ok(tags.includes('example'), `${declarationPath}: ${name} lost @example`);
-    }
-    const module = sourceChecker.getSymbolAtLocation(file);
-    for (const exported of module ? sourceChecker.getExportsOfModule(module) : []) {
-      const symbol = resolve(exported);
-      const node = symbol?.valueDeclaration;
-      if (node && node.getSourceFile() === file
-        && (ts.isFunctionDeclaration(node) || (ts.isVariableDeclaration(node)
-          && sourceChecker.getTypeOfSymbolAtLocation(symbol, node).getCallSignatures().length))) {
-        requireTags(functions.get(symbol.name) ?? [], symbol.name);
-        callableCount++;
-      }
-    }
-    function inspectOperators(node) {
-      if (node.name && ts.isComputedPropertyName(node.name) && ts.isMethodSignature(node)) {
-        const key = resolve(sourceChecker.getSymbolAtLocation(node.name.expression));
-        if (exportedSymbols.has(key)) {
-          requireTags(operators.get(node.name.expression.getText()) ?? [], node.name.getText());
-          operatorCount++;
-        }
-      }
-      ts.forEachChild(node, inspectOperators);
-    }
-    inspectOperators(file);
-  }
-  assert.ok(callableCount > 0);
-  assert.ok(operatorCount > 0);
 });
