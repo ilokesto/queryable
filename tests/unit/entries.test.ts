@@ -1,6 +1,6 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
 import {
-  COUNT, DuplicateKeyError, ENTRIES, FIRST, GROUP_BY, LAZY, LIMIT, MAP, PICK,
+  COUNT, DuplicateKeyError, ENTRIES, FIRST, GROUP_BY, KEYS, LAZY, LIMIT, MAP, PICK,
   SORT, TO_OBJECT, VALUES, createQueryable, createQuerySequence, iterateEntries, iterateValues,
 } from "../../src/index.js";
 import type { EntrySourceFactory, QuerySequence, QuerySequenceOptions } from "../../src/index.js";
@@ -77,6 +77,32 @@ describe("entry-source factories", () => {
     expect(second).toEqual([2]);
     expect(calls).toBe(2);
   });
+
+  it.each(["error", "first", "last"] as const)(
+    "createQuerySequence: %s policy with reused source tuple -> owns each snapshot",
+    duplicateKeys => {
+      const nested = { count: 1 };
+      const reused: [string, typeof nested | undefined] = ["a", nested];
+      const query = createQuerySequence(function* () {
+        reused[0] = "a";
+        reused[1] = nested;
+        yield reused;
+        reused[0] = "__proto__";
+        reused[1] = undefined;
+        yield reused;
+        reused[0] = "after";
+      }, { duplicateKeys });
+      const first = query[ENTRIES]();
+      expect(first).toEqual([["a", nested], ["__proto__", undefined]]);
+      expect(first[0]?.[1]).toBe(nested);
+      const tuple = first[0];
+      expect(tuple).toBeDefined();
+      if (tuple) { tuple[0] = "changed"; }
+      expect(query[KEYS]()).toEqual(["a", "__proto__"]);
+      expect(query[VALUES]()).toEqual([nested, undefined]);
+      expect(query[ENTRIES]()).toEqual([["a", nested], ["__proto__", undefined]]);
+    },
+  );
 
   it("createQuerySequence: factory sequences -> same frozen shared methods as ordinary sequences", () => {
     const fromFactory = createQuerySequence<number>(() => [["a", 1]]);

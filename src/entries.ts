@@ -56,8 +56,8 @@ export function* checkedEntries<T>(
   switch (policy) {
     case "last": {
       const entries = new Map<string, T>();
-      for (const [key, value] of validatedEntries(factory())) {
-        entries.set(key, value);
+      for (const entry of validatedEntries(factory())) {
+        entries.set(entry[0], entry[1]);
       }
       yield* entries;
       return;
@@ -65,7 +65,8 @@ export function* checkedEntries<T>(
     case "first":
     case "error": {
       const seen = new Set<string>();
-      for (const [key, value] of validatedEntries(factory())) {
+      for (const entry of validatedEntries(factory())) {
+        const key = entry[0];
         if (seen.has(key)) {
           if (policy === "error") {
             throw new DuplicateKeyError(key);
@@ -73,7 +74,8 @@ export function* checkedEntries<T>(
           continue;
         }
         seen.add(key);
-        yield [key, value];
+        // Validation already copied the source tuple; retain that owned snapshot.
+        yield entry;
       }
       return;
     }

@@ -1131,7 +1131,11 @@ const terminals = {
    * ```
    */
   [KEYS]<T>(this: Source<T>): string[] {
-    return Array.from(this[ITERATE](), ([key]) => key);
+    const keys: string[] = [];
+    for (const entry of this[ITERATE]()) {
+      keys.push(entry[0]);
+    }
+    return keys;
   },
   /**
    * @description Sum selected numbers in query order; empty input returns positive zero.
@@ -1395,7 +1399,11 @@ const terminals = {
    * ```
    */
   [VALUES]<T>(this: Source<T>): T[] {
-    return Array.from(this[ITERATE](), ([, value]) => value);
+    const values: T[] = [];
+    for (const entry of this[ITERATE]()) {
+      values.push(entry[1]);
+    }
+    return values;
   },
   /**
    * @description Materialize fresh key-value tuples in query order without copying nested values.
@@ -1407,7 +1415,11 @@ const terminals = {
    * ```
    */
   [ENTRIES]<T>(this: Source<T>): [string, T][] {
-    return Array.from(this[ITERATE](), ([key, value]): [string, T] => [key, value]);
+    const entries: [string, T][] = [];
+    for (const entry of this[ITERATE]()) {
+      entries.push([entry[0], entry[1]]);
+    }
+    return entries;
   },
   /**
    * @description Materialize an ordinary shallow object with safe own special keys and native object key ordering.
