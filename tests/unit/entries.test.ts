@@ -1,11 +1,28 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
 import {
   COUNT, DuplicateKeyError, ENTRIES, FIRST, GROUP_BY, KEYS, LAZY, LIMIT, MAP, PICK,
-  SORT, TO_OBJECT, VALUES, createQueryable, createQuerySequence, iterateEntries, iterateValues,
+  SORT, TO_OBJECT, VALUES, ZIP, createQueryable, createQuerySequence, iterateEntries, iterateValues,
 } from "../../src/index.js";
 import type { EntrySourceFactory, QuerySequence, QuerySequenceOptions } from "../../src/index.js";
 
 describe("entry-source factories", () => {
+  it("ZIP: factory-backed receiver -> prefix closes source while full consumption rejects a late duplicate", () => {
+    let closed = 0;
+    const source = createQuerySequence(function* () {
+      try {
+        yield ["a", undefined];
+        yield ["a", 2];
+      } finally {
+        closed++;
+      }
+    });
+    const zipped = source[ZIP](createQueryable({ x: 10, y: 20 }));
+    expect(zipped[LIMIT](1)[ENTRIES]()).toEqual([["a", [undefined, 10]]]);
+    expect(closed).toBe(1);
+    expect(() => zipped[VALUES]()).toThrow(DuplicateKeyError);
+    expect(closed).toBe(2);
+  });
+
   it("createQuerySequence: array-backed custom factory -> preserve explicit keys and validation", () => {
     const source = [1, 2, 3];
     delete source[1];
