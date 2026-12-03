@@ -55,7 +55,7 @@ test('packed package: ESM and downstream declarations -> executable imports and 
     }
   }
 
-  const program = ts.createProgram(['consumer.ts', 'streams.ts', 'functional.ts', 'functional-contracts.ts', 'data-first.ts', 'modules.ts', 'shape.ts', 'migration-example.ts', 'family-examples.ts'].map(file => path.join(consumer, file)), {
+  const program = ts.createProgram(['consumer.ts', 'streams.ts', 'functional.ts', 'functional-contracts.ts', 'data-first.ts', 'modules.ts', 'shape.ts', 'migration-example.ts', 'family-examples.ts', 'guide-examples.ts'].map(file => path.join(consumer, file)), {
     ...options, rootDir: consumer, outDir: path.join(consumer, 'dist'),
   });
   assert.equal(ts.getPreEmitDiagnostics(program).length, 0, format(ts.getPreEmitDiagnostics(program)));

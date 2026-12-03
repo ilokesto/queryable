@@ -44,3 +44,14 @@ assert.deepEqual(await family.asyncFamilies(), {
   recovered: [1, 2], retried: [2], attempts: 2, prefix: [4],
   cancellations: 1, unlocked: true, eventType: 'data',
 });
+
+const guide = await import('./dist/guide-examples.js');
+assert.deepEqual(guide.names, ['Bob', 'Alice']);
+assert.equal(guide.totalAge, 75);
+assert.deepEqual(guide.lengths, [5]);
+assert.equal(guide.total, 5);
+assert.equal(guide.beforeConsumption, 0);
+assert.deepEqual(guide.first, [['alice', 'Alice']]);
+assert.deepEqual(guide.second, [['alice', 'Alicia']]);
+assert.equal(guide.afterConsumption, 2);
+assert.deepEqual(await guide.asyncGuide(), [4]);
