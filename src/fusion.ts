@@ -83,6 +83,7 @@ function* fusedEntries<S, T>(source: Iterable<Entry<S>>, compile: Compile<S, T>)
 }
 
 interface Fused<T> extends Iterable<Entry<T>> {
+  consume(emit: Sink<T>): void;
   where(predicate: (value: T, key: string) => boolean): Fused<T>;
   map<U>(fn: (value: T, key: string) => U): Fused<U>;
 }
@@ -99,6 +100,13 @@ class Plan<S, T> implements Fused<T> {
     return this.single ? this.single() : fusedEntries(this.source, this.compile);
   }
 
+  consume(emit: Sink<T>): void {
+    const consume = this.compile(emit);
+    for (const entry of this.source) {
+      consume(entry[1], entry[0]);
+    }
+  }
+
   where(predicate: (value: T, key: string) => boolean): Fused<T> {
     const { source, compile } = this;
     return new Plan(source, emit => compile((value, key) => {
@@ -112,6 +120,19 @@ class Plan<S, T> implements Fused<T> {
     const { source, compile } = this;
     return new Plan(source, emit => compile((value, key) => emit(fn(value, key), key)));
   }
+}
+
+/**
+ * @description Identifies a library-owned fused plan for complete terminal consumption, leaving ordinary sources on their iterator path.
+ * @param {Iterable<Entry<T>>} source - Repeatable plan or ordinary keyed source.
+ * @returns {Fused<T> | undefined} Fused plan or undefined for an ordinary source.
+ * @example
+ * ```ts
+ * terminalPlan(fuseMap([["a", 1]], value => value))?.consume(value => console.log(value));
+ * ```
+ */
+export function terminalPlan<T>(source: Iterable<Entry<T>>): Fused<T> | undefined {
+  return isFused(source) ? source : undefined;
 }
 
 function isFused<T>(source: Iterable<Entry<T>>): source is Fused<T> {

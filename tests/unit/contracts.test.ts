@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  COUNT, ENTRIES, FIND, FIRST, GROUP_BY, LAZY, LIMIT, MAP, PICK, REDUCE,
-  SOME, SORT, TO_OBJECT, VALUES, WHERE, createQueryable,
+  COUNT, ENTRIES, FIND, FIRST, GROUP_BY, KEYS, LAZY, LIMIT, MAP, PICK, REDUCE,
+  SOME, SORT, TO_OBJECT, VALUES, WHERE, createQueryable, createQuerySequence,
 } from "../../src/index.js";
 import type { QuerySequence } from "../../src/index.js";
 
@@ -109,6 +109,86 @@ describe.each(modes)("%s composition contracts", mode => {
 });
 
 describe("lazy consumption boundaries", () => {
+  it("fused full terminals: preserve emitted undefined, original keys, callback order and fresh consumption", () => {
+    const trace: string[] = [];
+    let closed = 0;
+    const query = createQuerySequence<number>(function* () {
+      try {
+        yield ["a", 1];
+        yield ["b", 2];
+        yield ["c", 3];
+      } finally {
+        closed++;
+      }
+    })[WHERE]((value, key) => {
+      trace.push(`where:${key}`);
+      return value !== 2;
+    })[MAP]((value, key) => {
+      trace.push(`map:${key}`);
+      return value === 1 ? undefined : value;
+    });
+    const expectedTrace = ["where:a", "map:a", "where:b", "where:c", "map:c"];
+    expect(query[VALUES]()).toEqual([undefined, 3]);
+    expect(query[KEYS]()).toEqual(["a", "c"]);
+    expect(query[COUNT]()).toBe(2);
+    expect(query[REDUCE]((keys, _value, key) => keys + key, "")).toBe("ac");
+    expect(trace).toEqual(Array.from({ length: 4 }, () => expectedTrace).flat());
+    expect(closed).toBe(4);
+    expect(query[FIRST]()).toBeUndefined();
+    expect(trace.slice(-2)).toEqual(["where:a", "map:a"]);
+    expect(closed).toBe(5);
+  });
+
+  it("fused REDUCE: downstream failure takes precedence over iterator cleanup failure", () => {
+    const failure = Symbol("reduce");
+    const cleanup = Symbol("cleanup");
+    let closed = 0;
+    const query = createQuerySequence<number>(() => ({
+      [Symbol.iterator]() {
+        return {
+          next: () => ({ done: false as const, value: ["a", 1] as const }),
+          return() {
+            closed++;
+            throw cleanup;
+          },
+        };
+      },
+    }))[MAP](value => value)[WHERE](Boolean);
+    let caught: unknown;
+    try {
+      query[REDUCE](() => { throw failure; }, 0);
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBe(failure);
+    expect(closed).toBe(1);
+  });
+
+  it("fused KEYS: mapping failure closes the source and preserves the thrown value", () => {
+    const failure = Symbol("map");
+    const cleanup = Symbol("cleanup");
+    let closed = 0;
+    const query = createQuerySequence<number>(() => ({
+      [Symbol.iterator]() {
+        return {
+          next: () => ({ done: false as const, value: ["a", 1] as const }),
+          return() {
+            closed++;
+            throw cleanup;
+          },
+        };
+      },
+    }))[WHERE](Boolean)[MAP](() => { throw failure; });
+    let caught: unknown;
+    try {
+      query[KEYS]();
+    } catch (error) {
+      caught = error;
+    }
+    expect(caught).toBe(failure);
+    expect(closed).toBe(1);
+  });
+
   it("LAZY: live record mutation during traversal -> skip deleted keys, read changed values, repeat with fresh keys", () => {
     const source = createQueryable({ a: 1, b: 2, c: 3 });
     const trace: string[] = [];

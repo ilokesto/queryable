@@ -43,7 +43,7 @@ import {
 } from "./windows.js";
 import type { EntryBuffer, EntryPair, WindowOperations } from "./windows.js";
 
-import { defer, filterEntries, fuseMap, fuseWhere, mapEntries } from "./fusion.js";
+import { defer, filterEntries, fuseMap, fuseWhere, mapEntries, terminalPlan } from "./fusion.js";
 
 import { BFS, DFS, traversalDepth, traversalEntries } from "./traversal.js";
 import type { ChildrenSelector, TraversalKeySelector, TraversalNode, TraversalOptions } from "./traversal.js";
@@ -1086,8 +1086,15 @@ const terminals = {
    * ```
    */
   [KEYS]<T>(this: Source<T>): string[] {
+    const source = this[ITERATE]();
+    const plan = terminalPlan(source);
+    if (plan) {
+      const keys: string[] = [];
+      plan.consume((_value, key) => { keys.push(key); });
+      return keys;
+    }
     const keys: string[] = [];
-    for (const entry of this[ITERATE]()) {
+    for (const entry of source) {
       keys.push(entry[0]);
     }
     return keys;
