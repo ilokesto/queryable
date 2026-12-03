@@ -28,6 +28,12 @@ CPU profile, trace and autocomplete run separately. No correctness timing
 threshold is added. The output directory contains raw logs and CPU/trace files;
 the temporary consumer is retained for inspection.
 
+The measurements below are the initial eight-root `main` workload.
+After independent review uncovered a previously emitted generic declaration
+compatibility case, the harness was extended with a separate `legacy`
+workload, without changing the eight measured roots. See `RESULTS.md` for
+the final paired measurements and the rejected initial candidate.
+
 ## Measurements
 
 | Run | Check (s) | Total (s) | Instantiations | Types | Memory (K) |

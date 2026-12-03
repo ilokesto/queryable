@@ -10,9 +10,7 @@ const prelude = `
 import { createQueryable, pipe, where, map, values } from "@ilokesto/queryable";
 import type { Queryable, QuerySequence } from "@ilokesto/queryable";
 const q = createQueryable<string | number>({ a: "a", b: 2 });
-type Mapped<Q,U> = Q extends Record<string,unknown>
-  ? Q extends Queryable<unknown> ? Queryable<U> : QuerySequence<U>
-  : QuerySequence<U>;
+type Mapped<Q,U> = Q extends Queryable<unknown> ? Queryable<U> : QuerySequence<U>;
 type Equal<A,B> = (<T>() => T extends A ? 1 : 2) extends (<T>() => T extends B ? 1 : 2) ? true : false;
 declare function check<T extends true>(): void;
 declare const union: Queryable<number> | QuerySequence<number>;

@@ -130,6 +130,7 @@ test('packed package: ESM and downstream declarations -> executable imports and 
 
   const downstream = ts.createProgram([
     path.join(consumer, 'downstream.ts'), path.join(consumer, 'functional-downstream.ts'),
+    path.join(consumer, 'functional-legacy-client.ts'),
     path.join(consumer, 'modules-downstream.ts'),
   ], { ...options, noEmit: true });
   const downstreamDiagnostics = ts.getPreEmitDiagnostics(downstream);

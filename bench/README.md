@@ -72,8 +72,8 @@ modules and run `fusion-short.mjs`; use `--smoke` only as a harness check.
 [`type-cost/BASELINE.md`](./type-cost/BASELINE.md) and
 [`type-cost/RESULTS.md`](./type-cost/RESULTS.md) describe the fixed packed
 NodeNext consumer workload, repeated compiler counters, trace and
-autocomplete findings, the accepted structural-classification optimization,
-and a rejected type-inference shortcut. Compiler timings are evidence only,
+autocomplete findings, the accepted member-declaration ordering optimization,
+and rejected type-inference shortcuts. Compiler timings are evidence only,
 never correctness thresholds; the same structural receiver contracts are
 checked by the packed consumer test.
 

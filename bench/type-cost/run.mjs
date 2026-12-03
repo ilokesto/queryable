@@ -30,6 +30,7 @@ const opts = ["--target", "es2022", "--module", "nodenext", "--moduleResolution"
   "--noUncheckedIndexedAccess", "--exactOptionalPropertyTypes", "--verbatimModuleSyntax", "--types", "./empty"];
 writeFileSync(join(consumer, "empty.d.ts"), "");
 const main = ["consumer.ts", "streams.ts", "functional.ts", "modules.ts", "shape.ts", "migration-example.ts", "family-examples.ts", "deep.ts"];
+const legacy = ["functional-contracts.ts", "functional-legacy-client.ts"];
 const run = (args, allowErrors = false) => {
   try {
     return execFileSync(process.execPath, [tsc, ...opts, ...args], { cwd: consumer, encoding: "utf8", maxBuffer: 8 * 1024 * 1024 });
@@ -45,19 +46,22 @@ const meta = {
   node: process.version, typescript: ts.version,
   pnpm: execFileSync("pnpm", ["--version"], { encoding: "utf8" }).trim(),
   platform: process.platform, architecture: process.arch, declarationSHA256: hash.digest("hex"),
-  package: packed.name, version: packed.version, runs: 5, work,
+  package: packed.name, version: packed.version, runs: 5, workloads: { main, legacy }, work,
 };
 writeFileSync(join(out, "metadata.json"), JSON.stringify(meta, null, 2) + "\n");
-for (let i = 1; i <= meta.runs; i++) {
-  const text = run(["--noEmit", "--extendedDiagnostics", ...main]);
-  writeFileSync(join(out, `run-${i}.txt`), text);
-  console.log(`measurement ${i}: ${text.match(/Check time:.*$/m)?.[0]}`);
+for (const [name, roots] of Object.entries(meta.workloads)) {
+  for (let i = 1; i <= meta.runs; i++) {
+    const text = run(["--noEmit", "--extendedDiagnostics", ...roots]);
+    const prefix = name === "main" ? "" : `${name}-`;
+    writeFileSync(join(out, `${prefix}run-${i}.txt`), text);
+    console.log(`${name} measurement ${i}: ${text.match(/Check time:.*$/m)?.[0]}`);
+  }
 }
 run(["--declaration", "--emitDeclarationOnly", "--outDir", "dist", ...main]);
 writeFileSync(join(out, "deep.d.ts.txt"), readFileSync(join(consumer, "dist/deep.d.ts")));
 run(["--declaration", "--emitDeclarationOnly", "--outDir", "contract-output", "functional-contracts.ts"]);
 writeFileSync(join(out, "contracts.d.ts.txt"), readFileSync(join(consumer, "contract-output/functional-contracts.d.ts")));
-writeFileSync(join(out, "downstream.txt"), run(["--noEmit", "downstream.ts", "deep-downstream.ts"]));
+writeFileSync(join(out, "downstream.txt"), run(["--noEmit", "downstream.ts", "deep-downstream.ts", "functional-legacy-client.ts"]));
 const invalidPrograms = {
   "invalid.ts": [[7, 2684], [9, 2684], [10, 2345], [11, 2345], [12, 2769],
     [13, 2322], [14, 2322], [15, 2339], [17, 2540]],
@@ -74,6 +78,8 @@ for (const [file, expected] of Object.entries(invalidPrograms)) {
 }
 run(["--noEmit", "--generateCpuProfile", join(out, "cpu.cpuprofile"), ...main]);
 run(["--noEmit", "--generateTrace", join(out, "trace"), ...main]);
+run(["--noEmit", "--generateCpuProfile", join(out, "legacy-cpu.cpuprofile"), ...legacy]);
+run(["--noEmit", "--generateTrace", join(out, "legacy-trace"), ...legacy]);
 
 const probe = join(consumer, "probe.ts");
 const source = `import {createQueryable, WHERE, MAP} from "@ilokesto/queryable";

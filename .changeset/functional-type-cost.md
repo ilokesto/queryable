@@ -2,4 +2,4 @@
 "@ilokesto/queryable": patch
 ---
 
-Reduce structural type checking in functional query stages without changing receiver requirements, inferred record or sequence results, or runtime behavior.
+Reduce recursive TypeScript structural-checking costs by ordering a simple operation declaration first, without changing signatures, receiver requirements, inferred results, or runtime behavior.
