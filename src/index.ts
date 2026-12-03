@@ -81,8 +81,8 @@ export type { ChildrenSelector, TraversalContext, TraversalKeySelector, Traversa
 export { DuplicateKeyError } from "./entries.js";
 export type { EntrySourceFactory, KeyCollisionPolicy } from "./entries.js";
 export {
-  compose, count, entries, find, first, lazy, limit, map, pick, pipe,
-  reduce, some, sort, toObject, values, where,
+  compose, count, entries, find, first, lazy, limit, map, mapQuery, pick, pipe,
+  reduce, some, sort, toObject, values, where, whereQuery,
 } from "./functional.js";
 export { createShapeQueryable } from "./shape.js";
 export type { ShapeEntry, ShapeQueryable, ShapeSnapshot } from "./shape.js";

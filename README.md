@@ -42,6 +42,33 @@ const names = users
 
 `PICK` selects record keys, not fields inside values. After `SORT`, use `VALUES` or `ENTRIES` to preserve order. Lazy views rerun on each consumption; values remain shallow references.
 
+### Functional operators
+
+Use `whereQuery(query, predicate)` and `mapQuery(query, mapper)` from
+`@ilokesto/queryable/operators` when you want callback types inferred from
+the receiver, including inside a pipeline:
+
+```ts
+import { createQueryable } from "@ilokesto/queryable";
+import { mapQuery, pipe, values, whereQuery } from "@ilokesto/queryable/operators";
+
+const mixed = createQueryable<string | number>({ a: "hello", b: 42 });
+const lengths = pipe(
+  mixed,
+  query => whereQuery(query, value => typeof value === "string"),
+  query => mapQuery(query, value => value.length),
+  values,
+); // number[]: [5]
+```
+
+Both operators preserve original keys and record or sequence mode. Lazy
+inputs defer evaluation, and the callbacks receive `(value, originalKey)`.
+`whereQuery` requires a synchronous boolean predicate and supports type
+guards and `Boolean`; `mapQuery` keeps returned promises as values without
+awaiting them. The existing data-last `where(predicate)` and `map(mapper)`
+remain available for reusable stages; nested generic factories may require
+callback annotations.
+
 Records use native object key order. `LAZY` reads the constructed query record
 again on each consumption without memoization. Sorting and finite negative limits
 may buffer the upstream; grouping materializes immediately.

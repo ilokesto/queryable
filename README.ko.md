@@ -42,6 +42,33 @@ const names = users
 
 `PICK`은 값 내부 필드가 아닌 레코드 키를 선택합니다. `SORT` 이후에는 `VALUES`나 `ENTRIES`로 순서를 보존하세요. 지연 뷰는 소비할 때마다 다시 실행하며, 값은 얕은 참조를 공유합니다.
 
+### 함수형 연산자
+
+파이프라인 안에서도 수신 객체로부터 콜백 타입을 추론하려면
+`@ilokesto/queryable/operators`의 `whereQuery(query, predicate)`와
+`mapQuery(query, mapper)`를 사용하세요.
+
+```ts
+import { createQueryable } from "@ilokesto/queryable";
+import { mapQuery, pipe, values, whereQuery } from "@ilokesto/queryable/operators";
+
+const mixed = createQueryable<string | number>({ a: "hello", b: 42 });
+const lengths = pipe(
+  mixed,
+  query => whereQuery(query, value => typeof value === "string"),
+  query => mapQuery(query, value => value.length),
+  values,
+); // number[]: [5]
+```
+
+두 연산자는 원래 키와 레코드·시퀀스 모드를 유지합니다. 지연 입력은
+소비 시점까지 실행을 미루며, 콜백은 `(value, originalKey)`를 받습니다.
+`whereQuery`는 동기 boolean 조건식과 타입 가드, `Boolean`을 지원하고,
+`mapQuery`는 반환된 Promise를 기다리지 않고 값으로 유지합니다.
+기존 data-last `where(predicate)`와 `map(mapper)`는 재사용 가능한
+단계에 계속 사용할 수 있으며, 중첩된 generic 팩토리에는 콜백 타입
+주석이 필요할 수 있습니다.
+
 레코드는 네이티브 객체 키 순서를 따릅니다. `LAZY`는 메모이제이션 없이
 소비할 때마다 생성된 쿼리 레코드를 다시 읽습니다. 정렬과 유한 음수 제한은
 upstream을 버퍼링할 수 있고 그룹화는 즉시 실행됩니다.
