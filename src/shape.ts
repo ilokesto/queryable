@@ -1,4 +1,4 @@
-import { COUNT, ENTRIES, FIRST, MAP, PICK, TO_OBJECT, VALUES, WHERE } from "./index.js";
+import { COUNT, ENTRIES, FIRST, MAP, PICK, TO_OBJECT, VALUES, WHERE } from "./core-symbols.js";
 
 /** A union of correlated, readonly tuples for the string keys of a shape. */
 export type ShapeEntry<S extends object> = {

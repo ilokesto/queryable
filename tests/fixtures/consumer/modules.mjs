@@ -19,6 +19,7 @@ if (first === "@ilokesto/queryable/operators") {
 if (first === "@ilokesto/queryable/symbols") {
   assert.ok(firstLoaded.includes("symbols.js"));
   assert.ok(!firstLoaded.includes("index.js"));
+  assert.ok(!firstLoaded.includes("sync.js"));
   assert.ok(!firstLoaded.includes("async.js"));
   assert.ok(!firstLoaded.includes("functional.js"));
 }
@@ -50,6 +51,6 @@ assert.equal(chained[symbols.VALUES], source[symbols.VALUES]);
 assert.deepEqual(operators.values(chained), [2, 3]);
 assert.deepEqual(await root.createAsyncQuerySequence(() => [["a", 3]])[symbols.VALUES](), [3]);
 
-for (const subpath of ["functional", "core-symbols", "dist/index.js", "operators/where", "missing"]) {
+for (const subpath of ["functional", "core-symbols", "sync", "dist/sync.js", "dist/index.js", "operators/where", "missing"]) {
   await assert.rejects(import(`@ilokesto/queryable/${subpath}`), { code: "ERR_PACKAGE_PATH_NOT_EXPORTED" });
 }
