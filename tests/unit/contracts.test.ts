@@ -109,6 +109,35 @@ describe.each(modes)("%s composition contracts", mode => {
 });
 
 describe("lazy consumption boundaries", () => {
+  it("LAZY: live record mutation during traversal -> skip deleted keys, read changed values, repeat with fresh keys", () => {
+    const source = createQueryable({ a: 1, b: 2, c: 3 });
+    const trace: string[] = [];
+    const query = source[LAZY]()[MAP]((value, key) => {
+      trace.push(key);
+      if (key === "a") {
+        delete source.b;
+        source.d = 4;
+        source.c = 30;
+      }
+      return value;
+    });
+    expect(query[ENTRIES]()).toEqual([["a", 1], ["c", 30]]);
+    expect(query[ENTRIES]()).toEqual([["a", 1], ["c", 30], ["d", 4]]);
+    expect(trace).toEqual(["a", "c", "a", "c", "d"]);
+  });
+
+  it("LAZY: custom prototype -> inherited key made own before visitation is observed", () => {
+    const source = createQueryable({ a: 1, c: 3 });
+    const prototype = Object.create(Object.getPrototypeOf(source));
+    Object.defineProperty(prototype, "b", { value: 2, enumerable: true, writable: true });
+    Object.setPrototypeOf(source, prototype);
+    const query = source[LAZY]()[MAP]((value, key) => {
+      if (key === "a") { source.b = 20; }
+      return value;
+    });
+    expect(query[ENTRIES]()).toEqual([["a", 1], ["c", 3], ["b", 20]]);
+  });
+
   const barriers = [
     ["SORT", (query: QuerySequence<number>) => query[SORT]((a, b) => b - a), 3],
     ["PICK", (query: QuerySequence<number>) => query[PICK]("c", "a"), 3],

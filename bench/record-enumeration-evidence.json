@@ -1,0 +1,5431 @@
+{
+  "revision": "723eb5d25139055cada87231776c9ad9432ab669",
+  "measurements": {
+    "baseline": {
+      "node": "v24.22.1",
+      "v8": "13.6.233.17-node.58",
+      "arch": "arm64",
+      "cpu": "Apple M4 Pro",
+      "dist": "/tmp/queryable-record107.MEM7r3/baseline",
+      "contracts": {
+        "dynamic": {
+          "first": [
+            [
+              "a",
+              1
+            ],
+            [
+              "c",
+              30
+            ]
+          ],
+          "second": [
+            [
+              "a",
+              1
+            ],
+            [
+              "c",
+              30
+            ],
+            [
+              "d",
+              4
+            ]
+          ],
+          "trace": [
+            "a",
+            "c",
+            "a",
+            "c",
+            "d"
+          ]
+        },
+        "enumerability": [
+          [
+            "a",
+            1
+          ],
+          [
+            "b",
+            2
+          ],
+          [
+            "c",
+            3
+          ]
+        ],
+        "inherited-becomes-own": [
+          [
+            "a",
+            1
+          ],
+          [
+            "c",
+            3
+          ],
+          [
+            "b",
+            20
+          ]
+        ],
+        "ordering-getters-short-circuit": {
+          "prefix": [
+            [
+              "2",
+              2
+            ],
+            [
+              "10",
+              10
+            ],
+            [
+              "__proto__",
+              3
+            ]
+          ],
+          "trace": [
+            "b"
+          ],
+          "late": [
+            "late"
+          ]
+        },
+        "reentry": {
+          "value": [
+            1,
+            2
+          ],
+          "trace": [
+            "outer:a",
+            "inner:a",
+            "inner:b",
+            "outer:b"
+          ]
+        }
+      },
+      "results": [
+        {
+          "size": 64,
+          "name": "key-snapshot",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.368666999999995,
+              "preGCHeapDelta": 668800,
+              "postGCHeapDelta": -2416
+            },
+            {
+              "ms": 1.4658330000000035,
+              "preGCHeapDelta": 638016,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.4936250000000015,
+              "preGCHeapDelta": 638624,
+              "postGCHeapDelta": 304
+            },
+            {
+              "ms": 1.4422079999999937,
+              "preGCHeapDelta": 635320,
+              "postGCHeapDelta": 712
+            },
+            {
+              "ms": 1.4727499999999978,
+              "preGCHeapDelta": 637088,
+              "postGCHeapDelta": 416
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "native-prefix-for-in",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.8260000000000005,
+              "preGCHeapDelta": 1815776,
+              "postGCHeapDelta": -3040
+            },
+            {
+              "ms": 1.7797089999999969,
+              "preGCHeapDelta": 1810304,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.8015830000000008,
+              "preGCHeapDelta": 1810304,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.7930840000000074,
+              "preGCHeapDelta": 1810304,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.7611249999999927,
+              "preGCHeapDelta": 1810304,
+              "postGCHeapDelta": -880
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "native-prefix-keys",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.664874999999995,
+              "preGCHeapDelta": 1896560,
+              "postGCHeapDelta": -2824
+            },
+            {
+              "ms": 1.6606660000000062,
+              "preGCHeapDelta": 1892056,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.6128329999999949,
+              "preGCHeapDelta": 1892056,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.6359580000000022,
+              "preGCHeapDelta": 1892056,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.6177080000000075,
+              "preGCHeapDelta": 1893360,
+              "postGCHeapDelta": -1072
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "first-pull",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.72037499999999,
+              "preGCHeapDelta": 972752,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.6953749999999985,
+              "preGCHeapDelta": 972752,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.7207499999999953,
+              "preGCHeapDelta": 972752,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.8881250000000023,
+              "preGCHeapDelta": 983224,
+              "postGCHeapDelta": 152
+            },
+            {
+              "ms": 1.6987080000000105,
+              "preGCHeapDelta": 655568,
+              "postGCHeapDelta": -18344
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "first",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.5509999999999877,
+              "preGCHeapDelta": 1711272,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.5755410000000012,
+              "preGCHeapDelta": 1711272,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.6552500000000094,
+              "preGCHeapDelta": 1711272,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.6590829999999954,
+              "preGCHeapDelta": 1711272,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.5856249999999932,
+              "preGCHeapDelta": 1396096,
+              "postGCHeapDelta": -8592
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "count",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 6.148042000000004,
+              "preGCHeapDelta": 1001096,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 6.10529200000002,
+              "preGCHeapDelta": 1001096,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 6.036124999999998,
+              "preGCHeapDelta": 1001096,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 6.084041999999982,
+              "preGCHeapDelta": 1004176,
+              "postGCHeapDelta": 2304
+            },
+            {
+              "ms": 6.0946659999999895,
+              "preGCHeapDelta": 1001096,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "short-prefix",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 3.359583999999984,
+              "preGCHeapDelta": 696704,
+              "postGCHeapDelta": -4832
+            },
+            {
+              "ms": 3.2042920000000095,
+              "preGCHeapDelta": 664776,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 3.160209000000009,
+              "preGCHeapDelta": 680800,
+              "postGCHeapDelta": -1952
+            },
+            {
+              "ms": 3.241500000000002,
+              "preGCHeapDelta": 672200,
+              "postGCHeapDelta": 1400
+            },
+            {
+              "ms": 3.0865420000000086,
+              "preGCHeapDelta": 664776,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "short-full",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 9.490499999999997,
+              "preGCHeapDelta": 571560,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 9.211083000000002,
+              "preGCHeapDelta": 560776,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 9.918833000000006,
+              "preGCHeapDelta": 585448,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 9.930125000000004,
+              "preGCHeapDelta": 621760,
+              "postGCHeapDelta": 4504
+            },
+            {
+              "ms": 9.324416999999983,
+              "preGCHeapDelta": 531912,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "values",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 6.42229199999997,
+              "preGCHeapDelta": 1959296,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 6.485208,
+              "preGCHeapDelta": 1959296,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 6.978958999999975,
+              "preGCHeapDelta": 1960000,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 6.656042000000014,
+              "preGCHeapDelta": 1963648,
+              "postGCHeapDelta": 2872
+            },
+            {
+              "ms": 6.422791000000018,
+              "preGCHeapDelta": 1959296,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "end-to-end-prefix",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 8.596458999999982,
+              "preGCHeapDelta": 673400,
+              "postGCHeapDelta": -1008
+            },
+            {
+              "ms": 8.607041000000038,
+              "preGCHeapDelta": 677512,
+              "postGCHeapDelta": -3128
+            },
+            {
+              "ms": 8.516875000000027,
+              "preGCHeapDelta": 666384,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 8.739999999999952,
+              "preGCHeapDelta": 703216,
+              "postGCHeapDelta": -6432
+            },
+            {
+              "ms": 8.425332999999966,
+              "preGCHeapDelta": 666312,
+              "postGCHeapDelta": 40
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "key-snapshot",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.9401659999999765,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": -96
+            },
+            {
+              "ms": 2.2559589999999616,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.4037500000000023,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.077875000000006,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.232208000000014,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "native-prefix-for-in",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.370749999999987,
+              "preGCHeapDelta": 2754568,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.7474579999999946,
+              "preGCHeapDelta": 2754568,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.243041000000005,
+              "preGCHeapDelta": 2754568,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.3886249999999905,
+              "preGCHeapDelta": 2773728,
+              "postGCHeapDelta": 19272
+            },
+            {
+              "ms": 2.1968330000000265,
+              "preGCHeapDelta": 2754760,
+              "postGCHeapDelta": -32
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "native-prefix-keys",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.5710829999999874,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 352
+            },
+            {
+              "ms": 2.4058750000000373,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.344167000000027,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.234874999999988,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.288041000000021,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "first-pull",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.197666999999967,
+              "preGCHeapDelta": 2755512,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.262207999999987,
+              "preGCHeapDelta": 2755512,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.1043750000000045,
+              "preGCHeapDelta": 2755512,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.2806659999999965,
+              "preGCHeapDelta": 2755512,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.340167000000008,
+              "preGCHeapDelta": 2755512,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "first",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.4514159999999947,
+              "preGCHeapDelta": 2753736,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.3725829999999632,
+              "preGCHeapDelta": 2753736,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.3339999999999463,
+              "preGCHeapDelta": 2753736,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.0478329999999687,
+              "preGCHeapDelta": 2753736,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.1832090000000335,
+              "preGCHeapDelta": 2753736,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "count",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 7.053457999999978,
+              "preGCHeapDelta": 3915760,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 7.375415999999973,
+              "preGCHeapDelta": 3915760,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 7.16658300000006,
+              "preGCHeapDelta": 3915760,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 7.4284999999999854,
+              "preGCHeapDelta": 3915760,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 7.376292000000035,
+              "preGCHeapDelta": 3915760,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "short-prefix",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.302832999999964,
+              "preGCHeapDelta": 2957184,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.4166669999999613,
+              "preGCHeapDelta": 2957184,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.206042000000025,
+              "preGCHeapDelta": 2957184,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.3125420000000076,
+              "preGCHeapDelta": 2957184,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.4772499999999127,
+              "preGCHeapDelta": 2957184,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "short-full",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 11.351625000000013,
+              "preGCHeapDelta": 3161112,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.296124999999961,
+              "preGCHeapDelta": 3197816,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.001499999999965,
+              "preGCHeapDelta": 3072128,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.473292000000015,
+              "preGCHeapDelta": 2713848,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 10.894709000000034,
+              "preGCHeapDelta": 2699128,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "values",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 7.725542000000019,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 7.493792000000099,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 7.326207999999951,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 7.365042000000017,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 7.560042000000067,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "end-to-end-prefix",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 13.960708000000068,
+              "preGCHeapDelta": 5993200,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.513124999999945,
+              "preGCHeapDelta": 6002752,
+              "postGCHeapDelta": 200
+            },
+            {
+              "ms": 13.58629099999996,
+              "preGCHeapDelta": 5993200,
+              "postGCHeapDelta": 56
+            },
+            {
+              "ms": 14.461166000000048,
+              "preGCHeapDelta": 6002752,
+              "postGCHeapDelta": 2856
+            },
+            {
+              "ms": 12.87749999999994,
+              "preGCHeapDelta": 6012136,
+              "postGCHeapDelta": 18848
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "key-snapshot",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 11.438749999999914,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.499625000000037,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.514999999999986,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.416540999999938,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.868542000000048,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "native-prefix-for-in",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 12.044708000000014,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.910375000000045,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.005874999999946,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.035291999999913,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.042332999999985,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "native-prefix-keys",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 12.60679099999993,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.09575000000018,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.845833999999968,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.578500000000076,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.16554199999996,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "first-pull",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 10.705917,
+              "preGCHeapDelta": 3157120,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.96400000000017,
+              "preGCHeapDelta": 3157120,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.455041999999821,
+              "preGCHeapDelta": 3157120,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.939292000000023,
+              "preGCHeapDelta": 3157120,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 10.808708999999908,
+              "preGCHeapDelta": 3157120,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "first",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 16.379500000000007,
+              "preGCHeapDelta": 3150592,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 18.122249999999894,
+              "preGCHeapDelta": 3150592,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.168666999999914,
+              "preGCHeapDelta": 3150592,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.971416999999974,
+              "preGCHeapDelta": 3150592,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.64629100000002,
+              "preGCHeapDelta": 3150592,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "count",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 17.984416999999894,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 18.212833000000046,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 18.06116700000007,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 17.246417000000065,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 17.854208999999855,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "short-prefix",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 11.599999999999909,
+              "preGCHeapDelta": 3189928,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.001709000000119,
+              "preGCHeapDelta": 3189928,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.498166999999967,
+              "preGCHeapDelta": 3189928,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.093165999999883,
+              "preGCHeapDelta": 3189928,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.114000000000033,
+              "preGCHeapDelta": 3189928,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "short-full",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 23.042915999999877,
+              "preGCHeapDelta": 10173024,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 23.45179200000007,
+              "preGCHeapDelta": 10091968,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 22.65387499999997,
+              "preGCHeapDelta": 10089176,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 23.24287500000014,
+              "preGCHeapDelta": 10091968,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 22.979458000000022,
+              "preGCHeapDelta": 10173024,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "values",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 18.936332999999877,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 18.518499999999904,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 18.720875000000206,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 18.070416000000023,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 19.38483300000007,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "end-to-end-prefix",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 38.63170800000012,
+              "preGCHeapDelta": 25799368,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 42.328583999999864,
+              "preGCHeapDelta": 25799368,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 41.96883300000013,
+              "preGCHeapDelta": 25799368,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 40.503375000000005,
+              "preGCHeapDelta": 25799368,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 39.64079200000015,
+              "preGCHeapDelta": 25799368,
+              "postGCHeapDelta": 128
+            }
+          ]
+        }
+      ]
+    },
+    "keys": {
+      "node": "v24.22.1",
+      "v8": "13.6.233.17-node.58",
+      "arch": "arm64",
+      "cpu": "Apple M4 Pro",
+      "dist": "/tmp/queryable-record107.MEM7r3/keys",
+      "contracts": {
+        "dynamic": {
+          "first": [
+            [
+              "a",
+              1
+            ],
+            [
+              "c",
+              30
+            ]
+          ],
+          "second": [
+            [
+              "a",
+              1
+            ],
+            [
+              "c",
+              30
+            ],
+            [
+              "d",
+              4
+            ]
+          ],
+          "trace": [
+            "a",
+            "c",
+            "a",
+            "c",
+            "d"
+          ]
+        },
+        "enumerability": [
+          [
+            "a",
+            1
+          ],
+          [
+            "b",
+            2
+          ],
+          [
+            "c",
+            3
+          ]
+        ],
+        "inherited-becomes-own": [
+          [
+            "a",
+            1
+          ],
+          [
+            "c",
+            3
+          ]
+        ],
+        "ordering-getters-short-circuit": {
+          "prefix": [
+            [
+              "2",
+              2
+            ],
+            [
+              "10",
+              10
+            ],
+            [
+              "__proto__",
+              3
+            ]
+          ],
+          "trace": [
+            "b"
+          ],
+          "late": [
+            "late"
+          ]
+        },
+        "reentry": {
+          "value": [
+            1,
+            2
+          ],
+          "trace": [
+            "outer:a",
+            "inner:a",
+            "inner:b",
+            "outer:b"
+          ]
+        }
+      },
+      "results": [
+        {
+          "size": 64,
+          "name": "key-snapshot",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.2925830000000005,
+              "preGCHeapDelta": 637808,
+              "postGCHeapDelta": -2464
+            },
+            {
+              "ms": 1.4705409999999972,
+              "preGCHeapDelta": 637968,
+              "postGCHeapDelta": 64
+            },
+            {
+              "ms": 1.3459999999999965,
+              "preGCHeapDelta": 669616,
+              "postGCHeapDelta": 304
+            },
+            {
+              "ms": 1.3859580000000022,
+              "preGCHeapDelta": 635320,
+              "postGCHeapDelta": 712
+            },
+            {
+              "ms": 1.3930420000000012,
+              "preGCHeapDelta": 637088,
+              "postGCHeapDelta": 416
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "native-prefix-for-in",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.681625000000004,
+              "preGCHeapDelta": 1815776,
+              "postGCHeapDelta": -3040
+            },
+            {
+              "ms": 1.6603330000000014,
+              "preGCHeapDelta": 1809800,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.7459580000000017,
+              "preGCHeapDelta": 1809800,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.6940840000000037,
+              "preGCHeapDelta": 1809800,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.6328340000000026,
+              "preGCHeapDelta": 1809800,
+              "postGCHeapDelta": -880
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "native-prefix-keys",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.6059589999999986,
+              "preGCHeapDelta": 1896560,
+              "postGCHeapDelta": -2824
+            },
+            {
+              "ms": 1.5885419999999897,
+              "preGCHeapDelta": 1892056,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.57891699999999,
+              "preGCHeapDelta": 1892056,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.6191670000000045,
+              "preGCHeapDelta": 1892056,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.5857500000000044,
+              "preGCHeapDelta": 1893360,
+              "postGCHeapDelta": -1072
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "first-pull",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.6990000000000123,
+              "preGCHeapDelta": 959608,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.5908750000000111,
+              "preGCHeapDelta": 959608,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.610749999999996,
+              "preGCHeapDelta": 959608,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.783582999999993,
+              "preGCHeapDelta": 966616,
+              "postGCHeapDelta": 152
+            },
+            {
+              "ms": 1.6519579999999934,
+              "preGCHeapDelta": 649096,
+              "postGCHeapDelta": -10448
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "first",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.5000829999999894,
+              "preGCHeapDelta": 1689584,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.4556669999999912,
+              "preGCHeapDelta": 1689584,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.444500000000005,
+              "preGCHeapDelta": 1689584,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.5547500000000127,
+              "preGCHeapDelta": 1689584,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.4773750000000234,
+              "preGCHeapDelta": 1372128,
+              "postGCHeapDelta": -8592
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "count",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 5.01929100000001,
+              "preGCHeapDelta": 989288,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 4.916958000000022,
+              "preGCHeapDelta": 989288,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 5.036875000000009,
+              "preGCHeapDelta": 989288,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 5.091584000000012,
+              "preGCHeapDelta": 992368,
+              "postGCHeapDelta": 2304
+            },
+            {
+              "ms": 5.034207999999978,
+              "preGCHeapDelta": 989288,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "short-prefix",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 3.31887500000002,
+              "preGCHeapDelta": 681400,
+              "postGCHeapDelta": -4832
+            },
+            {
+              "ms": 3.139458999999988,
+              "preGCHeapDelta": 657128,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 3.135499999999979,
+              "preGCHeapDelta": 668704,
+              "postGCHeapDelta": -1952
+            },
+            {
+              "ms": 3.2163749999999993,
+              "preGCHeapDelta": 647192,
+              "postGCHeapDelta": 1400
+            },
+            {
+              "ms": 2.9668330000000083,
+              "preGCHeapDelta": 655032,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "short-full",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 8.382207999999991,
+              "preGCHeapDelta": 583704,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 8.797583000000003,
+              "preGCHeapDelta": 580912,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 8.493625000000009,
+              "preGCHeapDelta": 580912,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 8.513499999999993,
+              "preGCHeapDelta": 546480,
+              "postGCHeapDelta": 4504
+            },
+            {
+              "ms": 8.537958999999972,
+              "preGCHeapDelta": 580912,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "values",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 5.3422500000000355,
+              "preGCHeapDelta": 1938488,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 5.427542000000017,
+              "preGCHeapDelta": 1938488,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 5.402458000000024,
+              "preGCHeapDelta": 1939192,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 5.484874999999988,
+              "preGCHeapDelta": 1942840,
+              "postGCHeapDelta": 2872
+            },
+            {
+              "ms": 5.38941699999998,
+              "preGCHeapDelta": 1938488,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "end-to-end-prefix",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 8.264207999999996,
+              "preGCHeapDelta": 672472,
+              "postGCHeapDelta": -1008
+            },
+            {
+              "ms": 8.278540999999962,
+              "preGCHeapDelta": 665456,
+              "postGCHeapDelta": -3128
+            },
+            {
+              "ms": 8.205291999999986,
+              "preGCHeapDelta": 668248,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 8.432458999999994,
+              "preGCHeapDelta": 691152,
+              "postGCHeapDelta": -6432
+            },
+            {
+              "ms": 8.154333000000008,
+              "preGCHeapDelta": 665384,
+              "postGCHeapDelta": 40
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "key-snapshot",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.2727499999999736,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": -96
+            },
+            {
+              "ms": 2.273124999999993,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.037750000000017,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.0545830000000365,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.0208749999999895,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "native-prefix-for-in",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.0277919999999767,
+              "preGCHeapDelta": 2754568,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.1703749999999786,
+              "preGCHeapDelta": 2754568,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.3414999999999964,
+              "preGCHeapDelta": 2754568,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.19158299999998,
+              "preGCHeapDelta": 2773728,
+              "postGCHeapDelta": 19272
+            },
+            {
+              "ms": 2.0442089999999666,
+              "preGCHeapDelta": 2754760,
+              "postGCHeapDelta": -32
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "native-prefix-keys",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.044832999999983,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 352
+            },
+            {
+              "ms": 2.0541670000000067,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.2447500000000105,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.057457999999997,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.0229170000000067,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "first-pull",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.032333000000051,
+              "preGCHeapDelta": 2755520,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.5211249999999836,
+              "preGCHeapDelta": 2755520,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.0542919999999754,
+              "preGCHeapDelta": 2755520,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.1986670000000004,
+              "preGCHeapDelta": 2755520,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.092624999999998,
+              "preGCHeapDelta": 2755520,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "first",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.0118329999999673,
+              "preGCHeapDelta": 2753744,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.3708750000000123,
+              "preGCHeapDelta": 2753744,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.4669580000000337,
+              "preGCHeapDelta": 2753744,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.1642499999999814,
+              "preGCHeapDelta": 2753744,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.3586670000000254,
+              "preGCHeapDelta": 2753744,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "count",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 5.9112499999999955,
+              "preGCHeapDelta": 3915792,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 6.0409159999999815,
+              "preGCHeapDelta": 3915792,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 5.872250000000008,
+              "preGCHeapDelta": 3915792,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 6.511124999999993,
+              "preGCHeapDelta": 3915792,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 5.963457999999946,
+              "preGCHeapDelta": 3915792,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "short-prefix",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.434417000000053,
+              "preGCHeapDelta": 2957208,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.1744169999999485,
+              "preGCHeapDelta": 2957208,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.3096250000000964,
+              "preGCHeapDelta": 2957208,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.1585830000000215,
+              "preGCHeapDelta": 2957208,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.0864589999999907,
+              "preGCHeapDelta": 2957208,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "short-full",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 10.085667000000058,
+              "preGCHeapDelta": 3577216,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 9.667791999999963,
+              "preGCHeapDelta": 3193880,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 10.60979199999997,
+              "preGCHeapDelta": 3007184,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 9.563750000000027,
+              "preGCHeapDelta": 2822000,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 9.725625000000036,
+              "preGCHeapDelta": 2716640,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "values",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 6.310416000000032,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 6.551750000000084,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 6.4662080000000515,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 6.226709000000028,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 6.139625000000024,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "end-to-end-prefix",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 12.459333000000015,
+              "preGCHeapDelta": 5993192,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.923457999999982,
+              "preGCHeapDelta": 6002744,
+              "postGCHeapDelta": 200
+            },
+            {
+              "ms": 12.861958000000072,
+              "preGCHeapDelta": 5993192,
+              "postGCHeapDelta": 56
+            },
+            {
+              "ms": 12.540499999999952,
+              "preGCHeapDelta": 6002744,
+              "postGCHeapDelta": 2856
+            },
+            {
+              "ms": 12.738375000000019,
+              "preGCHeapDelta": 5993192,
+              "postGCHeapDelta": 56
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "key-snapshot",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 11.390958000000069,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.225500000000011,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 10.759041000000025,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.220707999999945,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.131624999999985,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "native-prefix-for-in",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 11.321332999999981,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.252916999999911,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.525624999999991,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.465915999999993,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.567625000000021,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "native-prefix-keys",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 11.019917000000078,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.533167000000049,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.83179199999995,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.393041999999923,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.383916999999883,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "first-pull",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 11.53125,
+              "preGCHeapDelta": 3157024,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 10.903999999999996,
+              "preGCHeapDelta": 3157024,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.647958000000017,
+              "preGCHeapDelta": 3157024,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.23370900000009,
+              "preGCHeapDelta": 3157024,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.285166000000117,
+              "preGCHeapDelta": 3157024,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "first",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 11.513791999999967,
+              "preGCHeapDelta": 3150496,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.060083000000077,
+              "preGCHeapDelta": 3150496,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.525666999999885,
+              "preGCHeapDelta": 3150496,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.258166000000074,
+              "preGCHeapDelta": 3150496,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.254959000000099,
+              "preGCHeapDelta": 3150496,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "count",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 17.524291000000176,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 16.99412499999994,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 16.022042000000056,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 17.35354200000006,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 17.0674590000001,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "short-prefix",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 10.870124999999916,
+              "preGCHeapDelta": 3189832,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.97349999999983,
+              "preGCHeapDelta": 3189832,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.450583999999935,
+              "preGCHeapDelta": 3189832,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.388916999999992,
+              "preGCHeapDelta": 3189832,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.252457999999933,
+              "preGCHeapDelta": 3189832,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "short-full",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 22.631500000000187,
+              "preGCHeapDelta": 10091968,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 23.119874999999865,
+              "preGCHeapDelta": 10173024,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 21.854249999999865,
+              "preGCHeapDelta": 10091968,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 21.892917000000125,
+              "preGCHeapDelta": 10173024,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 22.175457999999935,
+              "preGCHeapDelta": 10092344,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "values",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 18.330375000000004,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 17.630707999999913,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 17.073082999999997,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 17.345166000000063,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 18.342166000000134,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "end-to-end-prefix",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 41.09266699999989,
+              "preGCHeapDelta": 25799288,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 39.67370800000003,
+              "preGCHeapDelta": 25805112,
+              "postGCHeapDelta": -2528
+            },
+            {
+              "ms": 38.53699999999981,
+              "preGCHeapDelta": 25805112,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 38.20679199999995,
+              "preGCHeapDelta": 25805112,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 38.36466599999994,
+              "preGCHeapDelta": 25805112,
+              "postGCHeapDelta": 128
+            }
+          ]
+        }
+      ]
+    },
+    "guarded": {
+      "node": "v24.22.1",
+      "v8": "13.6.233.17-node.58",
+      "arch": "arm64",
+      "cpu": "Apple M4 Pro",
+      "dist": "/tmp/queryable-record107.MEM7r3/guarded",
+      "contracts": {
+        "dynamic": {
+          "first": [
+            [
+              "a",
+              1
+            ],
+            [
+              "c",
+              30
+            ]
+          ],
+          "second": [
+            [
+              "a",
+              1
+            ],
+            [
+              "c",
+              30
+            ],
+            [
+              "d",
+              4
+            ]
+          ],
+          "trace": [
+            "a",
+            "c",
+            "a",
+            "c",
+            "d"
+          ]
+        },
+        "enumerability": [
+          [
+            "a",
+            1
+          ],
+          [
+            "b",
+            2
+          ],
+          [
+            "c",
+            3
+          ]
+        ],
+        "inherited-becomes-own": [
+          [
+            "a",
+            1
+          ],
+          [
+            "c",
+            3
+          ],
+          [
+            "b",
+            20
+          ]
+        ],
+        "ordering-getters-short-circuit": {
+          "prefix": [
+            [
+              "2",
+              2
+            ],
+            [
+              "10",
+              10
+            ],
+            [
+              "__proto__",
+              3
+            ]
+          ],
+          "trace": [
+            "b"
+          ],
+          "late": [
+            "late"
+          ]
+        },
+        "reentry": {
+          "value": [
+            1,
+            2
+          ],
+          "trace": [
+            "outer:a",
+            "inner:a",
+            "inner:b",
+            "outer:b"
+          ]
+        }
+      },
+      "results": [
+        {
+          "size": 64,
+          "name": "key-snapshot",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.4008750000000063,
+              "preGCHeapDelta": 634024,
+              "postGCHeapDelta": -2512
+            },
+            {
+              "ms": 1.6945419999999984,
+              "preGCHeapDelta": 634984,
+              "postGCHeapDelta": 2440
+            },
+            {
+              "ms": 1.7941660000000041,
+              "preGCHeapDelta": 633264,
+              "postGCHeapDelta": 160
+            },
+            {
+              "ms": 1.3994579999999956,
+              "preGCHeapDelta": 630488,
+              "postGCHeapDelta": 712
+            },
+            {
+              "ms": 1.3242910000000023,
+              "preGCHeapDelta": 632288,
+              "postGCHeapDelta": 416
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "native-prefix-for-in",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.909708000000009,
+              "preGCHeapDelta": 1810240,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.9275830000000127,
+              "preGCHeapDelta": 1815776,
+              "postGCHeapDelta": -3040
+            },
+            {
+              "ms": 1.7317910000000012,
+              "preGCHeapDelta": 1810304,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.9791249999999962,
+              "preGCHeapDelta": 1809800,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.9387080000000054,
+              "preGCHeapDelta": 1811072,
+              "postGCHeapDelta": -1072
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "native-prefix-keys",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 2.3347909999999956,
+              "preGCHeapDelta": 1896560,
+              "postGCHeapDelta": -2824
+            },
+            {
+              "ms": 1.8268750000000011,
+              "preGCHeapDelta": 1892056,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.7917079999999999,
+              "preGCHeapDelta": 1892056,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.9715830000000096,
+              "preGCHeapDelta": 1890168,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.7822920000000124,
+              "preGCHeapDelta": 1897392,
+              "postGCHeapDelta": 6296
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "first-pull",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.9304170000000056,
+              "preGCHeapDelta": 1111168,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.2970420000000047,
+              "preGCHeapDelta": 1111168,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.9140000000000157,
+              "preGCHeapDelta": 1111168,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.3273749999999893,
+              "preGCHeapDelta": 1118472,
+              "postGCHeapDelta": 152
+            },
+            {
+              "ms": 2.038000000000011,
+              "preGCHeapDelta": 841672,
+              "postGCHeapDelta": -5080
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "first",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.991708000000017,
+              "preGCHeapDelta": 1852264,
+              "postGCHeapDelta": -256
+            },
+            {
+              "ms": 1.813999999999993,
+              "preGCHeapDelta": 1855816,
+              "postGCHeapDelta": -2752
+            },
+            {
+              "ms": 1.9326250000000016,
+              "preGCHeapDelta": 1850544,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.9576669999999865,
+              "preGCHeapDelta": 1850544,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.8998749999999802,
+              "preGCHeapDelta": 1578152,
+              "postGCHeapDelta": 360
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "count",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 6.11545799999999,
+              "preGCHeapDelta": 1136432,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 5.734250000000003,
+              "preGCHeapDelta": 1136432,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 5.614707999999979,
+              "preGCHeapDelta": 1136432,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 6.543416000000008,
+              "preGCHeapDelta": 1139512,
+              "postGCHeapDelta": 2304
+            },
+            {
+              "ms": 6.303249999999991,
+              "preGCHeapDelta": 1136432,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "short-prefix",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 3.8592499999999745,
+              "preGCHeapDelta": 805112,
+              "postGCHeapDelta": -2112
+            },
+            {
+              "ms": 3.661083000000019,
+              "preGCHeapDelta": 842696,
+              "postGCHeapDelta": -2608
+            },
+            {
+              "ms": 4.021749999999997,
+              "preGCHeapDelta": 852312,
+              "postGCHeapDelta": -2176
+            },
+            {
+              "ms": 3.714291000000003,
+              "preGCHeapDelta": 815256,
+              "postGCHeapDelta": 752
+            },
+            {
+              "ms": 3.4980830000000083,
+              "preGCHeapDelta": 811208,
+              "postGCHeapDelta": -4960
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "short-full",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 10.475583000000029,
+              "preGCHeapDelta": 760128,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 10.473915999999974,
+              "preGCHeapDelta": 748640,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 9.41700000000003,
+              "preGCHeapDelta": 760128,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 9.915791000000013,
+              "preGCHeapDelta": 793664,
+              "postGCHeapDelta": 4504
+            },
+            {
+              "ms": 9.342291999999986,
+              "preGCHeapDelta": 745640,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "values",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 5.85775000000001,
+              "preGCHeapDelta": 2672,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 5.453583000000037,
+              "preGCHeapDelta": 2672,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 5.49350000000004,
+              "preGCHeapDelta": 2672,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 5.638791999999967,
+              "preGCHeapDelta": 6320,
+              "postGCHeapDelta": 2872
+            },
+            {
+              "ms": 5.988167000000033,
+              "preGCHeapDelta": 2672,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "end-to-end-prefix",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 10.534790999999984,
+              "preGCHeapDelta": 829496,
+              "postGCHeapDelta": -1704
+            },
+            {
+              "ms": 9.741167000000019,
+              "preGCHeapDelta": 823176,
+              "postGCHeapDelta": -3128
+            },
+            {
+              "ms": 9.700833000000046,
+              "preGCHeapDelta": 856728,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 9.184624999999983,
+              "preGCHeapDelta": 837752,
+              "postGCHeapDelta": -6432
+            },
+            {
+              "ms": 9.675290999999959,
+              "preGCHeapDelta": 856656,
+              "postGCHeapDelta": 40
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "key-snapshot",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 3.7183749999999804,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": -96
+            },
+            {
+              "ms": 2.5724159999999756,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.927874999999972,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.583250000000021,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 3.0674999999999955,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "native-prefix-for-in",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.326791999999955,
+              "preGCHeapDelta": 2754568,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.5349579999999605,
+              "preGCHeapDelta": 2754568,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.9098750000000564,
+              "preGCHeapDelta": 2754568,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 3.2107090000000653,
+              "preGCHeapDelta": 2773728,
+              "postGCHeapDelta": 19272
+            },
+            {
+              "ms": 2.8325000000000955,
+              "preGCHeapDelta": 2754760,
+              "postGCHeapDelta": -32
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "native-prefix-keys",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.882249999999999,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 352
+            },
+            {
+              "ms": 2.9293749999999363,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 4.094417000000021,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.746417000000065,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 4.0182909999999765,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "first-pull",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 3.2897080000000187,
+              "preGCHeapDelta": 2755712,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 3.337791999999922,
+              "preGCHeapDelta": 2755712,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.4614160000000993,
+              "preGCHeapDelta": 2755712,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.3840830000000324,
+              "preGCHeapDelta": 2755712,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.4808329999999614,
+              "preGCHeapDelta": 2755712,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "first",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.2320419999999785,
+              "preGCHeapDelta": 2753936,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.377375000000029,
+              "preGCHeapDelta": 2753936,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.358875000000012,
+              "preGCHeapDelta": 2753936,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 3.1820840000000317,
+              "preGCHeapDelta": 2753936,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.890957999999955,
+              "preGCHeapDelta": 2753936,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "count",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 7.130750000000035,
+              "preGCHeapDelta": 3915792,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 7.80441600000006,
+              "preGCHeapDelta": 3915792,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 7.5368330000000014,
+              "preGCHeapDelta": 3915792,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 6.617624999999975,
+              "preGCHeapDelta": 3915792,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 7.140457999999967,
+              "preGCHeapDelta": 3915792,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "short-prefix",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 3.040791000000013,
+              "preGCHeapDelta": 2957272,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.7284160000000384,
+              "preGCHeapDelta": 2957272,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 3.66112499999997,
+              "preGCHeapDelta": 2957272,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.658125000000041,
+              "preGCHeapDelta": 2957272,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.3644580000000133,
+              "preGCHeapDelta": 2957272,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "short-full",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 12.520792000000029,
+              "preGCHeapDelta": 3102096,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.345291999999972,
+              "preGCHeapDelta": 3036968,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 11.979750000000081,
+              "preGCHeapDelta": 3070416,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.126375000000053,
+              "preGCHeapDelta": 2734440,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 10.621167000000014,
+              "preGCHeapDelta": 2500728,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "values",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 6.833042000000091,
+              "preGCHeapDelta": 8213048,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 6.760791999999924,
+              "preGCHeapDelta": 8213048,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 8.733542000000057,
+              "preGCHeapDelta": 8213048,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 8.128417000000013,
+              "preGCHeapDelta": 8213048,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 8.552666999999929,
+              "preGCHeapDelta": 8213048,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "end-to-end-prefix",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 16.60420899999997,
+              "preGCHeapDelta": 5992752,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 18.300958000000037,
+              "preGCHeapDelta": 6002304,
+              "postGCHeapDelta": 200
+            },
+            {
+              "ms": 18.95487500000013,
+              "preGCHeapDelta": 5992752,
+              "postGCHeapDelta": 56
+            },
+            {
+              "ms": 24.710250000000087,
+              "preGCHeapDelta": 6002304,
+              "postGCHeapDelta": 2856
+            },
+            {
+              "ms": 20.866999999999962,
+              "preGCHeapDelta": 5992752,
+              "postGCHeapDelta": 56
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "key-snapshot",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 15.145749999999907,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.56208300000003,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 16.351374999999962,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.151082999999971,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.875125000000025,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "native-prefix-for-in",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 14.046583000000055,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.3865830000002,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.16037499999993,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.677666000000045,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.980415999999877,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "native-prefix-keys",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 14.324167000000216,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.813208000000031,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 15.691500000000133,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.54083300000002,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.712041999999883,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "first-pull",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 11.463457999999946,
+              "preGCHeapDelta": 3157792,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.329791999999998,
+              "preGCHeapDelta": 3157792,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.020582999999988,
+              "preGCHeapDelta": 3157792,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.46570900000006,
+              "preGCHeapDelta": 3157792,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.577207999999928,
+              "preGCHeapDelta": 3157792,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "first",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 12.124624999999924,
+              "preGCHeapDelta": 3151264,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 15.133708999999953,
+              "preGCHeapDelta": 3151264,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.997499999999945,
+              "preGCHeapDelta": 3151264,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.369791999999961,
+              "preGCHeapDelta": 3151264,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.133167000000185,
+              "preGCHeapDelta": 3151264,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "count",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 18.970665999999937,
+              "preGCHeapDelta": 4464816,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 22.741833000000042,
+              "preGCHeapDelta": 4464816,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 23.758542000000034,
+              "preGCHeapDelta": 4464816,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 19.341084000000137,
+              "preGCHeapDelta": 4464816,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 20.802958999999873,
+              "preGCHeapDelta": 4464816,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "short-prefix",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 13.214124999999967,
+              "preGCHeapDelta": 3190680,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.956542000000127,
+              "preGCHeapDelta": 3190680,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.381417000000056,
+              "preGCHeapDelta": 3190600,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.565083000000186,
+              "preGCHeapDelta": 3190600,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.007916999999907,
+              "preGCHeapDelta": 3190680,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "short-full",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 30.094667000000072,
+              "preGCHeapDelta": 9061960,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 27.130666999999903,
+              "preGCHeapDelta": 9047080,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 26.228624999999965,
+              "preGCHeapDelta": 9047080,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 26.081958999999642,
+              "preGCHeapDelta": 9061960,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 25.05441699999983,
+              "preGCHeapDelta": 9047080,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "values",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 21.729874999999993,
+              "preGCHeapDelta": 9943128,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 21.164416999999958,
+              "preGCHeapDelta": 9943128,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 23.117334000000028,
+              "preGCHeapDelta": 9943128,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 20.181499999999687,
+              "preGCHeapDelta": 9943128,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 20.945458000000144,
+              "preGCHeapDelta": 9943128,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "end-to-end-prefix",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 46.87562500000013,
+              "preGCHeapDelta": 7906040,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 46.01195800000005,
+              "preGCHeapDelta": 7911864,
+              "postGCHeapDelta": -2528
+            },
+            {
+              "ms": 49.179833000000144,
+              "preGCHeapDelta": 7911864,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 47.035707999999886,
+              "preGCHeapDelta": 7911864,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 45.952334000000064,
+              "preGCHeapDelta": 7911864,
+              "postGCHeapDelta": 128
+            }
+          ]
+        }
+      ]
+    },
+    "baselineRepeat": {
+      "node": "v24.22.1",
+      "v8": "13.6.233.17-node.58",
+      "arch": "arm64",
+      "cpu": "Apple M4 Pro",
+      "dist": "/tmp/queryable-record107.MEM7r3/baseline",
+      "contracts": {
+        "dynamic": {
+          "first": [
+            [
+              "a",
+              1
+            ],
+            [
+              "c",
+              30
+            ]
+          ],
+          "second": [
+            [
+              "a",
+              1
+            ],
+            [
+              "c",
+              30
+            ],
+            [
+              "d",
+              4
+            ]
+          ],
+          "trace": [
+            "a",
+            "c",
+            "a",
+            "c",
+            "d"
+          ]
+        },
+        "enumerability": [
+          [
+            "a",
+            1
+          ],
+          [
+            "b",
+            2
+          ],
+          [
+            "c",
+            3
+          ]
+        ],
+        "inherited-becomes-own": [
+          [
+            "a",
+            1
+          ],
+          [
+            "c",
+            3
+          ],
+          [
+            "b",
+            20
+          ]
+        ],
+        "ordering-getters-short-circuit": {
+          "prefix": [
+            [
+              "2",
+              2
+            ],
+            [
+              "10",
+              10
+            ],
+            [
+              "__proto__",
+              3
+            ]
+          ],
+          "trace": [
+            "b"
+          ],
+          "late": [
+            "late"
+          ]
+        },
+        "reentry": {
+          "value": [
+            1,
+            2
+          ],
+          "trace": [
+            "outer:a",
+            "inner:a",
+            "inner:b",
+            "outer:b"
+          ]
+        }
+      },
+      "results": [
+        {
+          "size": 64,
+          "name": "key-snapshot",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.5335830000000001,
+              "preGCHeapDelta": 634024,
+              "postGCHeapDelta": -2512
+            },
+            {
+              "ms": 1.4788750000000022,
+              "preGCHeapDelta": 638576,
+              "postGCHeapDelta": 192
+            },
+            {
+              "ms": 1.3818750000000009,
+              "preGCHeapDelta": 638624,
+              "postGCHeapDelta": 256
+            },
+            {
+              "ms": 1.6605419999999995,
+              "preGCHeapDelta": 635320,
+              "postGCHeapDelta": 712
+            },
+            {
+              "ms": 1.811374999999991,
+              "preGCHeapDelta": 642384,
+              "postGCHeapDelta": 5296
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "native-prefix-for-in",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.8439169999999905,
+              "preGCHeapDelta": 1815776,
+              "postGCHeapDelta": -3040
+            },
+            {
+              "ms": 2.2399580000000014,
+              "preGCHeapDelta": 1810304,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.782624999999996,
+              "preGCHeapDelta": 1810304,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.2125410000000016,
+              "preGCHeapDelta": 1810304,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.8445839999999976,
+              "preGCHeapDelta": 1810304,
+              "postGCHeapDelta": -880
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "native-prefix-keys",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 3.0131669999999957,
+              "preGCHeapDelta": 1896560,
+              "postGCHeapDelta": -2824
+            },
+            {
+              "ms": 2.901750000000007,
+              "preGCHeapDelta": 1892056,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.007249999999999,
+              "preGCHeapDelta": 1892056,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.6176659999999998,
+              "preGCHeapDelta": 1892056,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.6736250000000013,
+              "preGCHeapDelta": 1896904,
+              "postGCHeapDelta": 4064
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "first-pull",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 1.779375000000016,
+              "preGCHeapDelta": 972752,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.08004200000002,
+              "preGCHeapDelta": 972752,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.0975830000000144,
+              "preGCHeapDelta": 972752,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 3.1346670000000074,
+              "preGCHeapDelta": 1015240,
+              "postGCHeapDelta": 152
+            },
+            {
+              "ms": 2.494708000000003,
+              "preGCHeapDelta": 688480,
+              "postGCHeapDelta": -18344
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "first",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 2.156708000000009,
+              "preGCHeapDelta": 1711272,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 1.6313750000000198,
+              "preGCHeapDelta": 1711272,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.055958000000004,
+              "preGCHeapDelta": 1711272,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.4955420000000004,
+              "preGCHeapDelta": 1638928,
+              "postGCHeapDelta": 360
+            },
+            {
+              "ms": 2.0108339999999885,
+              "preGCHeapDelta": 1393024,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "count",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 6.993583000000001,
+              "preGCHeapDelta": 1001096,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 7.788083,
+              "preGCHeapDelta": 1001096,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 6.027667000000008,
+              "preGCHeapDelta": 1001096,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 6.902374999999978,
+              "preGCHeapDelta": 1004176,
+              "postGCHeapDelta": 2304
+            },
+            {
+              "ms": 6.751749999999987,
+              "preGCHeapDelta": 1001096,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "short-prefix",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 3.8462080000000185,
+              "preGCHeapDelta": 683632,
+              "postGCHeapDelta": -2112
+            },
+            {
+              "ms": 3.3803749999999866,
+              "preGCHeapDelta": 678096,
+              "postGCHeapDelta": -6768
+            },
+            {
+              "ms": 3.9155000000000086,
+              "preGCHeapDelta": 693256,
+              "postGCHeapDelta": -2176
+            },
+            {
+              "ms": 4.39916599999998,
+              "preGCHeapDelta": 658240,
+              "postGCHeapDelta": 6696
+            },
+            {
+              "ms": 3.771041000000025,
+              "preGCHeapDelta": 673656,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "short-full",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 9.924417000000005,
+              "preGCHeapDelta": 559376,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 10.010667000000012,
+              "preGCHeapDelta": 585992,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 10.664417000000014,
+              "preGCHeapDelta": 590680,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 10.937374999999975,
+              "preGCHeapDelta": 666640,
+              "postGCHeapDelta": 4504
+            },
+            {
+              "ms": 10.334541999999999,
+              "preGCHeapDelta": 603720,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "values",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 7.039458000000025,
+              "preGCHeapDelta": 1959296,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 6.9271249999999895,
+              "preGCHeapDelta": 1960000,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 6.523500000000013,
+              "preGCHeapDelta": 1960000,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 7.125541999999996,
+              "preGCHeapDelta": 1963648,
+              "postGCHeapDelta": 2872
+            },
+            {
+              "ms": 6.833624999999984,
+              "preGCHeapDelta": 1959296,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 64,
+          "name": "end-to-end-prefix",
+          "iterations": 2500,
+          "samples": [
+            {
+              "ms": 11.197499999999991,
+              "preGCHeapDelta": 694960,
+              "postGCHeapDelta": -1704
+            },
+            {
+              "ms": 10.092208999999968,
+              "preGCHeapDelta": 677512,
+              "postGCHeapDelta": -3128
+            },
+            {
+              "ms": 10.096916999999962,
+              "preGCHeapDelta": 666384,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 9.796917000000008,
+              "preGCHeapDelta": 736600,
+              "postGCHeapDelta": -6432
+            },
+            {
+              "ms": 9.375499999999988,
+              "preGCHeapDelta": 677440,
+              "postGCHeapDelta": 40
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "key-snapshot",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.5554579999999874,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": -96
+            },
+            {
+              "ms": 2.540916999999979,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.42025000000001,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.382624999999962,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.8570000000000846,
+              "preGCHeapDelta": 2752712,
+              "postGCHeapDelta": 112
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "native-prefix-for-in",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 3.096458000000098,
+              "preGCHeapDelta": 2754568,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.8204170000000204,
+              "preGCHeapDelta": 2754568,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.9087500000000546,
+              "preGCHeapDelta": 2754568,
+              "postGCHeapDelta": 112
+            },
+            {
+              "ms": 2.4837079999999787,
+              "preGCHeapDelta": 2773728,
+              "postGCHeapDelta": 19272
+            },
+            {
+              "ms": 2.810834,
+              "preGCHeapDelta": 2754760,
+              "postGCHeapDelta": -32
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "native-prefix-keys",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.439375000000041,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 352
+            },
+            {
+              "ms": 3.105624999999918,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.877958000000035,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.7070420000000013,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.5302920000000313,
+              "preGCHeapDelta": 2754696,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "first-pull",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.3223330000000715,
+              "preGCHeapDelta": 2755512,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.3778330000000096,
+              "preGCHeapDelta": 2755512,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.3277910000000475,
+              "preGCHeapDelta": 2755512,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.1590830000000096,
+              "preGCHeapDelta": 2755512,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.3292089999999916,
+              "preGCHeapDelta": 2755512,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "first",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.3980000000000246,
+              "preGCHeapDelta": 2753736,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.489708999999948,
+              "preGCHeapDelta": 2753736,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.6073330000000396,
+              "preGCHeapDelta": 2753736,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.3054160000000365,
+              "preGCHeapDelta": 2753736,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.450375000000008,
+              "preGCHeapDelta": 2753736,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "count",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 8.155250000000024,
+              "preGCHeapDelta": 3915760,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 7.585749999999962,
+              "preGCHeapDelta": 3915760,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 8.885833000000048,
+              "preGCHeapDelta": 3915760,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 8.253208000000086,
+              "preGCHeapDelta": 3915760,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 8.807708999999932,
+              "preGCHeapDelta": 3915760,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "short-prefix",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 2.7946249999999964,
+              "preGCHeapDelta": 2957184,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.533375000000092,
+              "preGCHeapDelta": 2957184,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.431874999999991,
+              "preGCHeapDelta": 2957184,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 2.688250000000039,
+              "preGCHeapDelta": 2957184,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 3.010291999999936,
+              "preGCHeapDelta": 2957184,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "short-full",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 12.426207999999974,
+              "preGCHeapDelta": 3100816,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.632040999999958,
+              "preGCHeapDelta": 3193232,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 18.49508400000002,
+              "preGCHeapDelta": 2807208,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.302250000000072,
+              "preGCHeapDelta": 2636856,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 12.823292000000038,
+              "preGCHeapDelta": 2656320,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "values",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 9.720833999999968,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 7.955624999999941,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 8.487041999999974,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 8.61933399999998,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 9.471125000000029,
+              "preGCHeapDelta": 8236584,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 2048,
+          "name": "end-to-end-prefix",
+          "iterations": 79,
+          "samples": [
+            {
+              "ms": 14.497584000000074,
+              "preGCHeapDelta": 5993200,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 16.04916700000001,
+              "preGCHeapDelta": 6002752,
+              "postGCHeapDelta": 200
+            },
+            {
+              "ms": 15.171499999999924,
+              "preGCHeapDelta": 5993200,
+              "postGCHeapDelta": 56
+            },
+            {
+              "ms": 17.21362499999998,
+              "preGCHeapDelta": 6002752,
+              "postGCHeapDelta": 2856
+            },
+            {
+              "ms": 20.380791000000045,
+              "preGCHeapDelta": 5993200,
+              "postGCHeapDelta": 56
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "key-snapshot",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 14.995499999999993,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.087875000000167,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 17.59379100000001,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 16.00324999999998,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.866999999999962,
+              "preGCHeapDelta": 3146944,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "native-prefix-for-in",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 12.719249999999874,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.589416000000028,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.470666999999821,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.792875000000095,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.09875000000011,
+              "preGCHeapDelta": 3152608,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "native-prefix-keys",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 11.78449999999998,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 17.166917000000012,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.117917000000034,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.663249999999834,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.115917000000081,
+              "preGCHeapDelta": 3152992,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "first-pull",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 12.475166000000172,
+              "preGCHeapDelta": 3157120,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.053833000000168,
+              "preGCHeapDelta": 3157120,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.425375000000031,
+              "preGCHeapDelta": 3157120,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 16.22333299999991,
+              "preGCHeapDelta": 3157120,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.67495800000006,
+              "preGCHeapDelta": 3157120,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "first",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 16.182791999999836,
+              "preGCHeapDelta": 3150592,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.810707999999977,
+              "preGCHeapDelta": 3150592,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.475166999999828,
+              "preGCHeapDelta": 3150592,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.07829199999992,
+              "preGCHeapDelta": 3150592,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.40625,
+              "preGCHeapDelta": 3150592,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "count",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 21.847332999999935,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 21.049334000000044,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 20.310000000000173,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 21.682708000000048,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 19.96833300000003,
+              "preGCHeapDelta": 4464608,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "short-prefix",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 13.23920800000019,
+              "preGCHeapDelta": 3189928,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 13.98804199999995,
+              "preGCHeapDelta": 3189928,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 15.220416000000114,
+              "preGCHeapDelta": 3189928,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.128958000000011,
+              "preGCHeapDelta": 3189928,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 14.57508299999995,
+              "preGCHeapDelta": 3189928,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "short-full",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 29.00949999999989,
+              "preGCHeapDelta": 10173024,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 26.937165999999934,
+              "preGCHeapDelta": 10173024,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 27.814959000000044,
+              "preGCHeapDelta": 10092856,
+              "postGCHeapDelta": 1016
+            },
+            {
+              "ms": 27.421291999999994,
+              "preGCHeapDelta": 10173024,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 27.679624999999987,
+              "preGCHeapDelta": 10175816,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "values",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 24.58895799999982,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 24.311249999999745,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 24.146999999999935,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 21.483166999999867,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 22.279875000000175,
+              "preGCHeapDelta": 30474704,
+              "postGCHeapDelta": 128
+            }
+          ]
+        },
+        {
+          "size": 16384,
+          "name": "end-to-end-prefix",
+          "iterations": 12,
+          "samples": [
+            {
+              "ms": 47.845416000000114,
+              "preGCHeapDelta": 25799296,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 47.34012500000017,
+              "preGCHeapDelta": 25805120,
+              "postGCHeapDelta": -2528
+            },
+            {
+              "ms": 42.72400000000016,
+              "preGCHeapDelta": 25805120,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 48.285457999999835,
+              "preGCHeapDelta": 25805120,
+              "postGCHeapDelta": 128
+            },
+            {
+              "ms": 50.35283299999992,
+              "preGCHeapDelta": 25805120,
+              "postGCHeapDelta": 128
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "profiles": {
+    "baseline": {
+      "first-pull": {
+        "sampledAllocationBytes": 40276712,
+        "allocationTopFrames": [
+          [
+            "recordEntries",
+            39654240
+          ],
+          [
+            "post",
+            523976
+          ],
+          [
+            "entryView",
+            32864
+          ],
+          [
+            "",
+            32832
+          ],
+          [
+            "return",
+            32800
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ],
+          [
+            "next",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "recordEntries",
+            153.333
+          ],
+          [
+            "post",
+            15.084
+          ],
+          [
+            "(garbage collector)",
+            1.292
+          ]
+        ],
+        "heapHash": "412116be687cbcaf2483a13d3ac322cf1eaa55b87bdcac542ea749cd9994db66",
+        "cpuHash": "2d04eeefb2cc09c295353b89d53491eaca136391ba8ee99ecb0c71e1336f099d"
+      },
+      "native-prefix-for-in": {
+        "sampledAllocationBytes": 39163680,
+        "allocationTopFrames": [
+          [
+            "",
+            35950944
+          ],
+          [
+            "nativePrefix",
+            3146112
+          ],
+          [
+            "#onMessage",
+            33792
+          ],
+          [
+            "delete",
+            32832
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ],
+          [
+            "post",
+            0
+          ],
+          [
+            "Promise",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "nativePrefix",
+            274.1249999999999
+          ],
+          [
+            "post",
+            11.209
+          ],
+          [
+            "(garbage collector)",
+            3.875
+          ]
+        ],
+        "heapHash": "e14f44bca5d27b86b3690a63c69cab0783ccd6874a82a0f80e24e7cc70ac6345",
+        "cpuHash": "bca0e46d6759b82a6def831b0793d4c150c93f88cfd332cebbbcdc23e04c85c5"
+      },
+      "native-prefix-keys": {
+        "sampledAllocationBytes": 39719808,
+        "allocationTopFrames": [
+          [
+            "keys",
+            39588576
+          ],
+          [
+            "",
+            131232
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ],
+          [
+            "nativeKeysPrefix",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "nativeKeysPrefix",
+            146.167
+          ],
+          [
+            "post",
+            10.958
+          ],
+          [
+            "(garbage collector)",
+            2.375
+          ]
+        ],
+        "heapHash": "c14804987e4485932a153c0ded157cec99abe3d4dc376496bed9cf65f58a37de",
+        "cpuHash": "172653002e2fe41e4fe57042051e55bab257e90018182531aee991cf68c38186"
+      },
+      "short-prefix": {
+        "sampledAllocationBytes": 39425176,
+        "allocationTopFrames": [
+          [
+            "recordEntries",
+            39162624
+          ],
+          [
+            "fusedEntries",
+            98520
+          ],
+          [
+            "terminals",
+            32832
+          ],
+          [
+            "",
+            32800
+          ],
+          [
+            "next",
+            32800
+          ],
+          [
+            "limitEntries",
+            32800
+          ],
+          [
+            "return",
+            32800
+          ],
+          [
+            "(root)",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "recordEntries",
+            151.917
+          ],
+          [
+            "post",
+            11.167
+          ],
+          [
+            "(garbage collector)",
+            2.333
+          ],
+          [
+            "dispatch",
+            1.208
+          ]
+        ],
+        "heapHash": "4963b0fd832eaae4b6858a0242219eb0b0dc127d787c84bdfcb4a5548e9347c6",
+        "cpuHash": "6ea9664c3bf18a1e773a38d020485642ac9d22647fae946ae6f2ae0d4e414b52"
+      },
+      "short-full": {
+        "sampledAllocationBytes": 538982520,
+        "allocationTopFrames": [
+          [
+            "recordEntries",
+            297458864
+          ],
+          [
+            "terminals",
+            115488768
+          ],
+          [
+            "",
+            77637632
+          ],
+          [
+            "fusedEntries",
+            48362440
+          ],
+          [
+            "#onMessage",
+            34816
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ],
+          [
+            "next",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "recordEntries",
+            202.043
+          ],
+          [
+            "fusedEntries",
+            60.916000000000004
+          ],
+          [
+            "terminals",
+            20
+          ],
+          [
+            "post",
+            15.083
+          ],
+          [
+            "(garbage collector)",
+            13.831999999999999
+          ],
+          [
+            "",
+            13.709
+          ],
+          [
+            "(program)",
+            3.834
+          ]
+        ],
+        "heapHash": "65206b11cac03fefb5048f042bba57375ab08ca7df56ad7587db42f6fee7ba9c",
+        "cpuHash": "7d05fe07be61f24f759bbb23e1196637046435caef8f99879359cb5eb19aa8c3"
+      }
+    },
+    "keys": {
+      "first-pull": {
+        "sampledAllocationBytes": 40380048,
+        "allocationTopFrames": [
+          [
+            "keys",
+            39588576
+          ],
+          [
+            "post",
+            660112
+          ],
+          [
+            "recordEntries",
+            98496
+          ],
+          [
+            "entryView",
+            32864
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "",
+            0
+          ],
+          [
+            "batch",
+            0
+          ],
+          [
+            "next",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "recordEntries",
+            143.334
+          ],
+          [
+            "post",
+            16.833
+          ],
+          [
+            "(garbage collector)",
+            1.25
+          ]
+        ],
+        "heapHash": "169f83450f5167912aa196b04074935f2261f88ebc042d4cac8c31339f23c2e3",
+        "cpuHash": "37960e38cf44875ffb4f2dd15818930d1eb40fa120c8a37147d3c212406b99ab"
+      },
+      "native-prefix-for-in": {
+        "sampledAllocationBytes": 39162688,
+        "allocationTopFrames": [
+          [
+            "",
+            36213120
+          ],
+          [
+            "nativePrefix",
+            2916768
+          ],
+          [
+            "post",
+            32800
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "nativePrefix",
+            147.25
+          ],
+          [
+            "post",
+            10.542
+          ],
+          [
+            "(garbage collector)",
+            1.25
+          ]
+        ],
+        "heapHash": "4680df7633ee5bba69719a382ec1d21b071d5b3a8512486fe2fcc5b032fb3a09",
+        "cpuHash": "b8a71999d0e3908bf9d27ac3b882dc264781a32eb73018bbea19842f12082116"
+      },
+      "native-prefix-keys": {
+        "sampledAllocationBytes": 39228144,
+        "allocationTopFrames": [
+          [
+            "keys",
+            39195312
+          ],
+          [
+            "",
+            32832
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ],
+          [
+            "nativeKeysPrefix",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "nativeKeysPrefix",
+            161.333
+          ],
+          [
+            "post",
+            10.625
+          ],
+          [
+            "(garbage collector)",
+            3.792
+          ]
+        ],
+        "heapHash": "f8026122da687b850831551f4006db349fd0e82264b73e7a5407cbeb28e36079",
+        "cpuHash": "c7e84ad82c1d9d9ee89014482dac05d6d00f1b6077dfeec39f83a4fe0a15a7f0"
+      },
+      "short-prefix": {
+        "sampledAllocationBytes": 39590064,
+        "allocationTopFrames": [
+          [
+            "keys",
+            38933136
+          ],
+          [
+            "recordEntries",
+            262464
+          ],
+          [
+            "terminals",
+            164568
+          ],
+          [
+            "fusedEntries",
+            164264
+          ],
+          [
+            "",
+            65632
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ],
+          [
+            "next",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "recordEntries",
+            144.833
+          ],
+          [
+            "post",
+            10.833
+          ],
+          [
+            "(garbage collector)",
+            1.292
+          ]
+        ],
+        "heapHash": "00a85f510095b7c98d30c3629365dec1d062e624efb1ef06507fad5423fcd0d1",
+        "cpuHash": "b478e7510bcccb3f28b2e61ccadfd7537376d869b157612df79186c8a68e54f1"
+      },
+      "short-full": {
+        "sampledAllocationBytes": 535800928,
+        "allocationTopFrames": [
+          [
+            "recordEntries",
+            252097784
+          ],
+          [
+            "terminals",
+            113753176
+          ],
+          [
+            "",
+            79179200
+          ],
+          [
+            "fusedEntries",
+            51051104
+          ],
+          [
+            "keys",
+            39719664
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ],
+          [
+            "next",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "recordEntries",
+            227.373
+          ],
+          [
+            "fusedEntries",
+            36.293000000000006
+          ],
+          [
+            "post",
+            13.792
+          ],
+          [
+            "terminals",
+            13.792
+          ],
+          [
+            "(garbage collector)",
+            13.625
+          ],
+          [
+            "",
+            11.208
+          ],
+          [
+            "(program)",
+            2.417
+          ]
+        ],
+        "heapHash": "dcf0d1d5c7651f7c4b5ed213a77586f65e75cfd013ba12766983ff7dc31821a1",
+        "cpuHash": "ffabbbbca3a892234158a196bbfda1b83fea636e4048263f2589eba24dbe83e9"
+      }
+    },
+    "guarded": {
+      "first-pull": {
+        "sampledAllocationBytes": 40200168,
+        "allocationTopFrames": [
+          [
+            "keys",
+            39457488
+          ],
+          [
+            "post",
+            611048
+          ],
+          [
+            "entryView",
+            65968
+          ],
+          [
+            "recordEntries",
+            65664
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "",
+            0
+          ],
+          [
+            "batch",
+            0
+          ],
+          [
+            "next",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "recordEntries",
+            167.667
+          ],
+          [
+            "post",
+            18.542
+          ],
+          [
+            "(garbage collector)",
+            3.958
+          ]
+        ],
+        "heapHash": "dbeb82ca50a1d7189d09efb93ec89aaa0087dfbbbaf7b927a5d542c0f9bd70e7",
+        "cpuHash": "a0d4889e5eae0fc9bf9da5cc83309259186aef36993d46da96659014d2ef0f0e"
+      },
+      "native-prefix-for-in": {
+        "sampledAllocationBytes": 39326544,
+        "allocationTopFrames": [
+          [
+            "",
+            36311520
+          ],
+          [
+            "nativePrefix",
+            3015024
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "nativePrefix",
+            173.709
+          ],
+          [
+            "post",
+            11.5
+          ],
+          [
+            "(garbage collector)",
+            2.625
+          ]
+        ],
+        "heapHash": "a15a8d9175729c2cf768028c4bfeb3095554bc46d9eda5303336e256b953f66a",
+        "cpuHash": "32b3bcfa2301c9f83fbfd51afff5e780f080f553b91f8c001221c245146cc78e"
+      },
+      "native-prefix-keys": {
+        "sampledAllocationBytes": 39589952,
+        "allocationTopFrames": [
+          [
+            "keys",
+            39457488
+          ],
+          [
+            "hasOwn",
+            66864
+          ],
+          [
+            "",
+            65600
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ],
+          [
+            "nativeKeysPrefix",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "nativeKeysPrefix",
+            178
+          ],
+          [
+            "post",
+            11.917
+          ],
+          [
+            "(garbage collector)",
+            2.542
+          ]
+        ],
+        "heapHash": "22c5665cded4a5e1c59795f3baa52cb0255f38a33c5f88c83e50f641e6194b31",
+        "cpuHash": "e59c3caa84dc832781fc63561b90d056dbe7132a8478f2ef8d6a1efebfde3ebe"
+      },
+      "short-prefix": {
+        "sampledAllocationBytes": 39097816,
+        "allocationTopFrames": [
+          [
+            "keys",
+            38834848
+          ],
+          [
+            "terminals",
+            98736
+          ],
+          [
+            "limitEntries",
+            65800
+          ],
+          [
+            "recordEntries",
+            65632
+          ],
+          [
+            "return",
+            32800
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "",
+            0
+          ],
+          [
+            "batch",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "recordEntries",
+            181.584
+          ],
+          [
+            "post",
+            14.208
+          ],
+          [
+            "(garbage collector)",
+            3.458
+          ]
+        ],
+        "heapHash": "be3e7bbe6a8ece78d7fdfae67b97dcd819aba7aec25962c38287326d708507f7",
+        "cpuHash": "b82c489cdd5cbd2da5ba1a1d076c0082f7873230e548f9aec645da662542bdaa"
+      },
+      "short-full": {
+        "sampledAllocationBytes": 542788128,
+        "allocationTopFrames": [
+          [
+            "recordEntries",
+            254755176
+          ],
+          [
+            "terminals",
+            118637344
+          ],
+          [
+            "",
+            80786496
+          ],
+          [
+            "fusedEntries",
+            49509896
+          ],
+          [
+            "keys",
+            39064224
+          ],
+          [
+            "post",
+            34992
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "recordEntries",
+            265.57899999999995
+          ],
+          [
+            "fusedEntries",
+            61.79600000000002
+          ],
+          [
+            "(garbage collector)",
+            19.000999999999998
+          ],
+          [
+            "post",
+            15.291
+          ],
+          [
+            "terminals",
+            15.248000000000001
+          ],
+          [
+            "",
+            11.418
+          ],
+          [
+            "(program)",
+            2.667
+          ]
+        ],
+        "heapHash": "9498d9c41cde26e7af34a18098d05051103c10c936df3a5c12471aa3c1d1499d",
+        "cpuHash": "f6b44ecbe62e289a0c0d66f3544cadfae44da078a4788a7ccea8a9c56ddb5472"
+      }
+    },
+    "baselineRepeat": {
+      "first-pull": {
+        "sampledAllocationBytes": 39927224,
+        "allocationTopFrames": [
+          [
+            "recordEntries",
+            39195312
+          ],
+          [
+            "post",
+            666216
+          ],
+          [
+            "entryView",
+            32864
+          ],
+          [
+            "",
+            32832
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ],
+          [
+            "next",
+            0
+          ],
+          [
+            "Promise",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "recordEntries",
+            178.791
+          ],
+          [
+            "post",
+            15.708
+          ],
+          [
+            "(garbage collector)",
+            1.292
+          ]
+        ],
+        "heapHash": "e6abc2b9fe24023a176510ab5be8f323459803820149c8df0b04bd29ecd35cb3",
+        "cpuHash": "59aa8b80bd863f5b9fb3d527cf9a71de26983898ea1da8136722e17a43342938"
+      },
+      "native-prefix-for-in": {
+        "sampledAllocationBytes": 39359232,
+        "allocationTopFrames": [
+          [
+            "",
+            35950944
+          ],
+          [
+            "nativePrefix",
+            3408288
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "nativePrefix",
+            172.625
+          ],
+          [
+            "post",
+            13.291
+          ],
+          [
+            "(garbage collector)",
+            2.542
+          ]
+        ],
+        "heapHash": "ad3916ea5bcb8a059c2e6368d771d3f075474bfeb4acdcb5579de6b70e47535f",
+        "cpuHash": "cb519468312454082506e13b139bc7a9ae36e6890c9c157aff8cea0b734f4a26"
+      },
+      "native-prefix-keys": {
+        "sampledAllocationBytes": 39031568,
+        "allocationTopFrames": [
+          [
+            "keys",
+            38933136
+          ],
+          [
+            "",
+            65600
+          ],
+          [
+            "nativeKeysPrefix",
+            32832
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "nativeKeysPrefix",
+            160.959
+          ],
+          [
+            "post",
+            11.5
+          ],
+          [
+            "(garbage collector)",
+            2.583
+          ]
+        ],
+        "heapHash": "9602093c706afed7b114012bca607cf7b715906680d3f01e726e3e2ff3924124",
+        "cpuHash": "997f557bb1ddfd99874476ce43c962c527500d6895c1b52b8dfa7836b9786526"
+      },
+      "short-prefix": {
+        "sampledAllocationBytes": 40048728,
+        "allocationTopFrames": [
+          [
+            "recordEntries",
+            39752640
+          ],
+          [
+            "limitEntries",
+            131640
+          ],
+          [
+            "terminals",
+            65904
+          ],
+          [
+            "",
+            65600
+          ],
+          [
+            "#onMessage",
+            32944
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ],
+          [
+            "next",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "recordEntries",
+            170.709
+          ],
+          [
+            "post",
+            11.125
+          ],
+          [
+            "(garbage collector)",
+            2.5
+          ],
+          [
+            "limitEntries",
+            1.333
+          ]
+        ],
+        "heapHash": "812235bb821d9845abf82f1b95a19cd82787b01c29f2d839e0899736fcef41f8",
+        "cpuHash": "c447c0f5e6471153c0aa814262826ffbc5c5dd4023049444038a89904ecf20d3"
+      },
+      "short-full": {
+        "sampledAllocationBytes": 540031352,
+        "allocationTopFrames": [
+          [
+            "recordEntries",
+            294409640
+          ],
+          [
+            "terminals",
+            113982280
+          ],
+          [
+            "",
+            77506432
+          ],
+          [
+            "fusedEntries",
+            54133000
+          ],
+          [
+            "(root)",
+            0
+          ],
+          [
+            "batch",
+            0
+          ],
+          [
+            "next",
+            0
+          ]
+        ],
+        "cpuTopSelfMilliseconds": [
+          [
+            "recordEntries",
+            231.58800000000002
+          ],
+          [
+            "fusedEntries",
+            64.496
+          ],
+          [
+            "terminals",
+            23.291
+          ],
+          [
+            "post",
+            14.667
+          ],
+          [
+            "",
+            12.333
+          ],
+          [
+            "(garbage collector)",
+            10.5
+          ],
+          [
+            "(program)",
+            2.458
+          ],
+          [
+            "batch",
+            1.25
+          ]
+        ],
+        "heapHash": "28431689499df57871a69b42a118d7e49252b0e5b2fcd29a18ec76ccc95971ad",
+        "cpuHash": "e67bf1364d7dd940e1ae6d4af3fce8705b9babb29abdd017726d788d9905943a"
+      }
+    }
+  },
+  "moduleHashes": {
+    "baseline": "d91c2576d877392782562580f6fe761119739729d9dff4e24d8097d19892f0d9",
+    "keys": "10185f7933bd81779186dff2701049555b37f166187079b93f93d431b81c6e54",
+    "guarded": "98da12c91a153240d52735e7e91ce4fe87a43655595e00938194cc09b51040f7",
+    "baselineRepeat": "d91c2576d877392782562580f6fe761119739729d9dff4e24d8097d19892f0d9"
+  },
+  "proxyProbe": [
+    {
+      "dist": "/tmp/queryable-record107.MEM7r3/baseline",
+      "result": [
+        [
+          "a",
+          1
+        ],
+        [
+          "b",
+          2
+        ]
+      ],
+      "trace": [
+        "ownKeys",
+        "getPrototypeOf",
+        "descriptor:a",
+        "descriptor:a",
+        "get:a",
+        "map:a",
+        "descriptor:b",
+        "descriptor:b",
+        "get:b",
+        "map:b"
+      ],
+      "replacedPrototype": [
+        [
+          "a",
+          1
+        ],
+        [
+          "b",
+          2
+        ]
+      ]
+    },
+    {
+      "dist": "/tmp/queryable-record107.MEM7r3/keys",
+      "result": [
+        [
+          "a",
+          1
+        ],
+        [
+          "b",
+          2
+        ]
+      ],
+      "trace": [
+        "ownKeys",
+        "descriptor:a",
+        "descriptor:b",
+        "descriptor:a",
+        "get:a",
+        "map:a",
+        "descriptor:b",
+        "get:b",
+        "map:b"
+      ],
+      "replacedPrototype": [
+        [
+          "a",
+          1
+        ],
+        [
+          "b",
+          2
+        ]
+      ]
+    },
+    {
+      "dist": "/tmp/queryable-record107.MEM7r3/guarded",
+      "result": [
+        [
+          "a",
+          1
+        ],
+        [
+          "b",
+          2
+        ]
+      ],
+      "trace": [
+        "getPrototypeOf",
+        "ownKeys",
+        "descriptor:a",
+        "descriptor:b",
+        "descriptor:a",
+        "get:a",
+        "map:a",
+        "descriptor:b",
+        "get:b",
+        "map:b"
+      ],
+      "replacedPrototype": [
+        [
+          "a",
+          1
+        ],
+        [
+          "b",
+          2
+        ]
+      ]
+    }
+  ]
+}
