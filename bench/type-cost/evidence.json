@@ -1,0 +1,1007 @@
+{
+  "methodology": "Original measurements and discarded precheck/union candidates, followed by final paired main/legacy measurements. Raw extendedDiagnostics, diagnostic text, declaration excerpts, completion names and full profile/trace hashes are preserved. Reproduce with run.mjs.",
+  "variants": {
+    "baseline": {
+      "metadata": {
+        "revision": "4e83ce15b33d18c670014bf82ee48c831936b7d0",
+        "node": "v24.22.1",
+        "typescript": "6.0.3",
+        "pnpm": "12.25.1",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "declarationSHA256": "7512731570b1ab652b410aae614f65493bdfcbb11c5d4059cdb3be5d5d3041c3",
+        "package": "@ilokesto/queryable",
+        "version": "0.1.3",
+        "runs": 5,
+        "work": "/var/folders/xp/9sbkw46n0x3bz4vrdfymdgb80000gn/T/queryable-type-cost-hw7yfy"
+      },
+      "logs": {
+        "run-1.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               220829K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.63s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.76s\n",
+        "run-2.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               225938K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.64s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.76s\n",
+        "run-3.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               224154K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.65s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.77s\n",
+        "run-4.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               224787K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.61s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.73s\n",
+        "run-5.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               223063K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.10s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.20s\nBind time:                   0.03s\nCheck time:                  0.73s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.95s\n",
+        "deep.d.ts.txt": "export declare const simple: number[];\nexport declare const deep: import(\"@ilokesto/queryable\").QuerySequence<number>;\nexport declare const functional: string[];\nexport declare const checked: number[];\n",
+        "downstream.txt": "",
+        "invalid.ts.txt": "invalid.ts(7,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Source<number>'.\ninvalid.ts(9,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Queryable<number>'.\ninvalid.ts(10,20): error TS2345: Argument of type '{}' is not assignable to parameter of type 'Source<number>'.\n  Type '{}' is missing the following properties from type 'Source<number>': [ITERATE], [COMBINE]\ninvalid.ts(11,14): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.\ninvalid.ts(12,20): error TS2769: No overload matches this call.\n  The last overload gave the following error.\n    Type 'number' is not assignable to type 'boolean'.\ninvalid.ts(13,23): error TS2322: Type 'number' is not assignable to type 'string'.\ninvalid.ts(14,40): error TS2322: Type 'string' is not assignable to type 'number'.\ninvalid.ts(15,15): error TS2339: Property 'a' does not exist on type 'QuerySequence<number>'.\ninvalid.ts(17,30): error TS2540: Cannot assign to 'count' because it is a read-only property.\n",
+        "modules-invalid.ts.txt": "modules-invalid.ts(1,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'createQueryable'.\nmodules-invalid.ts(2,10): error TS2724: '\"@ilokesto/queryable/symbols\"' has no exported member named 'where'. Did you mean 'WHERE'?\nmodules-invalid.ts(3,23): error TS2307: Cannot find module '@ilokesto/queryable/core-symbols' or its corresponding type declarations.\nmodules-invalid.ts(4,39): error TS2307: Cannot find module '@ilokesto/queryable/functional' or its corresponding type declarations.\nmodules-invalid.ts(5,36): error TS2307: Cannot find module '@ilokesto/queryable/operators/where' or its corresponding type declarations.\nmodules-invalid.ts(6,37): error TS2307: Cannot find module '@ilokesto/queryable/dist/core-symbols.js' or its corresponding type declarations.\n",
+        "assessment-invalid.ts.txt": "assessment-invalid.ts(3,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'leftJoin'.\nassessment-invalid.ts(3,20): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'mapConcurrent'.\nassessment-invalid.ts(3,35): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'sum'.\nassessment-invalid.ts(6,74): error TS18046: 'animal' is of type 'unknown'.\nassessment-invalid.ts(8,8): error TS2345: Argument of type 'AsyncQuerySequence<number>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'AsyncQuerySequence<number>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 58 more.\n"
+      },
+      "autocomplete": {
+        "symbol": [
+          "at",
+          "charAt",
+          "charCodeAt",
+          "codePointAt",
+          "concat",
+          "endsWith",
+          "includes",
+          "indexOf",
+          "lastIndexOf",
+          "length",
+          "localeCompare",
+          "match",
+          "matchAll",
+          "normalize",
+          "padEnd",
+          "padStart",
+          "repeat",
+          "replace",
+          "replaceAll",
+          "search",
+          "slice",
+          "split",
+          "startsWith",
+          "substring",
+          "toLocaleLowerCase",
+          "toLocaleUpperCase",
+          "toLowerCase",
+          "toString",
+          "toUpperCase",
+          "trim",
+          "trimEnd",
+          "trimStart",
+          "valueOf",
+          "anchor",
+          "big",
+          "blink",
+          "bold",
+          "fixed",
+          "fontcolor",
+          "fontsize",
+          "italics",
+          "link",
+          "small",
+          "strike",
+          "sub",
+          "substr",
+          "sup",
+          "trimLeft",
+          "trimRight"
+        ],
+        "functional": []
+      },
+      "profileHashes": {
+        "cpu.cpuprofile": "26bbfbbcbb80b914afac0712a32bcf5ffb8c0e60e7cf888b426a5b733619b4c9",
+        "trace/trace.json": "35a9963ab0333d5642f4d8a71c5a50f439fe9b2deb9e872088537af62f14ab5a",
+        "trace/types.json": "ae66b1411ee6a3b51dd4116e19499a848d0173c6d584807e93af460b78e8bd86"
+      }
+    },
+    "baseline-verification": {
+      "metadata": {
+        "revision": "4e83ce15b33d18c670014bf82ee48c831936b7d0",
+        "node": "v24.22.1",
+        "typescript": "6.0.3",
+        "pnpm": "12.25.1",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "declarationSHA256": "7512731570b1ab652b410aae614f65493bdfcbb11c5d4059cdb3be5d5d3041c3",
+        "package": "@ilokesto/queryable",
+        "version": "0.1.3",
+        "runs": 5,
+        "work": "/var/folders/xp/9sbkw46n0x3bz4vrdfymdgb80000gn/T/queryable-type-cost-qXWVBD"
+      },
+      "logs": {
+        "run-1.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               221129K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.62s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.74s\n",
+        "run-2.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               225842K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.61s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.73s\n",
+        "run-3.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               224883K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.62s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.74s\n",
+        "run-4.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               224689K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.62s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.74s\n",
+        "run-5.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               225159K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.65s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.77s\n",
+        "deep.d.ts.txt": "export declare const simple: number[];\nexport declare const deep: import(\"@ilokesto/queryable\").QuerySequence<number>;\nexport declare const functional: string[];\nexport declare const checked: number[];\n",
+        "contracts.d.ts.txt": "import type { Queryable, QuerySequence } from \"@ilokesto/queryable\";\nexport declare const limited: QuerySequence<number>;\nexport declare const picked: QuerySequence<number>;\nexport declare const mappedIndexed: QuerySequence<string>;\nexport declare const narrowedEither: QuerySequence<1> | Queryable<1>;\n",
+        "downstream.txt": "",
+        "invalid.ts.txt": "invalid.ts(7,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Source<number>'.\ninvalid.ts(9,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Queryable<number>'.\ninvalid.ts(10,20): error TS2345: Argument of type '{}' is not assignable to parameter of type 'Source<number>'.\n  Type '{}' is missing the following properties from type 'Source<number>': [ITERATE], [COMBINE]\ninvalid.ts(11,14): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.\ninvalid.ts(12,20): error TS2769: No overload matches this call.\n  The last overload gave the following error.\n    Type 'number' is not assignable to type 'boolean'.\ninvalid.ts(13,23): error TS2322: Type 'number' is not assignable to type 'string'.\ninvalid.ts(14,40): error TS2322: Type 'string' is not assignable to type 'number'.\ninvalid.ts(15,15): error TS2339: Property 'a' does not exist on type 'QuerySequence<number>'.\ninvalid.ts(17,30): error TS2540: Cannot assign to 'count' because it is a read-only property.\n",
+        "modules-invalid.ts.txt": "modules-invalid.ts(1,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'createQueryable'.\nmodules-invalid.ts(2,10): error TS2724: '\"@ilokesto/queryable/symbols\"' has no exported member named 'where'. Did you mean 'WHERE'?\nmodules-invalid.ts(3,23): error TS2307: Cannot find module '@ilokesto/queryable/core-symbols' or its corresponding type declarations.\nmodules-invalid.ts(4,39): error TS2307: Cannot find module '@ilokesto/queryable/functional' or its corresponding type declarations.\nmodules-invalid.ts(5,36): error TS2307: Cannot find module '@ilokesto/queryable/operators/where' or its corresponding type declarations.\nmodules-invalid.ts(6,37): error TS2307: Cannot find module '@ilokesto/queryable/dist/core-symbols.js' or its corresponding type declarations.\n",
+        "assessment-invalid.ts.txt": "assessment-invalid.ts(3,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'leftJoin'.\nassessment-invalid.ts(3,20): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'mapConcurrent'.\nassessment-invalid.ts(3,35): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'sum'.\nassessment-invalid.ts(6,74): error TS18046: 'animal' is of type 'unknown'.\nassessment-invalid.ts(8,8): error TS2345: Argument of type 'AsyncQuerySequence<number>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'AsyncQuerySequence<number>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 58 more.\n",
+        "functional-contracts-invalid.ts.txt": "functional-contracts-invalid.ts(4,10): error TS2345: Argument of type 'ShapeQueryable<Pick<{ a: number; }, \"a\">>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'ShapeSnapshot<readonly [\"a\", number]>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 62 more.\nfunctional-contracts-invalid.ts(5,10): error TS2345: Argument of type 'AsyncQuerySequence<number>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'AsyncQuerySequence<number>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 58 more.\nfunctional-contracts-invalid.ts(6,10): error TS2345: Argument of type '{ [VALUES]: () => number[]; }' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type '{ [VALUES]: () => number[]; }' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 69 more.\n"
+      },
+      "autocomplete": {
+        "symbol": [
+          "at",
+          "charAt",
+          "charCodeAt",
+          "codePointAt",
+          "concat",
+          "endsWith",
+          "includes",
+          "indexOf",
+          "lastIndexOf",
+          "length",
+          "localeCompare",
+          "match",
+          "matchAll",
+          "normalize",
+          "padEnd",
+          "padStart",
+          "repeat",
+          "replace",
+          "replaceAll",
+          "search",
+          "slice",
+          "split",
+          "startsWith",
+          "substring",
+          "toLocaleLowerCase",
+          "toLocaleUpperCase",
+          "toLowerCase",
+          "toString",
+          "toUpperCase",
+          "trim",
+          "trimEnd",
+          "trimStart",
+          "valueOf",
+          "anchor",
+          "big",
+          "blink",
+          "bold",
+          "fixed",
+          "fontcolor",
+          "fontsize",
+          "italics",
+          "link",
+          "small",
+          "strike",
+          "sub",
+          "substr",
+          "sup",
+          "trimLeft",
+          "trimRight"
+        ],
+        "functional": []
+      },
+      "profileHashes": {
+        "cpu.cpuprofile": "bfdb875357ba4c054eb6d5020469f6feb537b441da6e05e6ac7f1826d69cfd29",
+        "trace/trace.json": "f114945bc320ef90f2404f413412acfc73761e4466b3b8de2dc6a7649ddef134",
+        "trace/types.json": "2562a0af7799776189e556faee78167b29c8ed7a12630a99d3287fcf67779ac7"
+      }
+    },
+    "precheck-rejected": {
+      "metadata": {
+        "revision": "4e83ce15b33d18c670014bf82ee48c831936b7d0",
+        "node": "v24.22.1",
+        "typescript": "6.0.3",
+        "pnpm": "12.25.1",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "declarationSHA256": "7001544ffd216e34c898c2a8c11e9d7cd6abdd5e05845c3296c9712dbfb811a1",
+        "package": "@ilokesto/queryable",
+        "version": "0.1.3",
+        "runs": 5,
+        "work": "/var/folders/xp/9sbkw46n0x3bz4vrdfymdgb80000gn/T/queryable-type-cost-X9FviT"
+      },
+      "logs": {
+        "run-1.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53536\nSymbols:                    173808\nTypes:                       84591\nInstantiations:             236775\nMemory used:               219349K\nAssignability cache size:    26185\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.68s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.81s\n",
+        "run-2.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53536\nSymbols:                    173808\nTypes:                       84591\nInstantiations:             236775\nMemory used:               218257K\nAssignability cache size:    26185\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.60s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.73s\n",
+        "run-3.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53536\nSymbols:                    173808\nTypes:                       84591\nInstantiations:             236775\nMemory used:               219702K\nAssignability cache size:    26185\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.61s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.73s\n",
+        "run-4.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53536\nSymbols:                    173808\nTypes:                       84591\nInstantiations:             236775\nMemory used:               217860K\nAssignability cache size:    26185\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.58s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.70s\n",
+        "run-5.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53536\nSymbols:                    173808\nTypes:                       84591\nInstantiations:             236775\nMemory used:               219586K\nAssignability cache size:    26185\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.59s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.71s\n",
+        "deep.d.ts.txt": "export declare const simple: number[];\nexport declare const deep: import(\"@ilokesto/queryable\").QuerySequence<number>;\nexport declare const functional: string[];\nexport declare const checked: number[];\n",
+        "contracts.d.ts.txt": "import type { Queryable, QuerySequence } from \"@ilokesto/queryable\";\nexport declare const limited: QuerySequence<number>;\nexport declare const picked: QuerySequence<number>;\nexport declare const mappedIndexed: QuerySequence<string>;\nexport declare const narrowedEither: QuerySequence<1> | Queryable<1>;\n",
+        "downstream.txt": "",
+        "invalid.ts.txt": "invalid.ts(7,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Source<number>'.\ninvalid.ts(9,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Queryable<number>'.\ninvalid.ts(10,20): error TS2345: Argument of type '{}' is not assignable to parameter of type 'Source<number>'.\n  Type '{}' is missing the following properties from type 'Source<number>': [ITERATE], [COMBINE]\ninvalid.ts(11,14): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.\ninvalid.ts(12,20): error TS2769: No overload matches this call.\n  The last overload gave the following error.\n    Type 'number' is not assignable to type 'boolean'.\ninvalid.ts(13,23): error TS2322: Type 'number' is not assignable to type 'string'.\ninvalid.ts(14,40): error TS2322: Type 'string' is not assignable to type 'number'.\ninvalid.ts(15,15): error TS2339: Property 'a' does not exist on type 'QuerySequence<number>'.\ninvalid.ts(17,30): error TS2540: Cannot assign to 'count' because it is a read-only property.\n",
+        "modules-invalid.ts.txt": "modules-invalid.ts(1,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'createQueryable'.\nmodules-invalid.ts(2,10): error TS2724: '\"@ilokesto/queryable/symbols\"' has no exported member named 'where'. Did you mean 'WHERE'?\nmodules-invalid.ts(3,23): error TS2307: Cannot find module '@ilokesto/queryable/core-symbols' or its corresponding type declarations.\nmodules-invalid.ts(4,39): error TS2307: Cannot find module '@ilokesto/queryable/functional' or its corresponding type declarations.\nmodules-invalid.ts(5,36): error TS2307: Cannot find module '@ilokesto/queryable/operators/where' or its corresponding type declarations.\nmodules-invalid.ts(6,37): error TS2307: Cannot find module '@ilokesto/queryable/dist/core-symbols.js' or its corresponding type declarations.\n",
+        "assessment-invalid.ts.txt": "assessment-invalid.ts(3,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'leftJoin'.\nassessment-invalid.ts(3,20): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'mapConcurrent'.\nassessment-invalid.ts(3,35): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'sum'.\nassessment-invalid.ts(6,74): error TS18046: 'animal' is of type 'unknown'.\nassessment-invalid.ts(8,8): error TS2345: Argument of type 'AsyncQuerySequence<number>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'AsyncQuerySequence<number>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 58 more.\n"
+      },
+      "autocomplete": {
+        "symbol": [
+          "at",
+          "charAt",
+          "charCodeAt",
+          "codePointAt",
+          "concat",
+          "endsWith",
+          "includes",
+          "indexOf",
+          "lastIndexOf",
+          "length",
+          "localeCompare",
+          "match",
+          "matchAll",
+          "normalize",
+          "padEnd",
+          "padStart",
+          "repeat",
+          "replace",
+          "replaceAll",
+          "search",
+          "slice",
+          "split",
+          "startsWith",
+          "substring",
+          "toLocaleLowerCase",
+          "toLocaleUpperCase",
+          "toLowerCase",
+          "toString",
+          "toUpperCase",
+          "trim",
+          "trimEnd",
+          "trimStart",
+          "valueOf",
+          "anchor",
+          "big",
+          "blink",
+          "bold",
+          "fixed",
+          "fontcolor",
+          "fontsize",
+          "italics",
+          "link",
+          "small",
+          "strike",
+          "sub",
+          "substr",
+          "sup",
+          "trimLeft",
+          "trimRight"
+        ],
+        "functional": []
+      },
+      "profileHashes": {
+        "cpu.cpuprofile": "f233329dcd165d48a91780f4895563c2bbf8d5dc5d2b3137b9ecee16994f4e8c",
+        "trace/trace.json": "87cbf16404b4b42feb9c0ec1b4fc7ff51fbde441c664d01f3c63990e55d6fc5e",
+        "trace/types.json": "c17b729492f4c9c33069a2b87886bea588c8981a24c7ce51b774849cb98efe9f"
+      }
+    },
+    "precheck-rejected-verification": {
+      "metadata": {
+        "revision": "4e83ce15b33d18c670014bf82ee48c831936b7d0",
+        "node": "v24.22.1",
+        "typescript": "6.0.3",
+        "pnpm": "12.25.1",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "declarationSHA256": "7001544ffd216e34c898c2a8c11e9d7cd6abdd5e05845c3296c9712dbfb811a1",
+        "package": "@ilokesto/queryable",
+        "version": "0.1.3",
+        "runs": 5,
+        "work": "/var/folders/xp/9sbkw46n0x3bz4vrdfymdgb80000gn/T/queryable-type-cost-jDQh4w"
+      },
+      "logs": {
+        "run-1.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53536\nSymbols:                    173808\nTypes:                       84591\nInstantiations:             236775\nMemory used:               218941K\nAssignability cache size:    26185\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.62s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.74s\n",
+        "run-2.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53536\nSymbols:                    173808\nTypes:                       84591\nInstantiations:             236775\nMemory used:               215481K\nAssignability cache size:    26185\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.62s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.74s\n",
+        "run-3.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53536\nSymbols:                    173808\nTypes:                       84591\nInstantiations:             236775\nMemory used:               217895K\nAssignability cache size:    26185\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.62s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.74s\n",
+        "run-4.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53536\nSymbols:                    173808\nTypes:                       84591\nInstantiations:             236775\nMemory used:               219834K\nAssignability cache size:    26185\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.60s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.72s\n",
+        "run-5.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53536\nSymbols:                    173808\nTypes:                       84591\nInstantiations:             236775\nMemory used:               218717K\nAssignability cache size:    26185\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.64s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.77s\n",
+        "deep.d.ts.txt": "export declare const simple: number[];\nexport declare const deep: import(\"@ilokesto/queryable\").QuerySequence<number>;\nexport declare const functional: string[];\nexport declare const checked: number[];\n",
+        "contracts.d.ts.txt": "import type { Queryable, QuerySequence } from \"@ilokesto/queryable\";\nexport declare const limited: QuerySequence<number>;\nexport declare const picked: QuerySequence<number>;\nexport declare const mappedIndexed: QuerySequence<string>;\nexport declare const narrowedEither: QuerySequence<1> | Queryable<1>;\n",
+        "downstream.txt": "",
+        "invalid.ts.txt": "invalid.ts(7,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Source<number>'.\ninvalid.ts(9,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Queryable<number>'.\ninvalid.ts(10,20): error TS2345: Argument of type '{}' is not assignable to parameter of type 'Source<number>'.\n  Type '{}' is missing the following properties from type 'Source<number>': [ITERATE], [COMBINE]\ninvalid.ts(11,14): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.\ninvalid.ts(12,20): error TS2769: No overload matches this call.\n  The last overload gave the following error.\n    Type 'number' is not assignable to type 'boolean'.\ninvalid.ts(13,23): error TS2322: Type 'number' is not assignable to type 'string'.\ninvalid.ts(14,40): error TS2322: Type 'string' is not assignable to type 'number'.\ninvalid.ts(15,15): error TS2339: Property 'a' does not exist on type 'QuerySequence<number>'.\ninvalid.ts(17,30): error TS2540: Cannot assign to 'count' because it is a read-only property.\n",
+        "modules-invalid.ts.txt": "modules-invalid.ts(1,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'createQueryable'.\nmodules-invalid.ts(2,10): error TS2724: '\"@ilokesto/queryable/symbols\"' has no exported member named 'where'. Did you mean 'WHERE'?\nmodules-invalid.ts(3,23): error TS2307: Cannot find module '@ilokesto/queryable/core-symbols' or its corresponding type declarations.\nmodules-invalid.ts(4,39): error TS2307: Cannot find module '@ilokesto/queryable/functional' or its corresponding type declarations.\nmodules-invalid.ts(5,36): error TS2307: Cannot find module '@ilokesto/queryable/operators/where' or its corresponding type declarations.\nmodules-invalid.ts(6,37): error TS2307: Cannot find module '@ilokesto/queryable/dist/core-symbols.js' or its corresponding type declarations.\n",
+        "assessment-invalid.ts.txt": "assessment-invalid.ts(3,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'leftJoin'.\nassessment-invalid.ts(3,20): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'mapConcurrent'.\nassessment-invalid.ts(3,35): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'sum'.\nassessment-invalid.ts(6,74): error TS18046: 'animal' is of type 'unknown'.\nassessment-invalid.ts(8,8): error TS2345: Argument of type 'AsyncQuerySequence<number>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'AsyncQuerySequence<number>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 58 more.\n",
+        "functional-contracts-invalid.ts.txt": "functional-contracts-invalid.ts(4,10): error TS2345: Argument of type 'ShapeQueryable<Pick<{ a: number; }, \"a\">>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'ShapeSnapshot<readonly [\"a\", number]>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 62 more.\nfunctional-contracts-invalid.ts(5,10): error TS2345: Argument of type 'AsyncQuerySequence<number>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'AsyncQuerySequence<number>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 58 more.\nfunctional-contracts-invalid.ts(6,10): error TS2345: Argument of type '{ [VALUES]: () => number[]; }' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type '{ [VALUES]: () => number[]; }' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 69 more.\n"
+      },
+      "autocomplete": {
+        "symbol": [
+          "at",
+          "charAt",
+          "charCodeAt",
+          "codePointAt",
+          "concat",
+          "endsWith",
+          "includes",
+          "indexOf",
+          "lastIndexOf",
+          "length",
+          "localeCompare",
+          "match",
+          "matchAll",
+          "normalize",
+          "padEnd",
+          "padStart",
+          "repeat",
+          "replace",
+          "replaceAll",
+          "search",
+          "slice",
+          "split",
+          "startsWith",
+          "substring",
+          "toLocaleLowerCase",
+          "toLocaleUpperCase",
+          "toLowerCase",
+          "toString",
+          "toUpperCase",
+          "trim",
+          "trimEnd",
+          "trimStart",
+          "valueOf",
+          "anchor",
+          "big",
+          "blink",
+          "bold",
+          "fixed",
+          "fontcolor",
+          "fontsize",
+          "italics",
+          "link",
+          "small",
+          "strike",
+          "sub",
+          "substr",
+          "sup",
+          "trimLeft",
+          "trimRight"
+        ],
+        "functional": []
+      },
+      "profileHashes": {
+        "cpu.cpuprofile": "75404bacdc63b28a41b61216ba789c66bf2c5d6b06b4d4ca92c38058e6066102",
+        "trace/trace.json": "c61865d533172f8548301c248e6f76e0113fe67cac1f64408958e6fe8b59e2a4",
+        "trace/types.json": "db78b61ec69bb4aade24a30c4259ab5cd3c329f8b80267fee579d8edf33baeac"
+      }
+    },
+    "union-screen-baseline": {
+      "metadata": {
+        "revision": "b781b38c717160786ff4deb2fe2539b86c8178e7",
+        "node": "v24.22.1",
+        "typescript": "6.0.3",
+        "pnpm": "12.25.1",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "declarationSHA256": "7512731570b1ab652b410aae614f65493bdfcbb11c5d4059cdb3be5d5d3041c3",
+        "package": "@ilokesto/queryable",
+        "version": "0.1.3",
+        "runs": 5,
+        "workloads": {
+          "main": [
+            "consumer.ts",
+            "streams.ts",
+            "functional.ts",
+            "modules.ts",
+            "shape.ts",
+            "migration-example.ts",
+            "family-examples.ts",
+            "deep.ts"
+          ],
+          "legacy": [
+            "functional-contracts.ts",
+            "functional-legacy-client.ts"
+          ]
+        },
+        "work": "/var/folders/xp/9sbkw46n0x3bz4vrdfymdgb80000gn/T/queryable-type-cost-J4Y2Z9"
+      },
+      "logs": {
+        "run-1.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               227031K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.11s\nBind time:                   0.03s\nCheck time:                  0.67s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.81s\n",
+        "invalid.ts.txt": "invalid.ts(7,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Source<number>'.\ninvalid.ts(9,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Queryable<number>'.\ninvalid.ts(10,20): error TS2345: Argument of type '{}' is not assignable to parameter of type 'Source<number>'.\n  Type '{}' is missing the following properties from type 'Source<number>': [ITERATE], [COMBINE]\ninvalid.ts(11,14): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.\ninvalid.ts(12,20): error TS2769: No overload matches this call.\n  The last overload gave the following error.\n    Type 'number' is not assignable to type 'boolean'.\ninvalid.ts(13,23): error TS2322: Type 'number' is not assignable to type 'string'.\ninvalid.ts(14,40): error TS2322: Type 'string' is not assignable to type 'number'.\ninvalid.ts(15,15): error TS2339: Property 'a' does not exist on type 'QuerySequence<number>'.\ninvalid.ts(17,30): error TS2540: Cannot assign to 'count' because it is a read-only property.\n",
+        "run-2.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               226085K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.67s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.79s\n",
+        "run-3.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               237629K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.67s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.81s\n",
+        "assessment-invalid.ts.txt": "assessment-invalid.ts(3,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'leftJoin'.\nassessment-invalid.ts(3,20): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'mapConcurrent'.\nassessment-invalid.ts(3,35): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'sum'.\nassessment-invalid.ts(6,74): error TS18046: 'animal' is of type 'unknown'.\nassessment-invalid.ts(8,8): error TS2345: Argument of type 'AsyncQuerySequence<number>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'AsyncQuerySequence<number>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 58 more.\n",
+        "run-4.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               225914K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.09s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.67s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.80s\n",
+        "run-5.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               225749K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.66s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.78s\n",
+        "contracts.d.ts.txt": "import type { Queryable, QuerySequence } from \"@ilokesto/queryable\";\nexport declare const limited: QuerySequence<number>;\nexport declare const picked: QuerySequence<number>;\nexport declare const mappedIndexed: QuerySequence<string>;\nexport declare const narrowedEither: QuerySequence<1> | Queryable<1>;\n",
+        "functional-contracts-invalid.ts.txt": "functional-contracts-invalid.ts(4,10): error TS2345: Argument of type 'ShapeQueryable<Pick<{ a: number; }, \"a\">>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'ShapeSnapshot<readonly [\"a\", number]>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 62 more.\nfunctional-contracts-invalid.ts(5,10): error TS2345: Argument of type 'AsyncQuerySequence<number>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'AsyncQuerySequence<number>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 58 more.\nfunctional-contracts-invalid.ts(6,10): error TS2345: Argument of type '{ [VALUES]: () => number[]; }' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type '{ [VALUES]: () => number[]; }' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 69 more.\n",
+        "deep.d.ts.txt": "export declare const simple: number[];\nexport declare const deep: import(\"@ilokesto/queryable\").QuerySequence<number>;\nexport declare const functional: string[];\nexport declare const checked: number[];\n",
+        "modules-invalid.ts.txt": "modules-invalid.ts(1,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'createQueryable'.\nmodules-invalid.ts(2,10): error TS2724: '\"@ilokesto/queryable/symbols\"' has no exported member named 'where'. Did you mean 'WHERE'?\nmodules-invalid.ts(3,23): error TS2307: Cannot find module '@ilokesto/queryable/core-symbols' or its corresponding type declarations.\nmodules-invalid.ts(4,39): error TS2307: Cannot find module '@ilokesto/queryable/functional' or its corresponding type declarations.\nmodules-invalid.ts(5,36): error TS2307: Cannot find module '@ilokesto/queryable/operators/where' or its corresponding type declarations.\nmodules-invalid.ts(6,37): error TS2307: Cannot find module '@ilokesto/queryable/dist/core-symbols.js' or its corresponding type declarations.\n",
+        "downstream.txt": "",
+        "legacy-run-5.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55009\nInstantiations:             127750\nMemory used:               157601K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.43s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.56s\n",
+        "legacy-run-4.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55009\nInstantiations:             127750\nMemory used:               156955K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.39s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.50s\n",
+        "legacy-run-1.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55009\nInstantiations:             127750\nMemory used:               157958K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.01s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.02s\nCheck time:                  0.39s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.52s\n",
+        "legacy-run-3.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55009\nInstantiations:             127750\nMemory used:               157997K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.40s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.52s\n",
+        "legacy-run-2.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55009\nInstantiations:             127750\nMemory used:               154083K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.46s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.58s\n"
+      },
+      "autocomplete": {
+        "symbol": [
+          "at",
+          "charAt",
+          "charCodeAt",
+          "codePointAt",
+          "concat",
+          "endsWith",
+          "includes",
+          "indexOf",
+          "lastIndexOf",
+          "length",
+          "localeCompare",
+          "match",
+          "matchAll",
+          "normalize",
+          "padEnd",
+          "padStart",
+          "repeat",
+          "replace",
+          "replaceAll",
+          "search",
+          "slice",
+          "split",
+          "startsWith",
+          "substring",
+          "toLocaleLowerCase",
+          "toLocaleUpperCase",
+          "toLowerCase",
+          "toString",
+          "toUpperCase",
+          "trim",
+          "trimEnd",
+          "trimStart",
+          "valueOf",
+          "anchor",
+          "big",
+          "blink",
+          "bold",
+          "fixed",
+          "fontcolor",
+          "fontsize",
+          "italics",
+          "link",
+          "small",
+          "strike",
+          "sub",
+          "substr",
+          "sup",
+          "trimLeft",
+          "trimRight"
+        ],
+        "functional": []
+      },
+      "profileHashes": {
+        "cpu.cpuprofile": "6a7bb75b0aee8ecd3b81260fa90b5c27d3e59281ffd718feac971024925ca3a2",
+        "trace/trace.json": "fd3c3bb5d09cc135fd3dc96be52e4ec0009c90c759d83b58c8307eeea103805d",
+        "trace/types.json": "5da425ec5236f31ddfa7d4e924024c10eab916a3537789b5b084bdbf2a1e4cab",
+        "legacy-cpu.cpuprofile": "5bb22a5a0d63e9b60cce49f5254ca2303e4fa3e6a9178e0f6bb3cfad61719ce6",
+        "legacy-trace/trace.json": "b8970af1df28d29a66662428b4e18f0d7b3b05958110507b4d74e885fb55ce8a",
+        "legacy-trace/types.json": "4ac3e029b63d23b4bf26e222a51f864bbd917ae7f0ff8c83da1f0052e13bddef"
+      }
+    },
+    "union-rejected": {
+      "metadata": {
+        "revision": "b781b38c717160786ff4deb2fe2539b86c8178e7",
+        "node": "v24.22.1",
+        "typescript": "6.0.3",
+        "pnpm": "12.25.1",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "declarationSHA256": "c39a5a4934e289fea88bc71b5e01c457927edcc313343b81f040d95b5eba5d77",
+        "package": "@ilokesto/queryable",
+        "version": "0.1.3",
+        "runs": 5,
+        "workloads": {
+          "main": [
+            "consumer.ts",
+            "streams.ts",
+            "functional.ts",
+            "modules.ts",
+            "shape.ts",
+            "migration-example.ts",
+            "family-examples.ts",
+            "deep.ts"
+          ],
+          "legacy": [
+            "functional-contracts.ts",
+            "functional-legacy-client.ts"
+          ]
+        },
+        "work": "/var/folders/xp/9sbkw46n0x3bz4vrdfymdgb80000gn/T/queryable-type-cost-rRj0Uf"
+      },
+      "logs": {
+        "run-1.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53534\nSymbols:                    176476\nTypes:                       86015\nInstantiations:             242707\nMemory used:               224430K\nAssignability cache size:    26527\nIdentity cache size:           158\nSubtype cache size:          10578\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.64s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.77s\n",
+        "invalid.ts.txt": "invalid.ts(7,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Source<number>'.\ninvalid.ts(9,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Queryable<number>'.\ninvalid.ts(10,20): error TS2345: Argument of type '{}' is not assignable to parameter of type 'Source<number>'.\n  Type '{}' is missing the following properties from type 'Source<number>': [ITERATE], [COMBINE]\ninvalid.ts(11,14): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.\ninvalid.ts(12,20): error TS2769: No overload matches this call.\n  The last overload gave the following error.\n    Type 'number' is not assignable to type 'boolean'.\ninvalid.ts(13,23): error TS2322: Type 'number' is not assignable to type 'string'.\ninvalid.ts(14,40): error TS2322: Type 'string' is not assignable to type 'number'.\ninvalid.ts(15,15): error TS2339: Property 'a' does not exist on type 'QuerySequence<number>'.\ninvalid.ts(17,30): error TS2540: Cannot assign to 'count' because it is a read-only property.\n",
+        "run-2.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53534\nSymbols:                    176476\nTypes:                       86015\nInstantiations:             242707\nMemory used:               225355K\nAssignability cache size:    26527\nIdentity cache size:           158\nSubtype cache size:          10578\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.62s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.76s\n",
+        "run-3.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53534\nSymbols:                    176476\nTypes:                       86015\nInstantiations:             242707\nMemory used:               226305K\nAssignability cache size:    26527\nIdentity cache size:           158\nSubtype cache size:          10578\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.70s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.83s\n",
+        "assessment-invalid.ts.txt": "assessment-invalid.ts(3,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'leftJoin'.\nassessment-invalid.ts(3,20): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'mapConcurrent'.\nassessment-invalid.ts(3,35): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'sum'.\nassessment-invalid.ts(6,74): error TS18046: 'animal' is of type 'unknown'.\nassessment-invalid.ts(8,8): error TS2345: Argument of type 'AsyncQuerySequence<number>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'AsyncQuerySequence<number>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 58 more.\n",
+        "run-4.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53534\nSymbols:                    176476\nTypes:                       86015\nInstantiations:             242707\nMemory used:               224982K\nAssignability cache size:    26527\nIdentity cache size:           158\nSubtype cache size:          10578\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.62s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.74s\n",
+        "run-5.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53534\nSymbols:                    176476\nTypes:                       86015\nInstantiations:             242707\nMemory used:               222427K\nAssignability cache size:    26527\nIdentity cache size:           158\nSubtype cache size:          10578\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.62s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.74s\n",
+        "contracts.d.ts.txt": "import type { Queryable, QuerySequence } from \"@ilokesto/queryable\";\nexport declare const limited: QuerySequence<number>;\nexport declare const picked: QuerySequence<number>;\nexport declare const mappedIndexed: QuerySequence<string>;\nexport declare const narrowedEither: QuerySequence<1> | Queryable<1>;\n",
+        "functional-contracts-invalid.ts.txt": "functional-contracts-invalid.ts(4,10): error TS2345: Argument of type 'ShapeQueryable<Pick<{ a: number; }, \"a\">>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'ShapeSnapshot<readonly [\"a\", number]>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 62 more.\nfunctional-contracts-invalid.ts(5,10): error TS2345: Argument of type 'AsyncQuerySequence<number>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'AsyncQuerySequence<number>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 58 more.\nfunctional-contracts-invalid.ts(6,10): error TS2345: Argument of type '{ [VALUES]: () => number[]; }' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type '{ [VALUES]: () => number[]; }' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 69 more.\n",
+        "deep.d.ts.txt": "export declare const simple: number[];\nexport declare const deep: import(\"@ilokesto/queryable\").QuerySequence<number>;\nexport declare const functional: string[];\nexport declare const checked: number[];\n",
+        "modules-invalid.ts.txt": "modules-invalid.ts(1,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'createQueryable'.\nmodules-invalid.ts(2,10): error TS2724: '\"@ilokesto/queryable/symbols\"' has no exported member named 'where'. Did you mean 'WHERE'?\nmodules-invalid.ts(3,23): error TS2307: Cannot find module '@ilokesto/queryable/core-symbols' or its corresponding type declarations.\nmodules-invalid.ts(4,39): error TS2307: Cannot find module '@ilokesto/queryable/functional' or its corresponding type declarations.\nmodules-invalid.ts(5,36): error TS2307: Cannot find module '@ilokesto/queryable/operators/where' or its corresponding type declarations.\nmodules-invalid.ts(6,37): error TS2307: Cannot find module '@ilokesto/queryable/dist/core-symbols.js' or its corresponding type declarations.\n",
+        "downstream.txt": "",
+        "legacy-run-5.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51827\nSymbols:                    120483\nTypes:                       58740\nInstantiations:             143668\nMemory used:               172602K\nAssignability cache size:    19126\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.41s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.53s\n",
+        "legacy-run-4.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51827\nSymbols:                    120483\nTypes:                       58740\nInstantiations:             143668\nMemory used:               172023K\nAssignability cache size:    19126\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.41s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.52s\n",
+        "legacy-run-1.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51827\nSymbols:                    120483\nTypes:                       58740\nInstantiations:             143668\nMemory used:               171831K\nAssignability cache size:    19126\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.42s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.54s\n",
+        "legacy-run-3.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51827\nSymbols:                    120483\nTypes:                       58740\nInstantiations:             143668\nMemory used:               173012K\nAssignability cache size:    19126\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.42s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.53s\n",
+        "legacy-run-2.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51827\nSymbols:                    120483\nTypes:                       58740\nInstantiations:             143668\nMemory used:               171973K\nAssignability cache size:    19126\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.41s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.52s\n"
+      },
+      "autocomplete": {
+        "symbol": [
+          "at",
+          "charAt",
+          "charCodeAt",
+          "codePointAt",
+          "concat",
+          "endsWith",
+          "includes",
+          "indexOf",
+          "lastIndexOf",
+          "length",
+          "localeCompare",
+          "match",
+          "matchAll",
+          "normalize",
+          "padEnd",
+          "padStart",
+          "repeat",
+          "replace",
+          "replaceAll",
+          "search",
+          "slice",
+          "split",
+          "startsWith",
+          "substring",
+          "toLocaleLowerCase",
+          "toLocaleUpperCase",
+          "toLowerCase",
+          "toString",
+          "toUpperCase",
+          "trim",
+          "trimEnd",
+          "trimStart",
+          "valueOf",
+          "anchor",
+          "big",
+          "blink",
+          "bold",
+          "fixed",
+          "fontcolor",
+          "fontsize",
+          "italics",
+          "link",
+          "small",
+          "strike",
+          "sub",
+          "substr",
+          "sup",
+          "trimLeft",
+          "trimRight"
+        ],
+        "functional": []
+      },
+      "profileHashes": {
+        "cpu.cpuprofile": "c928f9752c667a49051acc9f3f24cedbd74635455de6803283e993c28741541e",
+        "trace/trace.json": "c8cf469742623627c0a7ba927274998a011f21cb98e3eada0ca6c1abafa1db5c",
+        "trace/types.json": "74f54af31a78d41db57a603cf242a76c6bd54b819d2c6668a37ac3805ee04218",
+        "legacy-cpu.cpuprofile": "174c11f6273c393b7e2250fb54ae7f2182b8348589ee215e65d3c8e18f18dd82",
+        "legacy-trace/trace.json": "cda2b96015ad99f64fb7f282034e544b7f0db8b75383a5f621428750ca8d8384",
+        "legacy-trace/types.json": "6f5f7b29b9fbf5f5d748b94b1b6bf3bf9a4e2176f916a3f3e0d66490cfab729a"
+      }
+    },
+    "final-baseline": {
+      "metadata": {
+        "revision": "b781b38c717160786ff4deb2fe2539b86c8178e7",
+        "node": "v24.22.1",
+        "typescript": "6.0.3",
+        "pnpm": "12.25.1",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "declarationSHA256": "7512731570b1ab652b410aae614f65493bdfcbb11c5d4059cdb3be5d5d3041c3",
+        "package": "@ilokesto/queryable",
+        "version": "0.1.3",
+        "runs": 5,
+        "workloads": {
+          "main": [
+            "consumer.ts",
+            "streams.ts",
+            "functional.ts",
+            "modules.ts",
+            "shape.ts",
+            "migration-example.ts",
+            "family-examples.ts",
+            "deep.ts"
+          ],
+          "legacy": [
+            "functional-contracts.ts",
+            "functional-legacy-client.ts"
+          ]
+        },
+        "work": "/var/folders/xp/9sbkw46n0x3bz4vrdfymdgb80000gn/T/queryable-type-cost-9FFlv5"
+      },
+      "logs": {
+        "run-1.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               218518K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.68s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.81s\n",
+        "invalid.ts.txt": "invalid.ts(7,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Source<number>'.\ninvalid.ts(9,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Queryable<number>'.\ninvalid.ts(10,20): error TS2345: Argument of type '{}' is not assignable to parameter of type 'Source<number>'.\n  Type '{}' is missing the following properties from type 'Source<number>': [ITERATE], [COMBINE]\ninvalid.ts(11,14): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.\ninvalid.ts(12,20): error TS2769: No overload matches this call.\n  The last overload gave the following error.\n    Type 'number' is not assignable to type 'boolean'.\ninvalid.ts(13,23): error TS2322: Type 'number' is not assignable to type 'string'.\ninvalid.ts(14,40): error TS2322: Type 'string' is not assignable to type 'number'.\ninvalid.ts(15,15): error TS2339: Property 'a' does not exist on type 'QuerySequence<number>'.\ninvalid.ts(17,30): error TS2540: Cannot assign to 'count' because it is a read-only property.\n",
+        "run-2.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               225784K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.63s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.75s\n",
+        "run-3.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               225655K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.60s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.72s\n",
+        "assessment-invalid.ts.txt": "assessment-invalid.ts(3,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'leftJoin'.\nassessment-invalid.ts(3,20): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'mapConcurrent'.\nassessment-invalid.ts(3,35): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'sum'.\nassessment-invalid.ts(6,74): error TS18046: 'animal' is of type 'unknown'.\nassessment-invalid.ts(8,8): error TS2345: Argument of type 'AsyncQuerySequence<number>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'AsyncQuerySequence<number>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 58 more.\n",
+        "run-4.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               224776K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.60s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.72s\n",
+        "run-5.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               225041K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.61s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.73s\n",
+        "contracts.d.ts.txt": "import type { Queryable, QuerySequence } from \"@ilokesto/queryable\";\nexport declare const limited: QuerySequence<number>;\nexport declare const picked: QuerySequence<number>;\nexport declare const mappedIndexed: QuerySequence<string>;\nexport declare const narrowedEither: QuerySequence<1> | Queryable<1>;\n",
+        "functional-contracts-invalid.ts.txt": "functional-contracts-invalid.ts(4,10): error TS2345: Argument of type 'ShapeQueryable<Pick<{ a: number; }, \"a\">>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'ShapeSnapshot<readonly [\"a\", number]>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 62 more.\nfunctional-contracts-invalid.ts(5,10): error TS2345: Argument of type 'AsyncQuerySequence<number>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'AsyncQuerySequence<number>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 58 more.\nfunctional-contracts-invalid.ts(6,10): error TS2345: Argument of type '{ [VALUES]: () => number[]; }' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type '{ [VALUES]: () => number[]; }' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 69 more.\n",
+        "deep.d.ts.txt": "export declare const simple: number[];\nexport declare const deep: import(\"@ilokesto/queryable\").QuerySequence<number>;\nexport declare const functional: string[];\nexport declare const checked: number[];\n",
+        "modules-invalid.ts.txt": "modules-invalid.ts(1,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'createQueryable'.\nmodules-invalid.ts(2,10): error TS2724: '\"@ilokesto/queryable/symbols\"' has no exported member named 'where'. Did you mean 'WHERE'?\nmodules-invalid.ts(3,23): error TS2307: Cannot find module '@ilokesto/queryable/core-symbols' or its corresponding type declarations.\nmodules-invalid.ts(4,39): error TS2307: Cannot find module '@ilokesto/queryable/functional' or its corresponding type declarations.\nmodules-invalid.ts(5,36): error TS2307: Cannot find module '@ilokesto/queryable/operators/where' or its corresponding type declarations.\nmodules-invalid.ts(6,37): error TS2307: Cannot find module '@ilokesto/queryable/dist/core-symbols.js' or its corresponding type declarations.\n",
+        "downstream.txt": "",
+        "legacy-run-5.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55009\nInstantiations:             127750\nMemory used:               155731K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.08s\nBind time:                   0.02s\nCheck time:                  0.39s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.49s\n",
+        "legacy-run-4.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55009\nInstantiations:             127750\nMemory used:               155811K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.38s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.49s\n",
+        "legacy-run-1.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55009\nInstantiations:             127750\nMemory used:               157009K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.39s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.50s\n",
+        "legacy-run-3.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55009\nInstantiations:             127750\nMemory used:               156468K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.08s\nBind time:                   0.02s\nCheck time:                  0.38s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.48s\n",
+        "legacy-run-2.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55009\nInstantiations:             127750\nMemory used:               155957K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.08s\nBind time:                   0.03s\nCheck time:                  0.39s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.50s\n"
+      },
+      "autocomplete": {
+        "symbol": [
+          "at",
+          "charAt",
+          "charCodeAt",
+          "codePointAt",
+          "concat",
+          "endsWith",
+          "includes",
+          "indexOf",
+          "lastIndexOf",
+          "length",
+          "localeCompare",
+          "match",
+          "matchAll",
+          "normalize",
+          "padEnd",
+          "padStart",
+          "repeat",
+          "replace",
+          "replaceAll",
+          "search",
+          "slice",
+          "split",
+          "startsWith",
+          "substring",
+          "toLocaleLowerCase",
+          "toLocaleUpperCase",
+          "toLowerCase",
+          "toString",
+          "toUpperCase",
+          "trim",
+          "trimEnd",
+          "trimStart",
+          "valueOf",
+          "anchor",
+          "big",
+          "blink",
+          "bold",
+          "fixed",
+          "fontcolor",
+          "fontsize",
+          "italics",
+          "link",
+          "small",
+          "strike",
+          "sub",
+          "substr",
+          "sup",
+          "trimLeft",
+          "trimRight"
+        ],
+        "functional": []
+      },
+      "profileHashes": {
+        "cpu.cpuprofile": "8c8dc4665ff0d0365a6fe93728a31ec1002b888a50c9ebf0332412c0a5850ebf",
+        "trace/trace.json": "719cd29fa3b6e8a626e6601b76d000bf40e05da9810bbf6959546364b6199506",
+        "trace/types.json": "5bbf5d6aa2ff96f4ca822c01a194ae2e2790833b69850336bb5b471b78b762ac",
+        "legacy-cpu.cpuprofile": "66604930503143625250057196e3b08b039c501af23e11b9a2a5441c4ca9e92c",
+        "legacy-trace/trace.json": "13b5399d78bf5892ad6fe0fffee4d72e43b6ccc557686928f1080621343d6c32",
+        "legacy-trace/types.json": "10e6da6fe7f729bfe665a041c33deb124dc330052753d4b7d8d30f0549563166"
+      },
+      "profileSummary": {
+        "main": {
+          "self": {
+            "recursiveTypeRelatedTo": 35.5,
+            "getObjectTypeInstantiation": 21.25,
+            "isRelatedTo": 15.08,
+            "getReducedApparentType": 12.33,
+            "instantiateTypeWorker": 8.83,
+            "propertiesRelatedTo": 5.13,
+            "structuredTypeRelatedToWorker": 8.33
+          },
+          "variance": [
+            {
+              "name": "WritableStreamDefaultWriter",
+              "id": 6044,
+              "ms": 0.241625,
+              "variance": [
+                "[bivariant]"
+              ]
+            },
+            {
+              "name": "WritableStream",
+              "id": 3880,
+              "ms": 0.4516249999999709,
+              "variance": [
+                "[bivariant]"
+              ]
+            },
+            {
+              "name": "ReadableWritablePair",
+              "id": 3876,
+              "ms": 1.649082999999984,
+              "variance": [
+                "out",
+                "[bivariant]"
+              ]
+            },
+            {
+              "name": "ReadableStream",
+              "id": 3116,
+              "ms": 2.692666999999987,
+              "variance": [
+                "out"
+              ]
+            },
+            {
+              "name": "Result",
+              "id": 29263,
+              "ms": 8.604334000000032,
+              "variance": [
+                "in out (unreliable)",
+                "[bivariant]"
+              ]
+            },
+            {
+              "name": "Operations",
+              "id": 28076,
+              "ms": 14.286791999999958,
+              "variance": [
+                "in out (unreliable)",
+                "[bivariant] (unreliable)"
+              ]
+            },
+            {
+              "name": "Queryable",
+              "id": 28072,
+              "ms": 26.382125,
+              "variance": [
+                "in out (unreliable)"
+              ]
+            },
+            {
+              "name": "QuerySequence",
+              "id": 28081,
+              "ms": 17.865125,
+              "variance": [
+                "in out (unreliable)"
+              ]
+            }
+          ],
+          "structuralOver10": 37
+        },
+        "legacy": {
+          "self": {
+            "recursiveTypeRelatedTo": 13.04,
+            "getObjectTypeInstantiation": 5.75,
+            "isRelatedTo": 5.63,
+            "getReducedApparentType": 9.12,
+            "instantiateTypeWorker": 10.13,
+            "propertiesRelatedTo": 9.33,
+            "structuredTypeRelatedToWorker": 7.79
+          },
+          "variance": [
+            {
+              "name": "Result",
+              "id": 29263,
+              "ms": 9.833292000000016,
+              "variance": [
+                "in out (unreliable)",
+                "[bivariant]"
+              ]
+            },
+            {
+              "name": "Operations",
+              "id": 28076,
+              "ms": 15.743790999999968,
+              "variance": [
+                "in out (unreliable)",
+                "[bivariant] (unreliable)"
+              ]
+            },
+            {
+              "name": "QuerySequence",
+              "id": 28081,
+              "ms": 24.976166999999958,
+              "variance": [
+                "in out (unreliable)"
+              ]
+            }
+          ],
+          "structuralOver10": 18
+        }
+      }
+    },
+    "final-candidate": {
+      "metadata": {
+        "revision": "b781b38c717160786ff4deb2fe2539b86c8178e7",
+        "node": "v24.22.1",
+        "typescript": "6.0.3",
+        "pnpm": "12.25.1",
+        "platform": "darwin",
+        "architecture": "arm64",
+        "declarationSHA256": "415641fcf05693f3901cee00536578c073afe52e1d4507c5ae67b274bf8f62d6",
+        "package": "@ilokesto/queryable",
+        "version": "0.1.3",
+        "runs": 5,
+        "workloads": {
+          "main": [
+            "consumer.ts",
+            "streams.ts",
+            "functional.ts",
+            "modules.ts",
+            "shape.ts",
+            "migration-example.ts",
+            "family-examples.ts",
+            "deep.ts"
+          ],
+          "legacy": [
+            "functional-contracts.ts",
+            "functional-legacy-client.ts"
+          ]
+        },
+        "work": "/var/folders/xp/9sbkw46n0x3bz4vrdfymdgb80000gn/T/queryable-type-cost-tpgv6N"
+      },
+      "logs": {
+        "run-1.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    159744\nTypes:                       78448\nInstantiations:             211958\nMemory used:               218989K\nAssignability cache size:    23111\nIdentity cache size:           168\nSubtype cache size:          10000\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.58s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.70s\n",
+        "invalid.ts.txt": "invalid.ts(7,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Source<number>'.\ninvalid.ts(9,1): error TS2684: The 'this' context of type 'void' is not assignable to method's 'this' of type 'Queryable<number>'.\ninvalid.ts(10,20): error TS2345: Argument of type '{}' is not assignable to parameter of type 'Source<number>'.\n  Type '{}' is missing the following properties from type 'Source<number>': [ITERATE], [COMBINE]\ninvalid.ts(11,14): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.\ninvalid.ts(12,20): error TS2769: No overload matches this call.\n  The last overload gave the following error.\n    Type 'number' is not assignable to type 'boolean'.\ninvalid.ts(13,23): error TS2322: Type 'number' is not assignable to type 'string'.\ninvalid.ts(14,40): error TS2322: Type 'string' is not assignable to type 'number'.\ninvalid.ts(15,15): error TS2339: Property 'a' does not exist on type 'QuerySequence<number>'.\ninvalid.ts(17,30): error TS2540: Cannot assign to 'count' because it is a read-only property.\n",
+        "run-2.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    159744\nTypes:                       78448\nInstantiations:             211958\nMemory used:               219656K\nAssignability cache size:    23111\nIdentity cache size:           168\nSubtype cache size:          10000\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.56s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.68s\n",
+        "run-3.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    159744\nTypes:                       78448\nInstantiations:             211958\nMemory used:               218287K\nAssignability cache size:    23111\nIdentity cache size:           168\nSubtype cache size:          10000\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.56s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.68s\n",
+        "assessment-invalid.ts.txt": "assessment-invalid.ts(3,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'leftJoin'.\nassessment-invalid.ts(3,20): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'mapConcurrent'.\nassessment-invalid.ts(3,35): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'sum'.\nassessment-invalid.ts(6,74): error TS18046: 'animal' is of type 'unknown'.\nassessment-invalid.ts(8,8): error TS2345: Argument of type 'AsyncQuerySequence<number>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'AsyncQuerySequence<number>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 58 more.\n",
+        "run-4.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    159744\nTypes:                       78448\nInstantiations:             211958\nMemory used:               216560K\nAssignability cache size:    23111\nIdentity cache size:           168\nSubtype cache size:          10000\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.59s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.71s\n",
+        "run-5.txt": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    159744\nTypes:                       78448\nInstantiations:             211958\nMemory used:               218588K\nAssignability cache size:    23111\nIdentity cache size:           168\nSubtype cache size:          10000\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.57s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.70s\n",
+        "contracts.d.ts.txt": "import type { Queryable, QuerySequence } from \"@ilokesto/queryable\";\nexport declare const limited: QuerySequence<number>;\nexport declare const picked: QuerySequence<number>;\nexport declare const mappedIndexed: QuerySequence<string>;\nexport declare const narrowedEither: QuerySequence<1> | Queryable<1>;\n",
+        "functional-contracts-invalid.ts.txt": "functional-contracts-invalid.ts(4,10): error TS2345: Argument of type 'ShapeQueryable<Pick<{ a: number; }, \"a\">>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'ShapeSnapshot<readonly [\"a\", number]>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [LAZY], [BFS], [DFS], [DIFFERENCE], and 62 more.\nfunctional-contracts-invalid.ts(5,10): error TS2345: Argument of type 'AsyncQuerySequence<number>' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type 'AsyncQuerySequence<number>' is missing the following properties from type 'Operations<unknown, \"sequence\">': [BFS], [DFS], [DIFFERENCE], [INTERSECTION], and 58 more.\nfunctional-contracts-invalid.ts(6,10): error TS2345: Argument of type '{ [VALUES]: () => number[]; }' is not assignable to parameter of type 'QuerySequence<unknown>'.\n  Type '{ [VALUES]: () => number[]; }' is missing the following properties from type 'Operations<unknown, \"sequence\">': [LAZY], [BFS], [DFS], [DIFFERENCE], and 69 more.\n",
+        "deep.d.ts.txt": "export declare const simple: number[];\nexport declare const deep: import(\"@ilokesto/queryable\").QuerySequence<number>;\nexport declare const functional: string[];\nexport declare const checked: number[];\n",
+        "modules-invalid.ts.txt": "modules-invalid.ts(1,10): error TS2305: Module '\"@ilokesto/queryable/operators\"' has no exported member 'createQueryable'.\nmodules-invalid.ts(2,10): error TS2724: '\"@ilokesto/queryable/symbols\"' has no exported member named 'where'. Did you mean 'WHERE'?\nmodules-invalid.ts(3,23): error TS2307: Cannot find module '@ilokesto/queryable/core-symbols' or its corresponding type declarations.\nmodules-invalid.ts(4,39): error TS2307: Cannot find module '@ilokesto/queryable/functional' or its corresponding type declarations.\nmodules-invalid.ts(5,36): error TS2307: Cannot find module '@ilokesto/queryable/operators/where' or its corresponding type declarations.\nmodules-invalid.ts(6,37): error TS2307: Cannot find module '@ilokesto/queryable/dist/core-symbols.js' or its corresponding type declarations.\n",
+        "downstream.txt": "",
+        "legacy-run-5.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                     99114\nTypes:                       48857\nInstantiations:             102605\nMemory used:               165385K\nAssignability cache size:    16848\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.35s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.47s\n",
+        "legacy-run-4.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                     99114\nTypes:                       48857\nInstantiations:             102605\nMemory used:               170009K\nAssignability cache size:    16848\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.37s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.48s\n",
+        "legacy-run-1.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                     99114\nTypes:                       48857\nInstantiations:             102605\nMemory used:               163715K\nAssignability cache size:    16848\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.08s\nBind time:                   0.02s\nCheck time:                  0.36s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.47s\n",
+        "legacy-run-3.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                     99114\nTypes:                       48857\nInstantiations:             102605\nMemory used:               164471K\nAssignability cache size:    16848\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.02s\nCheck time:                  0.35s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.47s\n",
+        "legacy-run-2.txt": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                     99114\nTypes:                       48857\nInstantiations:             102605\nMemory used:               163357K\nAssignability cache size:    16848\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.08s\nBind time:                   0.02s\nCheck time:                  0.37s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.47s\n"
+      },
+      "autocomplete": {
+        "symbol": [
+          "at",
+          "charAt",
+          "charCodeAt",
+          "codePointAt",
+          "concat",
+          "endsWith",
+          "includes",
+          "indexOf",
+          "lastIndexOf",
+          "length",
+          "localeCompare",
+          "match",
+          "matchAll",
+          "normalize",
+          "padEnd",
+          "padStart",
+          "repeat",
+          "replace",
+          "replaceAll",
+          "search",
+          "slice",
+          "split",
+          "startsWith",
+          "substring",
+          "toLocaleLowerCase",
+          "toLocaleUpperCase",
+          "toLowerCase",
+          "toString",
+          "toUpperCase",
+          "trim",
+          "trimEnd",
+          "trimStart",
+          "valueOf",
+          "anchor",
+          "big",
+          "blink",
+          "bold",
+          "fixed",
+          "fontcolor",
+          "fontsize",
+          "italics",
+          "link",
+          "small",
+          "strike",
+          "sub",
+          "substr",
+          "sup",
+          "trimLeft",
+          "trimRight"
+        ],
+        "functional": []
+      },
+      "profileHashes": {
+        "cpu.cpuprofile": "e7d7f4fb053c7f178f19cf6cd526bae7d5897d144161bd57246fd7d9caef7e02",
+        "trace/trace.json": "e16ba60dca17237ad3f050dea8dad8abd386f054b26530460492737dcd1150a9",
+        "trace/types.json": "3a7f94f18ea3ee0814cb7fe63c23d2c477526988183e59d5cddb47b1523a9281",
+        "legacy-cpu.cpuprofile": "c88b5fde9e4330f0c021204680d6a52dd069eb9b2d65b539fd85f1759129f12b",
+        "legacy-trace/trace.json": "9bbeb799b8622ab4bc6f15ca5ad61c4159b3fc1add7a229a32b3d7eb18ffd72d",
+        "legacy-trace/types.json": "03753b29a84940d5e06aa02fbc6789b79c5f605c3b3d26353e69caafe4bf2eb4"
+      },
+      "profileSummary": {
+        "main": {
+          "self": {
+            "recursiveTypeRelatedTo": 30.62,
+            "getObjectTypeInstantiation": 15.79,
+            "isRelatedTo": 10.29,
+            "getReducedApparentType": 5.58,
+            "instantiateTypeWorker": 9.04,
+            "propertiesRelatedTo": 7.29,
+            "structuredTypeRelatedToWorker": 7.79
+          },
+          "variance": [
+            {
+              "name": "Result",
+              "id": 29263,
+              "ms": 10.382958000000043,
+              "variance": [
+                "in out (unreliable)",
+                "[bivariant]"
+              ]
+            },
+            {
+              "name": "Operations",
+              "id": 28076,
+              "ms": 17.159167000000014,
+              "variance": [
+                "in out (unreliable)",
+                "[bivariant] (unreliable)"
+              ]
+            },
+            {
+              "name": "Queryable",
+              "id": 28072,
+              "ms": 24.438999999999943,
+              "variance": [
+                "in out (unreliable)"
+              ]
+            }
+          ],
+          "structuralOver10": 41
+        },
+        "legacy": {
+          "self": {
+            "recursiveTypeRelatedTo": 11.42,
+            "getObjectTypeInstantiation": 4.25,
+            "isRelatedTo": 8.46,
+            "getReducedApparentType": 9.12,
+            "instantiateTypeWorker": 6.17,
+            "propertiesRelatedTo": 6.25,
+            "structuredTypeRelatedToWorker": 6.88
+          },
+          "variance": [
+            {
+              "name": "Result",
+              "id": 29263,
+              "ms": 9.837875,
+              "variance": [
+                "in out (unreliable)",
+                "[bivariant]"
+              ]
+            },
+            {
+              "name": "Operations",
+              "id": 28076,
+              "ms": 15.730457999999985,
+              "variance": [
+                "in out (unreliable)",
+                "[bivariant] (unreliable)"
+              ]
+            },
+            {
+              "name": "QuerySequence",
+              "id": 28081,
+              "ms": 5.306708000000042,
+              "variance": [
+                "in out (unreliable)"
+              ]
+            }
+          ],
+          "structuralOver10": 15
+        }
+      }
+    }
+  }
+}

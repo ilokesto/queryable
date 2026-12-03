@@ -407,6 +407,17 @@ interface Terminals<T> extends Source<T>, LookupTerminals<T, Source<T>> {
 }
 
 interface Operations<T, M extends Mode> extends Terminals<T>, JoinOperations<T, M>, Stateful<T, M>, WindowOperations<T, Result<T, M>> {
+  // Checking this simple signature first reduces recursive structural comparison work in TypeScript.
+  /**
+   * @description Return a repeatable lazy view without memoization; each consumption reruns pending work.
+   * @returns {QuerySequence<T>} Return a repeatable lazy view without memoization; each consumption reruns pending work.
+   * @example
+   * ```ts
+   * const query = createQueryable({ a: 1, b: 2 });
+   * query[LAZY]();
+   * ```
+   */
+  [LAZY](this: Result<T, M>): QuerySequence<T>;
   /**
    * @description Create a repeatable lazy breadth-first traversal with explicit output keys and optional visit deduplication.
    * @param {ChildrenSelector<T>} children - Select ordered child entries from (value, traversalContext).
@@ -779,16 +790,6 @@ interface Operations<T, M extends Mode> extends Terminals<T>, JoinOperations<T, 
    * ```
    */
   [GROUP_BY_PROP]<P extends StringProperty<T>>(this: Result<T, M>, property: P): PropertyGroups<T, P, M>;
-  /**
-   * @description Return a repeatable lazy view without memoization; each consumption reruns pending work.
-   * @returns {QuerySequence<T>} Return a repeatable lazy view without memoization; each consumption reruns pending work.
-   * @example
-   * ```ts
-   * const query = createQueryable({ a: 1, b: 2 });
-   * query[LAZY]();
-   * ```
-   */
-  [LAZY](this: Result<T, M>): QuerySequence<T>;
 }
 
 /**

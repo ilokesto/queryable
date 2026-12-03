@@ -1,0 +1,568 @@
+{
+  "methodology": "Actual tsc CLI in fresh copies of the same packed baseline consumer, one diagnostic run per variant and workload; declaration trials only. Full repeated final candidate measurements are in evidence.json.",
+  "screens": [
+    {
+      "node": "v24.22.1",
+      "variants": [
+        {
+          "name": "baseline",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 242965,
+            "types": 86030,
+            "checkSeconds": 0.6,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               222952K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.60s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.72s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 127750,
+            "types": 55009,
+            "checkSeconds": 0.38,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55009\nInstantiations:             127750\nMemory used:               155412K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.08s\nBind time:                   0.02s\nCheck time:                  0.38s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.48s\n"
+          }
+        },
+        {
+          "name": "rejectedPrecheck",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 236775,
+            "types": 84591,
+            "checkSeconds": 0.6,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53536\nSymbols:                    173808\nTypes:                       84591\nInstantiations:             236775\nMemory used:               219466K\nAssignability cache size:    26185\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.60s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.72s\n"
+          },
+          "legacy": {
+            "exit": 2,
+            "errors": [
+              {
+                "file": "functional-legacy-client.ts",
+                "line": 5,
+                "code": 2322
+              },
+              {
+                "file": "functional-legacy-client.ts",
+                "line": 15,
+                "code": 2322
+              },
+              {
+                "file": "functional-legacy-client.ts",
+                "line": 16,
+                "code": 2322
+              }
+            ],
+            "instantiations": 130945,
+            "types": 55674,
+            "checkSeconds": 0.38,
+            "raw": "functional-legacy-client.ts(5,45): error TS2322: Type 'Mapped<Q, string>' is not assignable to type 'Q extends Queryable<unknown> ? Queryable<string> : QuerySequence<string>'.\n  Type 'QuerySequence<string> | (Q extends Queryable<unknown> ? Queryable<string> : QuerySequence<string>)' is not assignable to type 'Q extends Queryable<unknown> ? Queryable<string> : QuerySequence<string>'.\n    Type 'QuerySequence<string>' is not assignable to type 'Q extends Queryable<unknown> ? Queryable<string> : QuerySequence<string>'.\nfunctional-legacy-client.ts(15,9): error TS2322: Type 'LegacyStage<T, U>' is not assignable to type 'Transform<T, U>'.\n  Type 'Q extends Queryable<unknown> ? Queryable<U> : QuerySequence<U>' is not assignable to type 'Mapped<Q, U>'.\n    Type 'Queryable<U> | QuerySequence<U>' is not assignable to type 'Mapped<Q, U>'.\n      Type 'Queryable<U>' is not assignable to type 'Mapped<Q, U>'.\nfunctional-legacy-client.ts(16,9): error TS2322: Type 'Transform<T, U>' is not assignable to type 'LegacyStage<T, U>'.\n  Type 'Mapped<Q, U>' is not assignable to type 'Q extends Queryable<unknown> ? Queryable<U> : QuerySequence<U>'.\n    Type 'QuerySequence<U> | (Q extends Queryable<unknown> ? Queryable<U> : QuerySequence<U>)' is not assignable to type 'Q extends Queryable<unknown> ? Queryable<U> : QuerySequence<U>'.\n      Type 'QuerySequence<U>' is not assignable to type 'Q extends Queryable<unknown> ? Queryable<U> : QuerySequence<U>'.\nFiles:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51829\nSymbols:                    114667\nTypes:                       55674\nInstantiations:             130945\nMemory used:               160943K\nAssignability cache size:    17436\nIdentity cache size:            13\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.38s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.49s\n"
+          }
+        },
+        {
+          "name": "sequenceFirstUnion",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 242707,
+            "types": 86015,
+            "checkSeconds": 0.61,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53534\nSymbols:                    176476\nTypes:                       86015\nInstantiations:             242707\nMemory used:               223606K\nAssignability cache size:    26527\nIdentity cache size:           158\nSubtype cache size:          10578\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.61s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.74s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 143668,
+            "types": 58740,
+            "checkSeconds": 0.41,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51827\nSymbols:                    120483\nTypes:                       58740\nInstantiations:             143668\nMemory used:               172423K\nAssignability cache size:    19126\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.41s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.52s\n"
+          }
+        },
+        {
+          "name": "recordFirstUnion",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 242881,
+            "types": 86071,
+            "checkSeconds": 0.68,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53534\nSymbols:                    176695\nTypes:                       86071\nInstantiations:             242881\nMemory used:               224254K\nAssignability cache size:    26540\nIdentity cache size:           158\nSubtype cache size:          10594\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.68s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.81s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 143668,
+            "types": 58740,
+            "checkSeconds": 0.43,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51827\nSymbols:                    120483\nTypes:                       58740\nInstantiations:             143668\nMemory used:               172185K\nAssignability cache size:    19126\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.43s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.54s\n"
+          }
+        },
+        {
+          "name": "functionAlias",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 242977,
+            "types": 86027,
+            "checkSeconds": 0.67,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2879\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86027\nInstantiations:             242977\nMemory used:               221992K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.67s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.80s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 127762,
+            "types": 55006,
+            "checkSeconds": 0.41,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2760\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55006\nInstantiations:             127762\nMemory used:               155831K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.41s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.52s\n"
+          }
+        },
+        {
+          "name": "objectAlias",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 242977,
+            "types": 86027,
+            "checkSeconds": 0.61,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2879\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86027\nInstantiations:             242977\nMemory used:               217778K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.61s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.74s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 127762,
+            "types": 55006,
+            "checkSeconds": 0.47,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2760\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55006\nInstantiations:             127762\nMemory used:               155415K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.08s\nBind time:                   0.02s\nCheck time:                  0.47s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.57s\n"
+          }
+        },
+        {
+          "name": "inlineConditional",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 242916,
+            "types": 86032,
+            "checkSeconds": 0.63,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53535\nSymbols:                    176700\nTypes:                       86032\nInstantiations:             242916\nMemory used:               226224K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.63s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.75s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 127734,
+            "types": 55011,
+            "checkSeconds": 0.39,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51828\nSymbols:                    113204\nTypes:                       55011\nInstantiations:             127734\nMemory used:               156605K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.10s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.12s\nBind time:                   0.02s\nCheck time:                  0.39s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.53s\n"
+          }
+        },
+        {
+          "name": "inlineAlias",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 242928,
+            "types": 86029,
+            "checkSeconds": 0.64,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2879\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53535\nSymbols:                    176700\nTypes:                       86029\nInstantiations:             242928\nMemory used:               220046K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.64s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.76s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 127746,
+            "types": 55008,
+            "checkSeconds": 0.4,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2760\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51828\nSymbols:                    113204\nTypes:                       55008\nInstantiations:             127746\nMemory used:               155658K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.40s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.51s\n"
+          }
+        },
+        {
+          "name": "constrainedMapped",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 244765,
+            "types": 86379,
+            "checkSeconds": 0.62,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53533\nSymbols:                    176983\nTypes:                       86379\nInstantiations:             244765\nMemory used:               218869K\nAssignability cache size:    27013\nIdentity cache size:           158\nSubtype cache size:           9070\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.62s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.74s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 133968,
+            "types": 56576,
+            "checkSeconds": 0.41,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51826\nSymbols:                    116263\nTypes:                       56576\nInstantiations:             133968\nMemory used:               162231K\nAssignability cache size:    18082\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.08s\nBind time:                   0.02s\nCheck time:                  0.41s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.51s\n"
+          }
+        },
+        {
+          "name": "transformInputVariance",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 243002,
+            "types": 86039,
+            "checkSeconds": 0.63,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176704\nTypes:                       86039\nInstantiations:             243002\nMemory used:               222968K\nAssignability cache size:    26526\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.63s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.75s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 127787,
+            "types": 55018,
+            "checkSeconds": 0.39,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113208\nTypes:                       55018\nInstantiations:             127787\nMemory used:               154879K\nAssignability cache size:    17411\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.39s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.50s\n"
+          }
+        },
+        {
+          "name": "transformOutputVariance",
+          "main": {
+            "exit": 2,
+            "errors": [
+              {
+                "file": "node_modules/@ilokesto/queryable/dist/functional.d.ts",
+                "line": 4,
+                "code": 2636
+              }
+            ],
+            "instantiations": 271795,
+            "types": 93213,
+            "checkSeconds": 0.65,
+            "raw": "node_modules/@ilokesto/queryable/dist/functional.d.ts(4,24): error TS2636: Type 'Transform<T, sub-U>' is not assignable to type 'Transform<T, super-U>' as implied by variance annotation.\n  Type 'Queryable<sub-U> | QuerySequence<sub-U>' is not assignable to type 'Queryable<super-U> | QuerySequence<super-U>'.\n    Type 'Queryable<sub-U>' is not assignable to type 'Queryable<super-U> | QuerySequence<super-U>'.\n      Type 'Queryable<sub-U>' is not assignable to type 'Queryable<super-U>'.\n        Types of property '[BFS]' are incompatible.\n          Type '(this: Queryable<...>, children: ChildrenSelector<sub-U>, keySelector: TraversalKeySelector<sub-U>, options?: TraversalOptions<sub-U> | undefined) => QuerySequence<...>' is not assignable to type '(this: Queryable<...>, children: ChildrenSelector<super-U>, keySelector: TraversalKeySelector<super-U>, options?: TraversalOptions<super-U> | undefined) => QuerySequence<...>'.\n            The 'this' types of each signature are incompatible.\n              Type 'Queryable<super-U>' is not assignable to type 'Queryable<sub-U>'.\n                Types of property '[BFS]' are incompatible.\n                  Type '(this: Queryable<...>, children: ChildrenSelector<super-U>, keySelector: TraversalKeySelector<super-U>, options?: TraversalOptions<super-U> | undefined) => QuerySequence<...>' is not assignable to type '(this: Queryable<...>, children: ChildrenSelector<sub-U>, keySelector: TraversalKeySelector<sub-U>, options?: TraversalOptions<sub-U> | undefined) => QuerySequence<...>'.\n                    Types of parameters 'children' and 'children' are incompatible.\n                      Types of parameters 'value' and 'value' are incompatible.\n                        Type 'super-U' is not assignable to type 'sub-U'.\nFiles:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    193358\nTypes:                       93213\nInstantiations:             271795\nMemory used:               216019K\nAssignability cache size:    27270\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.06s\nCheck time:                  0.65s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.81s\n"
+          },
+          "legacy": {
+            "exit": 2,
+            "errors": [
+              {
+                "file": "node_modules/@ilokesto/queryable/dist/functional.d.ts",
+                "line": 4,
+                "code": 2636
+              }
+            ],
+            "instantiations": 156659,
+            "types": 62192,
+            "checkSeconds": 0.41,
+            "raw": "node_modules/@ilokesto/queryable/dist/functional.d.ts(4,24): error TS2636: Type 'Transform<T, sub-U>' is not assignable to type 'Transform<T, super-U>' as implied by variance annotation.\n  Type 'Queryable<sub-U> | QuerySequence<sub-U>' is not assignable to type 'Queryable<super-U> | QuerySequence<super-U>'.\n    Type 'Queryable<sub-U>' is not assignable to type 'Queryable<super-U> | QuerySequence<super-U>'.\n      Type 'Queryable<sub-U>' is not assignable to type 'Queryable<super-U>'.\n        Types of property '[BFS]' are incompatible.\n          Type '(this: Queryable<...>, children: ChildrenSelector<sub-U>, keySelector: TraversalKeySelector<sub-U>, options?: TraversalOptions<sub-U> | undefined) => QuerySequence<...>' is not assignable to type '(this: Queryable<...>, children: ChildrenSelector<super-U>, keySelector: TraversalKeySelector<super-U>, options?: TraversalOptions<super-U> | undefined) => QuerySequence<...>'.\n            The 'this' types of each signature are incompatible.\n              Type 'Queryable<super-U>' is not assignable to type 'Queryable<sub-U>'.\n                Types of property '[BFS]' are incompatible.\n                  Type '(this: Queryable<...>, children: ChildrenSelector<super-U>, keySelector: TraversalKeySelector<super-U>, options?: TraversalOptions<super-U> | undefined) => QuerySequence<...>' is not assignable to type '(this: Queryable<...>, children: ChildrenSelector<sub-U>, keySelector: TraversalKeySelector<sub-U>, options?: TraversalOptions<sub-U> | undefined) => QuerySequence<...>'.\n                    Types of parameters 'children' and 'children' are incompatible.\n                      Types of parameters 'value' and 'value' are incompatible.\n                        Type 'super-U' is not assignable to type 'sub-U'.\nFiles:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    129866\nTypes:                       62192\nInstantiations:             156659\nMemory used:               190811K\nAssignability cache size:    18308\nIdentity cache size:            12\nSubtype cache size:           2485\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.41s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.52s\n"
+          }
+        },
+        {
+          "name": "transformBothVariance",
+          "main": {
+            "exit": 2,
+            "errors": [
+              {
+                "file": "node_modules/@ilokesto/queryable/dist/functional.d.ts",
+                "line": 4,
+                "code": 2636
+              }
+            ],
+            "instantiations": 271832,
+            "types": 93222,
+            "checkSeconds": 0.63,
+            "raw": "node_modules/@ilokesto/queryable/dist/functional.d.ts(4,27): error TS2636: Type 'Transform<T, sub-U>' is not assignable to type 'Transform<T, super-U>' as implied by variance annotation.\n  Type 'Queryable<sub-U> | QuerySequence<sub-U>' is not assignable to type 'Queryable<super-U> | QuerySequence<super-U>'.\n    Type 'Queryable<sub-U>' is not assignable to type 'Queryable<super-U> | QuerySequence<super-U>'.\n      Type 'Queryable<sub-U>' is not assignable to type 'Queryable<super-U>'.\n        Types of property '[BFS]' are incompatible.\n          Type '(this: Queryable<...>, children: ChildrenSelector<sub-U>, keySelector: TraversalKeySelector<sub-U>, options?: TraversalOptions<sub-U> | undefined) => QuerySequence<...>' is not assignable to type '(this: Queryable<...>, children: ChildrenSelector<super-U>, keySelector: TraversalKeySelector<super-U>, options?: TraversalOptions<super-U> | undefined) => QuerySequence<...>'.\n            The 'this' types of each signature are incompatible.\n              Type 'Queryable<super-U>' is not assignable to type 'Queryable<sub-U>'.\n                Types of property '[BFS]' are incompatible.\n                  Type '(this: Queryable<...>, children: ChildrenSelector<super-U>, keySelector: TraversalKeySelector<super-U>, options?: TraversalOptions<super-U> | undefined) => QuerySequence<...>' is not assignable to type '(this: Queryable<...>, children: ChildrenSelector<sub-U>, keySelector: TraversalKeySelector<sub-U>, options?: TraversalOptions<sub-U> | undefined) => QuerySequence<...>'.\n                    Types of parameters 'children' and 'children' are incompatible.\n                      Types of parameters 'value' and 'value' are incompatible.\n                        Type 'super-U' is not assignable to type 'sub-U'.\nFiles:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    193362\nTypes:                       93222\nInstantiations:             271832\nMemory used:               217578K\nAssignability cache size:    27271\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.63s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.75s\n"
+          },
+          "legacy": {
+            "exit": 2,
+            "errors": [
+              {
+                "file": "node_modules/@ilokesto/queryable/dist/functional.d.ts",
+                "line": 4,
+                "code": 2636
+              }
+            ],
+            "instantiations": 156696,
+            "types": 62201,
+            "checkSeconds": 0.41,
+            "raw": "node_modules/@ilokesto/queryable/dist/functional.d.ts(4,27): error TS2636: Type 'Transform<T, sub-U>' is not assignable to type 'Transform<T, super-U>' as implied by variance annotation.\n  Type 'Queryable<sub-U> | QuerySequence<sub-U>' is not assignable to type 'Queryable<super-U> | QuerySequence<super-U>'.\n    Type 'Queryable<sub-U>' is not assignable to type 'Queryable<super-U> | QuerySequence<super-U>'.\n      Type 'Queryable<sub-U>' is not assignable to type 'Queryable<super-U>'.\n        Types of property '[BFS]' are incompatible.\n          Type '(this: Queryable<...>, children: ChildrenSelector<sub-U>, keySelector: TraversalKeySelector<sub-U>, options?: TraversalOptions<sub-U> | undefined) => QuerySequence<...>' is not assignable to type '(this: Queryable<...>, children: ChildrenSelector<super-U>, keySelector: TraversalKeySelector<super-U>, options?: TraversalOptions<super-U> | undefined) => QuerySequence<...>'.\n            The 'this' types of each signature are incompatible.\n              Type 'Queryable<super-U>' is not assignable to type 'Queryable<sub-U>'.\n                Types of property '[BFS]' are incompatible.\n                  Type '(this: Queryable<...>, children: ChildrenSelector<super-U>, keySelector: TraversalKeySelector<super-U>, options?: TraversalOptions<super-U> | undefined) => QuerySequence<...>' is not assignable to type '(this: Queryable<...>, children: ChildrenSelector<sub-U>, keySelector: TraversalKeySelector<sub-U>, options?: TraversalOptions<sub-U> | undefined) => QuerySequence<...>'.\n                    Types of parameters 'children' and 'children' are incompatible.\n                      Types of parameters 'value' and 'value' are incompatible.\n                        Type 'super-U' is not assignable to type 'sub-U'.\nFiles:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    129870\nTypes:                       62201\nInstantiations:             156696\nMemory used:               191008K\nAssignability cache size:    18309\nIdentity cache size:            12\nSubtype cache size:           2485\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.08s\nBind time:                   0.02s\nCheck time:                  0.41s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.51s\n"
+          }
+        },
+        {
+          "name": "queryableCovariance",
+          "main": {
+            "exit": 2,
+            "errors": [
+              {
+                "file": "node_modules/@ilokesto/queryable/dist/index.d.ts",
+                "line": 730,
+                "code": 2636
+              }
+            ],
+            "instantiations": 236242,
+            "types": 84330,
+            "checkSeconds": 0.59,
+            "raw": "node_modules/@ilokesto/queryable/dist/index.d.ts(730,28): error TS2636: Type 'Queryable<sub-T>' is not assignable to type 'Queryable<super-T>' as implied by variance annotation.\n  The types returned by '[SORT_BY](...)[WHERE](...)[GROUP_BY_PROP](...)' are incompatible between these types.\n    Type 'PropertyGroups<Truthy<sub-T>, any, \"sequence\">' is not assignable to type 'PropertyGroups<Truthy<super-T>, any, \"sequence\">'.\n      Type 'Extract<PropertyValue<Truthy<super-T>, any>, string>' is not assignable to type 'Extract<PropertyValue<Truthy<sub-T>, any>, string>'.\n        Type 'string & PropertyValue<Truthy<super-T>, any>' is not assignable to type 'Extract<PropertyValue<Truthy<sub-T>, any>, string>'.\nFiles:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    173317\nTypes:                       84330\nInstantiations:             236242\nMemory used:               210630K\nAssignability cache size:    23744\nIdentity cache size:           156\nSubtype cache size:           9724\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.59s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.71s\n"
+          },
+          "legacy": {
+            "exit": 2,
+            "errors": [
+              {
+                "file": "node_modules/@ilokesto/queryable/dist/index.d.ts",
+                "line": 730,
+                "code": 2636
+              }
+            ],
+            "instantiations": 135809,
+            "types": 57289,
+            "checkSeconds": 0.39,
+            "raw": "node_modules/@ilokesto/queryable/dist/index.d.ts(730,28): error TS2636: Type 'Queryable<sub-T>' is not assignable to type 'Queryable<super-T>' as implied by variance annotation.\n  The types returned by '[SORT_BY](...)[WHERE](...)[GROUP_BY_PROP](...)' are incompatible between these types.\n    Type 'PropertyGroups<Truthy<sub-T>, any, \"sequence\">' is not assignable to type 'PropertyGroups<Truthy<super-T>, any, \"sequence\">'.\n      Type 'Extract<PropertyValue<Truthy<super-T>, any>, string>' is not assignable to type 'Extract<PropertyValue<Truthy<sub-T>, any>, string>'.\n        Type 'string & PropertyValue<Truthy<super-T>, any>' is not assignable to type 'Extract<PropertyValue<Truthy<sub-T>, any>, string>'.\nFiles:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    117764\nTypes:                       57289\nInstantiations:             135809\nMemory used:               168983K\nAssignability cache size:    17688\nIdentity cache size:            15\nSubtype cache size:           2485\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.39s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.50s\n"
+          }
+        },
+        {
+          "name": "operationsValueCovariance",
+          "main": {
+            "exit": 2,
+            "errors": [
+              {
+                "file": "node_modules/@ilokesto/queryable/dist/index.d.ts",
+                "line": 347,
+                "code": 2636
+              }
+            ],
+            "instantiations": 116914,
+            "types": 52060,
+            "checkSeconds": 0.46,
+            "raw": "node_modules/@ilokesto/queryable/dist/index.d.ts(347,22): error TS2636: Type 'Operations<sub-T, M>' is not assignable to type 'Operations<super-T, M>' as implied by variance annotation.\n  Types of property '[BFS]' are incompatible.\n    Type '(this: Result<...>, children: ChildrenSelector<sub-T>, keySelector: TraversalKeySelector<sub-T>, options?: TraversalOptions<sub-T> | undefined) => QuerySequence<...>' is not assignable to type '(this: Result<...>, children: ChildrenSelector<super-T>, keySelector: TraversalKeySelector<super-T>, options?: TraversalOptions<super-T> | undefined) => QuerySequence<...>'.\n      The 'this' types of each signature are incompatible.\n        Type 'Result<super-T, M>' is not assignable to type 'Result<sub-T, M>'.\n          Type 'Queryable<super-T> | QuerySequence<super-T>' is not assignable to type 'Result<sub-T, M>'.\n            Type 'Queryable<super-T>' is not assignable to type 'Result<sub-T, M>'.\n              Type 'Queryable<super-T>' is not assignable to type 'Queryable<sub-T>'.\n                Types of property '[BFS]' are incompatible.\n                  Type '(this: Queryable<...>, children: ChildrenSelector<super-T>, keySelector: TraversalKeySelector<super-T>, options?: TraversalOptions<super-T> | undefined) => QuerySequence<...>' is not assignable to type '(this: Queryable<...>, children: ChildrenSelector<sub-T>, keySelector: TraversalKeySelector<sub-T>, options?: TraversalOptions<sub-T> | undefined) => QuerySequence<...>'.\n                    Types of parameters 'children' and 'children' are incompatible.\n                      Types of parameters 'value' and 'value' are incompatible.\n                        Type 'super-T' is not assignable to type 'sub-T'.\nFiles:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    101317\nTypes:                       52060\nInstantiations:             116914\nMemory used:               174345K\nAssignability cache size:    16448\nIdentity cache size:           158\nSubtype cache size:           2239\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.46s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.59s\n"
+          },
+          "legacy": {
+            "exit": 2,
+            "errors": [
+              {
+                "file": "node_modules/@ilokesto/queryable/dist/index.d.ts",
+                "line": 347,
+                "code": 2636
+              }
+            ],
+            "instantiations": 66091,
+            "types": 38825,
+            "checkSeconds": 0.35,
+            "raw": "node_modules/@ilokesto/queryable/dist/index.d.ts(347,22): error TS2636: Type 'Operations<sub-T, M>' is not assignable to type 'Operations<super-T, M>' as implied by variance annotation.\n  Types of property '[BFS]' are incompatible.\n    Type '(this: Result<...>, children: ChildrenSelector<sub-T>, keySelector: TraversalKeySelector<sub-T>, options?: TraversalOptions<sub-T> | undefined) => QuerySequence<...>' is not assignable to type '(this: Result<...>, children: ChildrenSelector<super-T>, keySelector: TraversalKeySelector<super-T>, options?: TraversalOptions<super-T> | undefined) => QuerySequence<...>'.\n      The 'this' types of each signature are incompatible.\n        Type 'Result<super-T, M>' is not assignable to type 'Result<sub-T, M>'.\n          Type 'Queryable<super-T> | QuerySequence<super-T>' is not assignable to type 'Result<sub-T, M>'.\n            Type 'Queryable<super-T>' is not assignable to type 'Result<sub-T, M>'.\n              Type 'Queryable<super-T>' is not assignable to type 'Queryable<sub-T>'.\n                Types of property '[BFS]' are incompatible.\n                  Type '(this: Queryable<...>, children: ChildrenSelector<super-T>, keySelector: TraversalKeySelector<super-T>, options?: TraversalOptions<super-T> | undefined) => QuerySequence<...>' is not assignable to type '(this: Queryable<...>, children: ChildrenSelector<sub-T>, keySelector: TraversalKeySelector<sub-T>, options?: TraversalOptions<sub-T> | undefined) => QuerySequence<...>'.\n                    Types of parameters 'children' and 'children' are incompatible.\n                      Types of parameters 'value' and 'value' are incompatible.\n                        Type 'super-T' is not assignable to type 'sub-T'.\nFiles:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                     75896\nTypes:                       38825\nInstantiations:              66091\nMemory used:               160965K\nAssignability cache size:    14469\nIdentity cache size:            12\nSubtype cache size:            682\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.35s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.46s\n"
+          }
+        },
+        {
+          "name": "operationsModeCovariance",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 243137,
+            "types": 86051,
+            "checkSeconds": 0.63,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176544\nTypes:                       86051\nInstantiations:             243137\nMemory used:               219730K\nAssignability cache size:    26458\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.63s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.76s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 128001,
+            "types": 55030,
+            "checkSeconds": 0.46,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113052\nTypes:                       55030\nInstantiations:             128001\nMemory used:               157767K\nAssignability cache size:    17496\nIdentity cache size:            12\nSubtype cache size:           2485\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.46s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.57s\n"
+          }
+        },
+        {
+          "name": "queryableInvariant",
+          "main": {
+            "exit": 2,
+            "errors": [
+              {
+                "file": "functional.ts",
+                "line": 27,
+                "code": 2344
+              },
+              {
+                "file": "functional.ts",
+                "line": 28,
+                "code": 2344
+              },
+              {
+                "file": "functional.ts",
+                "line": 34,
+                "code": 2344
+              },
+              {
+                "file": "functional.ts",
+                "line": 35,
+                "code": 2344
+              },
+              {
+                "file": "modules.ts",
+                "line": 26,
+                "code": 2344
+              },
+              {
+                "file": "modules.ts",
+                "line": 27,
+                "code": 2344
+              },
+              {
+                "file": "modules.ts",
+                "line": 31,
+                "code": 2344
+              },
+              {
+                "file": "modules.ts",
+                "line": 32,
+                "code": 2344
+              }
+            ],
+            "instantiations": 202682,
+            "types": 75875,
+            "checkSeconds": 0.6,
+            "raw": "functional.ts(27,7): error TS2344: Type 'false' does not satisfy the constraint 'true'.\nfunctional.ts(28,7): error TS2344: Type 'false' does not satisfy the constraint 'true'.\nfunctional.ts(34,7): error TS2344: Type 'false' does not satisfy the constraint 'true'.\nfunctional.ts(35,7): error TS2344: Type 'false' does not satisfy the constraint 'true'.\nmodules.ts(26,7): error TS2344: Type 'false' does not satisfy the constraint 'true'.\nmodules.ts(27,7): error TS2344: Type 'false' does not satisfy the constraint 'true'.\nmodules.ts(31,7): error TS2344: Type 'false' does not satisfy the constraint 'true'.\nmodules.ts(32,7): error TS2344: Type 'false' does not satisfy the constraint 'true'.\nFiles:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    153802\nTypes:                       75875\nInstantiations:             202682\nMemory used:               211734K\nAssignability cache size:    23058\nIdentity cache size:           188\nSubtype cache size:           9380\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.09s\nResolveModule time:          0.01s\nResolveTypeReference time:   0.00s\nProgram time:                0.12s\nBind time:                   0.03s\nCheck time:                  0.60s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.76s\n"
+          },
+          "legacy": {
+            "exit": 2,
+            "errors": [
+              {
+                "file": "functional-contracts.ts",
+                "line": 25,
+                "code": 2344
+              },
+              {
+                "file": "functional-contracts.ts",
+                "line": 29,
+                "code": 2344
+              }
+            ],
+            "instantiations": 107987,
+            "types": 50661,
+            "checkSeconds": 0.37,
+            "raw": "functional-contracts.ts(25,7): error TS2344: Type 'false' does not satisfy the constraint 'true'.\nfunctional-contracts.ts(29,7): error TS2344: Type 'false' does not satisfy the constraint 'true'.\nFiles:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    103358\nTypes:                       50661\nInstantiations:             107987\nMemory used:               170393K\nAssignability cache size:    16750\nIdentity cache size:            60\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.37s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.49s\n"
+          }
+        },
+        {
+          "name": "operationsValueInvariant",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 242839,
+            "types": 86005,
+            "checkSeconds": 0.61,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176544\nTypes:                       86005\nInstantiations:             242839\nMemory used:               223796K\nAssignability cache size:    26516\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.61s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.73s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 127638,
+            "types": 54984,
+            "checkSeconds": 0.37,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113048\nTypes:                       54984\nInstantiations:             127638\nMemory used:               155148K\nAssignability cache size:    17401\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.37s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.49s\n"
+          }
+        },
+        {
+          "name": "transformInvariant",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 242965,
+            "types": 86030,
+            "checkSeconds": 0.64,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               225975K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.64s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.75s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 127750,
+            "types": 55009,
+            "checkSeconds": 0.38,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55009\nInstantiations:             127750\nMemory used:               155447K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.38s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.49s\n"
+          }
+        }
+      ]
+    },
+    {
+      "node": "v24.22.1",
+      "variants": [
+        {
+          "name": "baseline",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 242965,
+            "types": 86030,
+            "checkSeconds": 0.65,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176700\nTypes:                       86030\nInstantiations:             242965\nMemory used:               224985K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.02s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.11s\nBind time:                   0.03s\nCheck time:                  0.65s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.79s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 127750,
+            "types": 55009,
+            "checkSeconds": 0.38,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113204\nTypes:                       55009\nInstantiations:             127750\nMemory used:               155582K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.08s\nBind time:                   0.02s\nCheck time:                  0.38s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.49s\n"
+          }
+        },
+        {
+          "name": "pickFirst",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 243052,
+            "types": 86037,
+            "checkSeconds": 0.63,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176710\nTypes:                       86037\nInstantiations:             243052\nMemory used:               225026K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.00s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.63s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.76s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 127798,
+            "types": 55013,
+            "checkSeconds": 0.4,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113203\nTypes:                       55013\nInstantiations:             127798\nMemory used:               156384K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.40s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.51s\n"
+          }
+        },
+        {
+          "name": "limitFirst",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 243052,
+            "types": 86037,
+            "checkSeconds": 0.63,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    176710\nTypes:                       86037\nInstantiations:             243052\nMemory used:               224421K\nAssignability cache size:    26525\nIdentity cache size:           158\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.63s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.75s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 127798,
+            "types": 55013,
+            "checkSeconds": 0.4,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113203\nTypes:                       55013\nInstantiations:             127798\nMemory used:               155468K\nAssignability cache size:    17410\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.40s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.51s\n"
+          }
+        },
+        {
+          "name": "mapFirst",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 236869,
+            "types": 84597,
+            "checkSeconds": 0.6,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    173868\nTypes:                       84597\nInstantiations:             236869\nMemory used:               219566K\nAssignability cache size:    26174\nIdentity cache size:           163\nSubtype cache size:          10475\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.03s\nCheck time:                  0.60s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.72s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 127663,
+            "types": 54992,
+            "checkSeconds": 0.38,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                    113160\nTypes:                       54992\nInstantiations:             127663\nMemory used:               155490K\nAssignability cache size:    17403\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.38s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.49s\n"
+          }
+        },
+        {
+          "name": "lazyFirst",
+          "main": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 211958,
+            "types": 78448,
+            "checkSeconds": 0.56,
+            "raw": "Files:                          96\nLines of Library:            56131\nLines of Definitions:         2881\nLines of TypeScript:           521\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 53532\nSymbols:                    159744\nTypes:                       78448\nInstantiations:             211958\nMemory used:               216969K\nAssignability cache size:    23111\nIdentity cache size:           168\nSubtype cache size:          10000\nStrict subtype cache size:      29\nI/O Read time:               0.01s\nParse time:                  0.08s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.10s\nBind time:                   0.03s\nCheck time:                  0.56s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.69s\n"
+          },
+          "legacy": {
+            "exit": 0,
+            "errors": [],
+            "instantiations": 102605,
+            "types": 48857,
+            "checkSeconds": 0.35,
+            "raw": "Files:                          88\nLines of Library:            56131\nLines of Definitions:         2762\nLines of TypeScript:            54\nLines of JavaScript:             0\nLines of JSON:                   0\nLines of Other:                  0\nIdentifiers:                 51825\nSymbols:                     99114\nTypes:                       48857\nInstantiations:             102605\nMemory used:               163711K\nAssignability cache size:    16848\nIdentity cache size:            12\nSubtype cache size:           2277\nStrict subtype cache size:       4\nI/O Read time:               0.00s\nParse time:                  0.07s\nResolveModule time:          0.00s\nResolveTypeReference time:   0.00s\nProgram time:                0.09s\nBind time:                   0.02s\nCheck time:                  0.35s\nprintTime time:              0.00s\nEmit time:                   0.00s\nTotal time:                  0.46s\n"
+          }
+        }
+      ]
+    }
+  ]
+}
