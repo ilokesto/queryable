@@ -55,7 +55,10 @@ including its duplicate-key validation; it is not a native array wrapper.
   after explicit GC, not total allocation or peak memory.
 
 See `comparison-results.json` for raw measurements and
-`comparison-results.md` for the interpretation. The older benchmark and
+`comparison-results.md` for the interpretation. The complete post-roadmap
+rerun is in [`comparison-final-results.md`](./comparison-final-results.md)
+and [`comparison-final-results.json`](./comparison-final-results.json).
+The older benchmark and
 historical results below remain available for prior optimization comparisons.
 The developer-experience task assessment is in `assessment/README.md`.
 
@@ -66,6 +69,20 @@ before/direct-control/after comparison, including separate chain construction,
 empty startup, prepared consumption, end-to-end timing and CPU profile
 summaries. Its reproduction section explains how to build the two compiled
 modules and run `fusion-short.mjs`; use `--smoke` only as a harness check.
+
+## Sequence PICK, execution, and bundle costs (#75–#77)
+
+- [Wide/narrow sequence PICK](./pick-wide-results.md): request ratio,
+  full-source buffering, phase timings and sampled allocations.
+- [Execution cost](./execution-cost-results.md): source/collector/fold
+  workloads with separate construction and consumption and CPU/allocation
+  profiles.
+- [Actual packed consumer bundles](./consumer-bundle-results.md): root and
+  subpath imports, construction and whole chains, async and streams, with
+  scanned graph versus emitted contributions.
+
+Each report provides its own exact baseline, reproduction command and
+raw evidence. Do not compare absolute timings across different matrices.
 
 ## Packed TypeScript consumer cost (#78)
 
