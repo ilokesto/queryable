@@ -1,0 +1,21 @@
+diff --git a/src/sync.ts b/src/sync.ts
+index 698db52..c5aea05 100644
+--- a/src/sync.ts
++++ b/src/sync.ts
+@@ -2957,2 +2957,16 @@ export interface QuerySequenceOptions {
+   readonly duplicateKeys?: KeyCollisionPolicy;
+ }
++
++function* ordinalArrayEntries<T>(values: readonly T[]): Generator<Entry<T | undefined>> {
++  for (let index = 0; index < values.length; index++) {
++    yield [String(index), values[index]];
++  }
++}
++
++// Temporary design experiment; deliberately not re-exported at the public root.
++export function createArraySequencePrototype<T>(values: readonly T[]): QuerySequence<T | undefined> {
++  if (!Array.isArray(values)) {
++    throw new TypeError("Expected an array source");
++  }
++  return new Sequence(defer(ordinalArrayEntries, values), true);
++}

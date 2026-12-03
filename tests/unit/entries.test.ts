@@ -6,6 +6,22 @@ import {
 import type { EntrySourceFactory, QuerySequence, QuerySequenceOptions } from "../../src/index.js";
 
 describe("entry-source factories", () => {
+  it("createQuerySequence: array-backed custom factory -> preserve explicit keys and validation", () => {
+    const source = [1, 2, 3];
+    delete source[1];
+    const query = createQuerySequence<number | undefined>(function* () {
+      for (const [index, value] of source.entries()) {
+        yield [String(index), value];
+      }
+    });
+    expect(query[ENTRIES]()).toEqual([["0", 1], ["1", undefined], ["2", 3]]);
+    source[1] = 20;
+    source.push(4);
+    expect(query[ENTRIES]()).toEqual([["0", 1], ["1", 20], ["2", 3], ["3", 4]]);
+    const custom = createQuerySequence(() => [["0", source[0]], ["0", source[1]]]);
+    expect(() => custom[VALUES]()).toThrow(DuplicateKeyError);
+  });
+
   it("createQuerySequence: construction and repeat consumption -> defers and rereads the factory", () => {
     const input = new Map([["a", 1]]);
     let calls = 0;
