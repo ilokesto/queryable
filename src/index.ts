@@ -826,19 +826,22 @@ function sortEntries<T>(source: Iterable<Entry<T>>, compareFn: (a: T, b: T) => n
   return Array.from(source).sort((a, b) => compareFn(a[1], b[1]));
 }
 
+const missingPickValue = Symbol("missing pick value");
+
 function* pickEntries<T>(source: Iterable<Entry<T>>, keys: readonly string[]): Generator<Entry<T>> {
-  const requested = new Set(keys);
-  const entries = new Map<string, T>();
+  const entries = new Map<string, T | typeof missingPickValue>();
+  for (const key of keys) {
+    entries.set(key, missingPickValue);
+  }
   for (const [key, value] of source) {
-    if (requested.has(key)) {
+    if (entries.has(key)) {
       entries.set(key, value);
     }
   }
-  for (const key of keys) {
-    if (entries.has(key)) {
-      // has() distinguishes a stored undefined from an absent record.
-      yield [key, entries.get(key) as T];
-      entries.delete(key);
+  for (const entry of entries) {
+    if (entry[1] !== missingPickValue) {
+      // The private marker has been excluded; the Map iterator creates a fresh tuple.
+      yield entry as Entry<T>;
     }
   }
 }

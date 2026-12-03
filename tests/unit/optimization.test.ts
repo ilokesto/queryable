@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   COUNT, ENTRIES, FIRST, GROUP_BY, LAZY, LIMIT, MAP, PICK, SORT, WHERE, createQueryable,
+  createQuerySequence,
 } from "../../src/index.js";
 
 describe("materialized terminal contracts", () => {
@@ -92,6 +93,30 @@ describe("materialized terminal contracts", () => {
 });
 
 describe("sequence PICK buffering contracts", () => {
+  it("PICK: wide live request -> matches requested-order Map oracle across repeat and reentrant consumptions", () => {
+    const opaque = Symbol("missing pick value");
+    const rows = Array.from({ length: 64 }, (_, i) =>
+      [`key${i}`, i % 7 === 0 ? undefined : i] as const);
+    const entries: Array<readonly [string, number | symbol | undefined]> = [
+      ["__proto__", undefined], ["constructor", opaque], ...rows,
+    ];
+    const keys = ["missing", ...entries.map(([key]) => key).reverse(), "constructor", "key0", "missing"];
+    const query = createQuerySequence(() => entries)[PICK](...keys);
+    const oracle = () => {
+      const lookup = new Map(entries);
+      return [...new Set(keys)].filter(key => lookup.has(key)).map(key => [key, lookup.get(key)]);
+    };
+    expect(query[ENTRIES]()).toEqual(oracle());
+    entries[2] = ["key0", opaque];
+    let nested: unknown;
+    const outer = query[MAP]((value, key) => {
+      if (key === "key63") { nested = query[ENTRIES](); }
+      return value;
+    })[ENTRIES]();
+    expect(outer).toEqual(oracle());
+    expect(nested).toEqual(oracle());
+  });
+
   it.each(["eager", "lazy"] as const)(
     "PICK: %s sequence with special, absent and duplicate keys -> emit requested unique entries",
     mode => {
