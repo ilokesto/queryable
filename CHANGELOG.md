@@ -1,5 +1,20 @@
 # @ilokesto/queryable
 
+## 0.2.0
+
+### Minor Changes
+
+- f0a1625: Add receiver-first `whereQuery` and `mapQuery` operators for contextual callback inference without changing existing data-last operators, record/sequence mode, or lazy execution semantics.
+
+### Patch Changes
+
+- 036d038: Avoid redundant copies of normalized factory entry tuples and collect VALUES, KEYS and ENTRIES with direct iteration while preserving fresh public tuples, collision policies and iterator cleanup.
+- b781b38: Reduce recursive TypeScript structural-checking costs by ordering a simple operation declaration first, without changing signatures, receiver requirements, inferred results, or runtime behavior.
+- bebe17b: Reduce intermediate tuple and iterator overhead when collecting keys from a lazy fused MAP/WHERE plan. Preserve callback execution, original keys, iterator cleanup, and existing public API.
+- 6c90971: Separate root re-exports from synchronous prototype initialization so async-only, shape-only, Symbol-only and adapter-only consumers can tree-shake the unused synchronous engine without changing public exports or shared methods.
+- 02e38ff: Reduce wide sequence PICK lookup and tuple allocation costs using one ordered lookup, preserving request order, missing and duplicate keys, stored undefined, and full upstream consumption.
+- b781b38: Reduce redundant preparation allocations for lazy WHERE and MAP plans while preserving direct single-stage traversal and fused multi-stage consumption.
+
 ## 0.1.3
 
 ### Patch Changes
