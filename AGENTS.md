@@ -1,5 +1,8 @@
 # @ilokesto/queryable
 
+Run `pnpm check` for the CI quality gate (typecheck, then the full test suite).
+Use `pnpm test:watch` for unit-test development.
+
 Public npm release target based on shared Symbol-keyed prototype methods.
 This is a standalone repository. Do not use monorepo filters or refer to
 sibling checkout paths.
@@ -20,7 +23,7 @@ sibling checkout paths.
   `README.ko.md`. Keep executable consumer examples under `tests/fixtures/consumer`.
 - There is no official documentation website. Do not add sibling workspace
   dependencies or documentation deployment.
-- Run from this repository with Node 24 (`.nvmrc`) and pnpm 10.17.1:
+- Run from this repository with Node 24 (`.nvmrc`) and the pnpm version pinned in `package.json`:
   `pnpm install --frozen-lockfile`, `pnpm typecheck`, and `pnpm test`.
 - `pnpm test` builds and runs `test:unit`, `test:types`, and `test:tooling` once.
   Runtime tests live under `tests/unit`; test compiler settings are in `tests/tsconfig.json`.
