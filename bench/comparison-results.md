@@ -40,16 +40,16 @@ within the same workload and boundary; see the callback semantics below.
 
 | Input / workload / boundary | Native array | Native loop | Remeda | Lodash | Queryable lazy | Queryable eager |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 100 record, short prefix, prepared | 1.3 / 1.5 | 0.4 / 0.2 | 1.6 / 1.8 | 1.8 / 2.3 | 3.4 / 3.9 | 8.3 / 10.1 |
-| 10k record, short prefix, prepared | 111.4 / 112.7 | 443.9 / 523.9 | 6.4 / 5.1 | 8.0 / 9.2 | 464.3 / 572.4 | 1,874.1 / 2,062.3 |
+| 100 record, short prefix, prepared | 1.3 / 1.5 | 0.3 / 0.2 | 1.6 / 1.8 | 1.8 / 2.3 | 3.3 / 3.9 | 8.3 / 10.1 |
+| 10k record, short prefix, prepared | 111.3 / 112.7 | 443.9 / 523.9 | 6.4 / 5.1 | 8.0 / 9.2 | 464.3 / 572.4 | 1,874.1 / 2,062.3 |
 | 10k record, short prefix, end-to-end | 1,273.3 / 1,544.3 | 424.8 / 474.1 | 1,163.9 / 1,182.6 | 1,098.0 / 1,252.0 | 1,809.2 / 1,990.9 | 3,387.7 / 4,152.7 |
 | 10k record, long full, prepared | 227.2 / 234.7 | 807.3 / 843.9 | 571.5 / 661.9 | 206.6 / 213.2 | 1,280.1 / 1,377.9 | 3,880.7 / 4,437.2 |
-| 10k record, long full, end-to-end | 1,383.1 / 1,366.5 | 795.1 / 881.1 | 1,702.3 / 1,928.5 | 1,346.8 / 1,461.0 | 2,567.4 / 2,908.2 | 5,392.4 / 5,438.1 |
+| 10k record, long full, end-to-end | 1,383.1 / 1,366.4 | 795.1 / 881.1 | 1,702.3 / 1,928.5 | 1,346.8 / 1,461.0 | 2,567.4 / 2,908.2 | 5,392.4 / 5,438.1 |
 | 10k array, short prefix, prepared | 112.0 / 109.9 | 1.2 / 1.9 | 4.8 / 7.1 | 8.7 / 12.6 | 11.7 / 14.5 | n/a |
-| 10k array, long prefix, prepared | 225.8 / 226.1 | 1.9 / 2.3 | 6.6 / 11.9 | 9.3 / 13.8 | 17.5 / 18.4 | n/a |
+| 10k array, long prefix, prepared | 225.7 / 226.1 | 1.9 / 2.3 | 6.6 / 11.9 | 9.3 / 13.8 | 17.5 / 18.4 | n/a |
 | 10k array, long full, prepared | 226.7 / 228.2 | 121.1 / 122.2 | 515.9 / 537.8 | 191.8 / 207.0 | 1,932.0 / 2,014.0 | n/a |
-| 10k record entries, short full, prepared | 144.4 / 157.3 | 733.4 / 769.0 | 346.0 / 348.8 | 132.5 / 147.4 | 1,153.1 / 1,201.7 | 2,221.9 / 2,192.8 |
-| 10k record entries, short full, end-to-end | 1,443.5 / 1,452.1 | 843.5 / 829.1 | 1,759.7 / 1,738.0 | 1,394.8 / 1,472.9 | 2,519.9 / 2,450.0 | 3,685.9 / 3,620.9 |
+| 10k record entries, short full, prepared | 144.4 / 157.2 | 733.4 / 769.0 | 346.0 / 348.8 | 132.5 / 147.4 | 1,153.1 / 1,201.7 | 2,221.9 / 2,192.8 |
+| 10k record entries, short full, end-to-end | 1,443.5 / 1,452.1 | 843.5 / 829.1 | 1,759.8 / 1,738.0 | 1,394.8 / 1,472.9 | 2,519.9 / 2,450.0 | 3,685.9 / 3,620.9 |
 
 The smallest measurements are sensitive to JIT, GC and timer/batch overhead.
 For example, short prepared 100-row Lodash prefix has standard deviation

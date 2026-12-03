@@ -1,6 +1,8 @@
 # Results — issue #79
 
-**Method:** single AI-assisted heuristic assessment, not a human usability study.
+**Method:** initial shared AI-assisted heuristic assessment, supplemented by
+[separately timed attempts](./timed/RESULTS.md) from a second AI evaluator;
+not a human usability study.
 **Version:** local `@ilokesto/queryable` 0.1.3 API at starting commit
 `ca333d5222e1672ab1e78b5c11b5595f05f24252`. December 3, 2026; TypeScript
 6.0.3, pnpm 12.25.1. An initial run used Node 24.21.0; the build, strict
@@ -89,19 +91,22 @@ Neither the runtime API nor its recommended primary syntax was changed.
 
 ## Validity and follow-up
 
-- **Sample:** zero human participants, one AI evaluator, no recruitment or
-  external communication. Prior knowledge of TypeScript and the source was high;
+- **Sample:** zero human participants, two AI evaluators across the initial
+  and separately timed assessments, no recruitment or external communication.
+  Prior knowledge of TypeScript was high;
   no novice behavior, confidence, learning curve or satisfaction was measured.
 - **Order:** tasks F → A → J → L → C, Symbol before functional in each task.
   The same evaluator reused earlier discoveries; the functional arm could
   leverage the Symbol answer, especially in J/C. There was no counterbalancing.
-- **Completion time:** per-arm human or independent task-author completion
-  time, number of searches, and correction frequency were not measured. Source
-  reading overlapped tasks and the batch verification was shared. Runtime
-  latency is not task completion time and was not substituted for it.
-  The single assessment worker took 2 minutes 46 seconds for the entire
-  initial preparation, source review, solutions, verification and report;
-  this is a process duration, not a per-arm usability score.
+- **Completion time:** the initial assessment shared source reading and
+  batch verification and did not measure per-arm times. The initial worker
+  took 2 minutes 46 seconds for preparation, answers, verification and report.
+  The follow-up recorded actual start/end timestamps for all ten independent
+  answer files, plus the cancellation assertion audit, with alternating
+  first-arm order and explicit lookup observations. See
+  [timed/RESULTS.md](./timed/RESULTS.md) for the observations and limitations.
+  Neither process duration nor the per-arm AI elapsed times are human
+  productivity or runtime-latency scores.
 - **Evidence:** actual strict compiler results and deterministic runtime
   assertions support correctness for this small set. Deliberate invalid
   attempts measure diagnostic availability, not the incidence of novice errors.

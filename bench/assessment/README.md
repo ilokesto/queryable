@@ -69,3 +69,7 @@ pnpm exec tsc --ignoreConfig --noEmit --strict --noUncheckedIndexedAccess --exac
 ```
 
 See [RESULTS.md](./RESULTS.md) for the observed checks and interpretation.
+The follow-up [separately timed assessment](./timed/RESULTS.md) records ten
+additional standalone attempts by another AI evaluator, including per-arm
+wall-clock times, lookup evidence and reproduction commands. It does not
+replace the initial shared diagnostic and correctness assessment.
