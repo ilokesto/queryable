@@ -1,14 +1,9 @@
 import assert from "node:assert/strict";
-import { createRequire } from "node:module";
 import os from "node:os";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
+import { build, version } from "esbuild";
 
-// Use the installed test toolchain; do not fetch or add a bundler dependency.
-const require = createRequire(import.meta.url);
-const fromVitest = createRequire(require.resolve("vitest/package.json"));
-const fromVite = createRequire(fromVitest.resolve("vite/package.json"));
-const { build, version } = fromVite("esbuild");
 const root = fileURLToPath(new URL("../", import.meta.url));
 const fixtures = {
   native: "export const run = input => Object.values(input).filter(v => v.score >= 5);",

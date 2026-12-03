@@ -1,13 +1,63 @@
 # Queryable benchmark
 
-Run from this standalone repository root with Node 24 and pnpm 10.17.1.
-Remeda remains a development dependency only:
+Run from this standalone repository root with the Node version in `.nvmrc`
+and the pnpm version in `package.json`. Remeda and Lodash are development
+dependencies only:
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm build
 node --expose-gc bench/benchmark.mjs
 ```
+
+## Fair cross-library comparison (#73)
+
+Run the comparison independently of tests and other benchmarks:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+node --expose-gc bench/compare.mjs --output bench/comparison-results.json
+```
+
+For a quick correctness/measurement smoke run, add `--smoke` and write to a
+temporary output path. It uses one small input, one pass and reduced batches;
+do not use those timings to make performance claims.
+
+The full matrix uses dense numeric arrays and insertion-ordered, non-integer
+record keys, 100 and 10,000 rows, two and six filter/map stages, and full or
+first-five consumption. A separate record-entry workload requires callbacks
+to use the original key and returns ordered key/value tuples. Native array
+methods, a hand-fused native loop, Remeda `pipe`, Lodash explicit `chain`,
+and Queryable lazy/eager (eager record only) are evaluated. For arrays,
+Queryable uses a fresh, explicitly keyed `createQuerySequence` factory,
+including its duplicate-key validation; it is not a native array wrapper.
+
+- Prepared: input normalization (`Object.values` or `Object.entries`) or
+  Queryable construction occurs before measurement. Native loops need neither.
+- End-to-end: each query includes the appropriate normalization, factory or
+  record construction. Both boundaries exclude raw input creation and callback
+  definitions; chain composition, execution and terminal results are included.
+- Remeda uses data-last `filter`/`map`/`take` in `pipe` (installed README).
+  Lodash uses unary iteratees in an array `chain` with `take` when applicable
+  (installed `lodash.js` wrapper documentation on shortcut fusion).
+  Native array methods disclose eager evaluation; native loops stop early.
+- Exact results, counts and callback trace are verified/recorded before the
+  timed batches. Matching trace hashes identify equivalent invocation order
+  for the measured pure callbacks; different hashes mean different evaluation
+  semantics despite identical results. Values-only results are not evidence of
+  record-key-preserving equivalence. The entry workload preserves keys but still
+  does not claim equivalence under mutation, exceptions or arbitrary inputs.
+- Each case runs in a fresh sequential process, with four warmups, seven raw
+  timing samples and seven separate retained-heap samples. The complete case
+  order is reversed on the second pass. Report both passes and dispersion,
+  not just their fastest samples. Retained-heap samples are output retention
+  after explicit GC, not total allocation or peak memory.
+
+See `comparison-results.json` for raw measurements and
+`comparison-results.md` for the interpretation. The older benchmark and
+historical results below remain available for prior optimization comparisons.
+The developer-experience task assessment is in `assessment/README.md`.
 
 Optional filter/map/first-five comparison:
 
@@ -140,7 +190,7 @@ neither these heap samples nor bundle bytes quantify temporary allocation.
 
 ## Consumer bundle footprint
 
-`node bench/bundle.mjs` uses esbuild already installed through Vitest -> Vite.
+`node bench/bundle.mjs` uses the pinned esbuild development dependency.
 It fails if that tooling is unavailable; it never downloads a bundler. It reports
 the esbuild and Node/V8 versions, machine metadata, exact fixture sources,
 included module paths, settings, and three independent build-size samples.
