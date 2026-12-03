@@ -7,6 +7,7 @@ import { test } from 'node:test';
 import { promisify } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import ts from 'typescript';
+import { build } from 'esbuild';
 import { packRelease } from '../../scripts/release-verify.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
@@ -79,6 +80,45 @@ test('packed package: ESM and downstream declarations -> executable imports and 
   await exec(process.execPath, ['dist/modules.js'], { cwd: consumer });
   for (const entry of ['@ilokesto/queryable', '@ilokesto/queryable/operators', '@ilokesto/queryable/symbols']) {
     await exec(process.execPath, ['modules.mjs', entry], { cwd: consumer });
+  }
+
+  // The root remains a compatibility barrel, but unrelated engine code
+  // must not survive tree shaking. Assert module membership, not byte sizes.
+  for (const fixture of [
+    {
+      name: 'async-only',
+      source: 'import {createAsyncQuerySequence, MAP, VALUES} from "@ilokesto/queryable"; export const run=()=>createAsyncQuerySequence(()=>[["a",2]])[MAP](v=>v*2)[VALUES]();',
+      expected: [4], sync: false,
+    },
+    {
+      name: 'shape-only',
+      source: 'import {createShapeQueryable, VALUES} from "@ilokesto/queryable"; export const run=()=>createShapeQueryable({a:1,b:2},["b"])[VALUES]();',
+      expected: [2], sync: false,
+    },
+    {
+      name: 'symbol-only',
+      source: 'import {MAP, VALUES} from "@ilokesto/queryable"; import {MAP as shared} from "@ilokesto/queryable/symbols"; export const run=()=>[MAP===shared, VALUES.description];',
+      expected: [true, 'values'], sync: false,
+    },
+    {
+      name: 'sync-with-subpath',
+      source: 'import {createQueryable, createQuerySequence, MAP, VALUES} from "@ilokesto/queryable"; import {mapQuery} from "@ilokesto/queryable/operators"; export const run=()=>{const record=createQueryable({a:2});const sequence=createQuerySequence(()=>[["a",2]]);return [mapQuery(record,v=>v*2)[VALUES](),record[VALUES]===sequence[VALUES],typeof record[MAP],Object.isFrozen(Object.getPrototypeOf(record)),Object.isFrozen(Object.getPrototypeOf(sequence))]};',
+      expected: [[4], true, 'function', true, true], sync: true,
+    },
+  ]) {
+    const bundled = await build({
+      absWorkingDir: consumer,
+      stdin: { contents: fixture.source, resolveDir: consumer, sourcefile: `${fixture.name}.mjs` },
+      bundle: true, minify: true, treeShaking: true, platform: 'browser',
+      format: 'esm', target: 'es2023', legalComments: 'none', write: false, metafile: true,
+    });
+    assert.deepEqual(bundled.warnings, []);
+    const output = Object.values(bundled.metafile.outputs)[0];
+    const contributesSync = Object.entries(output.inputs).some(([input, info]) =>
+      input.endsWith('/dist/sync.js') && info.bytesInOutput > 0);
+    assert.equal(contributesSync, fixture.sync, fixture.name);
+    const module = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].contents).toString('base64')}`);
+    assert.deepEqual(await module.run(), fixture.expected, fixture.name);
   }
 
   await writeFile(path.join(consumer, 'functional-downstream.ts'), [
