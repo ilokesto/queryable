@@ -46,6 +46,36 @@ export function map<T, U>(fn: (value: T, key: string) => U): Transform<T, U> {
 }
 
 /**
+ * @description Filters a supplied query with receiver-first callback inference, preserving its original keys and record or sequence mode. Empty inputs invoke no predicate; lazy inputs defer filtering until consumption. Boolean and type-guard predicates narrow the result.
+ * @param {Q} query - Record or sequence to filter.
+ * @param {(value: Value<Q>, key: string) => boolean} predicate - Test called in query order with each value and original key; exceptions propagate unchanged.
+ * @returns {Mapped<Q, Value<Q>>} Filtered query in the original mode, with values narrowed by the applicable overload.
+ * @example
+ * const mixed = createQueryable<string | number>({ a: "hi", b: 1 });
+ * whereQuery(mixed, value => typeof value === "string");
+ */
+export function whereQuery<Q extends QuerySequence<unknown>>(query: Q, predicate: BooleanConstructor): Mapped<Q, Truthy<Value<Q>>>;
+export function whereQuery<Q extends QuerySequence<unknown>>(query: Q, predicate: (value: Value<Q>, key: string) => false): Mapped<Q, never>;
+export function whereQuery<Q extends QuerySequence<unknown>, S extends Value<Q>>(query: Q, predicate: (value: Value<Q>, key: string) => value is S): Mapped<Q, S>;
+export function whereQuery<Q extends QuerySequence<unknown>>(query: Q, predicate: (value: Value<Q>, key: string) => boolean): Mapped<Q, Value<Q>>;
+export function whereQuery<T>(query: QuerySequence<T>, predicate: (value: T, key: string) => boolean): QuerySequence<T> {
+  return query[WHERE](predicate);
+}
+
+/**
+ * @description Maps a supplied query with receiver-first callback inference, preserving its original keys and record or sequence mode. Empty inputs invoke no mapper; lazy inputs defer mapping until consumption.
+ * @param {Q} query - Record or sequence to map.
+ * @param {(value: Value<Q>, key: string) => U} fn - Mapper called in query order with each value and original key; exceptions propagate unchanged and returned promises remain opaque values.
+ * @returns {Mapped<Q, U>} Mapped query in the original mode.
+ * @example
+ * mapQuery(createQueryable({ a: "hello" }), value => value.length);
+ */
+export function mapQuery<Q extends QuerySequence<unknown>, U>(query: Q, fn: (value: Value<Q>, key: string) => U): Mapped<Q, U>;
+export function mapQuery<T, U>(query: QuerySequence<T>, fn: (value: T, key: string) => U): QuerySequence<U> {
+  return query[MAP](fn);
+}
+
+/**
  * @description Builds a data-last slice stage. Positive counts retain a prefix; finite negative counts omit that many trailing entries and require buffering.
  * @param {number} n - Slice end, interpreted by the core LIMIT operator.
  * @returns {(query: Q) => Mapped<Q, Value<Q>>} Unary limit stage preserving keys and query mode.

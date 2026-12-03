@@ -54,7 +54,7 @@ test('packed package: ESM and downstream declarations -> executable imports and 
     }
   }
 
-  const program = ts.createProgram(['consumer.ts', 'streams.ts', 'functional.ts', 'functional-contracts.ts', 'modules.ts', 'shape.ts', 'migration-example.ts', 'family-examples.ts'].map(file => path.join(consumer, file)), {
+  const program = ts.createProgram(['consumer.ts', 'streams.ts', 'functional.ts', 'functional-contracts.ts', 'data-first.ts', 'modules.ts', 'shape.ts', 'migration-example.ts', 'family-examples.ts'].map(file => path.join(consumer, file)), {
     ...options, rootDir: consumer, outDir: path.join(consumer, 'dist'),
   });
   assert.equal(ts.getPreEmitDiagnostics(program).length, 0, format(ts.getPreEmitDiagnostics(program)));
@@ -74,6 +74,7 @@ test('packed package: ESM and downstream declarations -> executable imports and 
     assert.equal(typeof streams.fromEventTarget, 'function');
   `], { cwd: consumer });
   await exec(process.execPath, ['dist/functional.js'], { cwd: consumer });
+  await exec(process.execPath, ['data-first-runtime.mjs'], { cwd: consumer });
   await exec(process.execPath, ['examples-runtime.mjs'], { cwd: consumer, timeout: 10_000 });
   await exec(process.execPath, ['dist/modules.js'], { cwd: consumer });
   for (const entry of ['@ilokesto/queryable', '@ilokesto/queryable/operators', '@ilokesto/queryable/symbols']) {
@@ -132,6 +133,7 @@ test('packed package: ESM and downstream declarations -> executable imports and 
     path.join(consumer, 'downstream.ts'), path.join(consumer, 'functional-downstream.ts'),
     path.join(consumer, 'functional-legacy-client.ts'),
     path.join(consumer, 'modules-downstream.ts'),
+    path.join(consumer, 'dist/data-first.d.ts'),
   ], { ...options, noEmit: true });
   const downstreamDiagnostics = ts.getPreEmitDiagnostics(downstream);
   assert.equal(downstreamDiagnostics.length, 0, format(downstreamDiagnostics));
@@ -163,4 +165,12 @@ test('packed package: ESM and downstream declarations -> executable imports and 
     assert.equal(diagnostic.file?.fileName, functionalInvalidFile, format([diagnostic]));
     return [diagnostic.file.getLineAndCharacterOfPosition(diagnostic.start).line + 1, diagnostic.code];
   }), [[4, 2345], [5, 2345], [6, 2345]], format(functionalDiagnostics));
+
+  const dataFirstInvalidFile = path.join(consumer, 'data-first-invalid.ts');
+  const dataFirstInvalid = ts.createProgram([dataFirstInvalidFile], { ...options, noEmit: true });
+  const dataFirstDiagnostics = ts.getPreEmitDiagnostics(dataFirstInvalid);
+  assert.deepEqual(dataFirstDiagnostics.map(diagnostic => {
+    assert.equal(diagnostic.file?.fileName, dataFirstInvalidFile, format([diagnostic]));
+    return [diagnostic.file.getLineAndCharacterOfPosition(diagnostic.start).line + 1, diagnostic.code];
+  }), [[5, 2339], [6, 2345], [7, 2769], [8, 2769], [9, 2345], [11, 2345], [13, 2345]], format(dataFirstDiagnostics));
 });
