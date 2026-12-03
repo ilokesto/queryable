@@ -54,7 +54,7 @@ test('packed package: ESM and downstream declarations -> executable imports and 
     }
   }
 
-  const program = ts.createProgram(['consumer.ts', 'streams.ts', 'functional.ts', 'modules.ts', 'shape.ts', 'migration-example.ts', 'family-examples.ts'].map(file => path.join(consumer, file)), {
+  const program = ts.createProgram(['consumer.ts', 'streams.ts', 'functional.ts', 'functional-contracts.ts', 'modules.ts', 'shape.ts', 'migration-example.ts', 'family-examples.ts'].map(file => path.join(consumer, file)), {
     ...options, rootDir: consumer, outDir: path.join(consumer, 'dist'),
   });
   assert.equal(ts.getPreEmitDiagnostics(program).length, 0, format(ts.getPreEmitDiagnostics(program)));
@@ -82,6 +82,7 @@ test('packed package: ESM and downstream declarations -> executable imports and 
 
   await writeFile(path.join(consumer, 'functional-downstream.ts'), [
     'import { narrowed, mapped, ordered, deferred, transform, nativeResult, found } from "./dist/functional.js";',
+    'import { limited, picked, mappedIndexed, narrowedEither } from "./dist/functional-contracts.js";',
     'import type { Queryable, QuerySequence } from "@ilokesto/queryable";',
     'export const record: Queryable<string> = narrowed;',
     'export const numbers: Queryable<number> = mapped;',
@@ -90,6 +91,10 @@ test('packed package: ESM and downstream declarations -> executable imports and 
     'export const reuse: (query: Queryable<string | number>) => number[] = transform;',
     'export const native: boolean = nativeResult;',
     'export const lookup: number | undefined = found;',
+    'export const limitedSequence: QuerySequence<number> = limited;',
+    'export const pickedSequence: QuerySequence<number> = picked;',
+    'export const indexedSequence: QuerySequence<string> = mappedIndexed;',
+    'export const truthy: Queryable<1> | QuerySequence<1> = narrowedEither;',
   ].join('\n'));
   await writeFile(path.join(consumer, 'modules-downstream.ts'), [
     'import { truthy, empty, truthySequence, truthyFound, neverFound, mapped, ordered, transform, symbolWhere } from "./dist/modules.js";',
@@ -149,4 +154,12 @@ test('packed package: ESM and downstream declarations -> executable imports and 
     assert.equal(diagnostic.file?.fileName, modularInvalidFile, format([diagnostic]));
     return [diagnostic.file.getLineAndCharacterOfPosition(diagnostic.start).line + 1, diagnostic.code];
   }), [[1, 2305], [2, 2724], [3, 2307], [4, 2307], [5, 2307], [6, 2307]], format(modularDiagnostics));
+
+  const functionalInvalidFile = path.join(consumer, 'functional-contracts-invalid.ts');
+  const functionalInvalid = ts.createProgram([functionalInvalidFile], { ...options, noEmit: true });
+  const functionalDiagnostics = ts.getPreEmitDiagnostics(functionalInvalid);
+  assert.deepEqual(functionalDiagnostics.map(diagnostic => {
+    assert.equal(diagnostic.file?.fileName, functionalInvalidFile, format([diagnostic]));
+    return [diagnostic.file.getLineAndCharacterOfPosition(diagnostic.start).line + 1, diagnostic.code];
+  }), [[4, 2345], [5, 2345], [6, 2345]], format(functionalDiagnostics));
 });

@@ -4,7 +4,11 @@ import {
 } from "./core-symbols.js";
 import type { Queryable, QuerySequence, Truthy } from "./index.js";
 
-type Mapped<Q, U> = Q extends Queryable<unknown> ? Queryable<U> : QuerySequence<U>;
+// A record must have a string index signature. Reject sequences cheaply before
+// comparing the recursive operator interface, but keep the full structural test.
+type Mapped<Q, U> = Q extends Record<string, unknown>
+  ? Q extends Queryable<unknown> ? Queryable<U> : QuerySequence<U>
+  : QuerySequence<U>;
 type Value<Q> = Q extends QuerySequence<infer T> ? T : never;
 
 interface Transform<T, U> {

@@ -1,0 +1,274 @@
+{
+  "node": "v24.22.1",
+  "typescript": "6.0.3",
+  "methodology": "Virtual compile-only candidate signatures; runtime and published declarations are unchanged. Equality checks expose incorrect record/sequence mode or union inference. Error text is observational, not a pinned test.",
+  "trials": [
+    {
+      "name": "current",
+      "types": {
+        "inferred": "any[]",
+        "directUnion": "Queryable<string> | QuerySequence<string>",
+        "pipedUnion": "Queryable<string> | QuerySequence<string>",
+        "indexedResult": "QuerySequence<string>",
+        "recordResult": "Queryable<number>"
+      },
+      "diagnostics": [
+        {
+          "code": 18046,
+          "expression": "animal",
+          "message": "'animal' is of type 'unknown'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof inferred, number[]>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        }
+      ]
+    },
+    {
+      "name": "concreteOverloads",
+      "types": {
+        "inferred": "number[]",
+        "directUnion": "QuerySequence<string>",
+        "pipedUnion": "QuerySequence<string>",
+        "indexedResult": "QuerySequence<string>",
+        "recordResult": "QuerySequence<number>"
+      },
+      "diagnostics": [
+        {
+          "code": 2344,
+          "expression": "Equal<typeof directUnion, Queryable<string> | QuerySequence<string>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof pipedUnion, Queryable<string> | QuerySequence<string>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof recordResult, Queryable<number>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        }
+      ]
+    },
+    {
+      "name": "genericFirst",
+      "types": {
+        "inferred": "number[]",
+        "directUnion": "QuerySequence<string> | Queryable<string>",
+        "pipedUnion": "QuerySequence<string>",
+        "indexedResult": "QuerySequence<string>",
+        "recordResult": "QuerySequence<number>"
+      },
+      "diagnostics": [
+        {
+          "code": 2344,
+          "expression": "Equal<typeof pipedUnion, Queryable<string> | QuerySequence<string>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof recordResult, Queryable<number>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        }
+      ]
+    },
+    {
+      "name": "genericLast",
+      "types": {
+        "inferred": "number[]",
+        "directUnion": "QuerySequence<string>",
+        "pipedUnion": "QuerySequence<string>",
+        "indexedResult": "QuerySequence<string>",
+        "recordResult": "QuerySequence<number>"
+      },
+      "diagnostics": [
+        {
+          "code": 2344,
+          "expression": "Equal<typeof directUnion, Queryable<string> | QuerySequence<string>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof pipedUnion, Queryable<string> | QuerySequence<string>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof recordResult, Queryable<number>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        }
+      ]
+    },
+    {
+      "name": "concreteRecordAfter",
+      "types": {
+        "inferred": "number[]",
+        "directUnion": "Queryable<string> | QuerySequence<string>",
+        "pipedUnion": "Queryable<string>",
+        "indexedResult": "QuerySequence<string>",
+        "recordResult": "Queryable<number>"
+      },
+      "diagnostics": [
+        {
+          "code": 2345,
+          "expression": "union",
+          "message": "Argument of type 'Queryable<number> | QuerySequence<number>' is not assignable to parameter of type 'Queryable<number>'.   Type 'QuerySequence<number>' is not assignable to type 'Queryable<number>'.     The types returned by '[UNION](...)[WHERE](...)[PARTITION](...)' are incompatible between these types.       Type '[QuerySequence<any>, QuerySequence<never>]' is not assignable to type '[Queryable<any>, Queryable<never>]'.         'number' index signatures are incompatible.           Type 'QuerySequence<any> | QuerySequence<never>' is not assignable to type 'Queryable<any> | Queryable<never>'.             Type 'QuerySequence<any>' is not assignable to type 'Queryable<any> | Queryable<never>'.               Type 'Operations<any, \"sequence\">' is not assignable to type 'Queryable<never>'.                 Types of property '[BFS]' are incompatible.                   Type '(this: QuerySequence<...>, children: ChildrenSelector<any>, keySelector: TraversalKeySelector<any>, options?: TraversalOptions<any> | undefined) => QuerySequence<...>' is not assignable to type '(this: Queryable<...>, children: ChildrenSelector<never>, keySelector: TraversalKeySelector<never>, options?: TraversalOptions<never> | undefined) => QuerySequence<...>'.                     Types of parameters 'children' and 'children' are incompatible.                       Types of parameters 'value' and 'value' are incompatible.                         Type 'any' is not assignable to type 'never'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof pipedUnion, Queryable<string> | QuerySequence<string>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        }
+      ]
+    },
+    {
+      "name": "concreteRecordFirst",
+      "types": {
+        "inferred": "number[]",
+        "directUnion": "QuerySequence<string> | Queryable<string>",
+        "pipedUnion": "QuerySequence<string>",
+        "indexedResult": "QuerySequence<string>",
+        "recordResult": "QuerySequence<number>"
+      },
+      "diagnostics": [
+        {
+          "code": 2344,
+          "expression": "Equal<typeof pipedUnion, Queryable<string> | QuerySequence<string>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof recordResult, Queryable<number>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        }
+      ]
+    },
+    {
+      "name": "concreteSequenceAfter",
+      "types": {
+        "inferred": "number[]",
+        "directUnion": "QuerySequence<string> | Queryable<string>",
+        "pipedUnion": "QuerySequence<string>",
+        "indexedResult": "QuerySequence<string>",
+        "recordResult": "QuerySequence<number>"
+      },
+      "diagnostics": [
+        {
+          "code": 2344,
+          "expression": "Equal<typeof pipedUnion, Queryable<string> | QuerySequence<string>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof recordResult, Queryable<number>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        }
+      ]
+    },
+    {
+      "name": "concreteSequenceFirst",
+      "types": {
+        "inferred": "number[]",
+        "directUnion": "QuerySequence<string>",
+        "pipedUnion": "QuerySequence<string>",
+        "indexedResult": "QuerySequence<string>",
+        "recordResult": "QuerySequence<number>"
+      },
+      "diagnostics": [
+        {
+          "code": 2344,
+          "expression": "Equal<typeof directUnion, Queryable<string> | QuerySequence<string>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof pipedUnion, Queryable<string> | QuerySequence<string>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof recordResult, Queryable<number>>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        }
+      ]
+    },
+    {
+      "name": "intersection",
+      "types": {
+        "inferred": "any[]",
+        "directUnion": "Queryable<string> | QuerySequence<string>",
+        "pipedUnion": "Queryable<string> | QuerySequence<string>",
+        "indexedResult": "QuerySequence<string>",
+        "recordResult": "Queryable<number>"
+      },
+      "diagnostics": [
+        {
+          "code": 18046,
+          "expression": "animal",
+          "message": "'animal' is of type 'unknown'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof inferred, number[]>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        }
+      ]
+    },
+    {
+      "name": "typedPipe",
+      "types": {
+        "inferred": "any[]"
+      },
+      "diagnostics": [
+        {
+          "code": 18046,
+          "expression": "animal",
+          "message": "'animal' is of type 'unknown'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof inferred, number[]>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        }
+      ]
+    },
+    {
+      "name": "projectedPipe",
+      "types": {
+        "inferred": "any[]"
+      },
+      "diagnostics": [
+        {
+          "code": 18046,
+          "expression": "animal",
+          "message": "'animal' is of type 'unknown'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof inferred, number[]>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        }
+      ]
+    },
+    {
+      "name": "specializedPipe",
+      "types": {
+        "inferred": "any[]"
+      },
+      "diagnostics": [
+        {
+          "code": 18046,
+          "expression": "animal",
+          "message": "'animal' is of type 'unknown'."
+        },
+        {
+          "code": 2344,
+          "expression": "Equal<typeof inferred, number[]>",
+          "message": "Type 'false' does not satisfy the constraint 'true'."
+        }
+      ]
+    }
+  ]
+}

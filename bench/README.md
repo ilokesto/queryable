@@ -59,6 +59,24 @@ See `comparison-results.json` for raw measurements and
 historical results below remain available for prior optimization comparisons.
 The developer-experience task assessment is in `assessment/README.md`.
 
+## Short lazy fusion comparison (#74)
+
+[`fusion-short-results.md`](./fusion-short-results.md) records the current
+before/direct-control/after comparison, including separate chain construction,
+empty startup, prepared consumption, end-to-end timing and CPU profile
+summaries. Its reproduction section explains how to build the two compiled
+modules and run `fusion-short.mjs`; use `--smoke` only as a harness check.
+
+## Packed TypeScript consumer cost (#78)
+
+[`type-cost/BASELINE.md`](./type-cost/BASELINE.md) and
+[`type-cost/RESULTS.md`](./type-cost/RESULTS.md) describe the fixed packed
+NodeNext consumer workload, repeated compiler counters, trace and
+autocomplete findings, the accepted structural-classification optimization,
+and a rejected type-inference shortcut. Compiler timings are evidence only,
+never correctness thresholds; the same structural receiver contracts are
+checked by the packed consumer test.
+
 Optional filter/map/first-five comparison:
 
 ```sh

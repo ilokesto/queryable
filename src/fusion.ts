@@ -92,11 +92,11 @@ class Plan<S, T> implements Fused<T> {
   constructor(
     private readonly source: Iterable<Entry<S>>,
     private readonly compile: Compile<S, T>,
-    private readonly single?: Iterable<Entry<T>>,
+    private readonly single?: () => Iterator<Entry<T>>,
   ) {}
 
   [Symbol.iterator](): Iterator<Entry<T>> {
-    return (this.single ?? fusedEntries(this.source, this.compile))[Symbol.iterator]();
+    return this.single ? this.single() : fusedEntries(this.source, this.compile);
   }
 
   where(predicate: (value: T, key: string) => boolean): Fused<T> {
@@ -140,7 +140,7 @@ export function fuseWhere<T>(
     if (predicate(value, key)) {
       emit(value, key);
     }
-  }, defer(filterEntries, source, predicate));
+  }, () => filterEntries(source, predicate));
 }
 
 /**
@@ -160,5 +160,5 @@ export function fuseMap<T, U>(
   if (isFused(source)) {
     return source.map(fn);
   }
-  return new Plan(source, emit => (value, key) => emit(fn(value, key), key), defer(mapEntries, source, fn));
+  return new Plan(source, emit => (value, key) => emit(fn(value, key), key), () => mapEntries(source, fn));
 }
